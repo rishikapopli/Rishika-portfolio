@@ -20,25 +20,34 @@
   opacity: var(--m-light-layer);
   background: var(--m-ivory);
 }
-/* light-mode stripes: whisper-soft, held strictly inside the frame */
-.cover__stripes {
+/* light-mode atmosphere: one quiet blush + lavender wash over warm ivory, no pattern */
+.cover__wash {
   position: absolute;
-  inset: var(--m-frame-inset);
+  inset: 0;
   z-index: 1;
   pointer-events: none;
   opacity: var(--m-light-layer);
   transition: opacity var(--m-theme-t) ease;
   background:
-    repeating-linear-gradient(90deg,
-      #f7f2e9 0 5.6vw,
-      #f0eaf1 5.6vw 7vw,
-      #f7f2e9 7vw 9.6vw,
-      #f4eae9 9.6vw 10.8vw,
-      #f8f3ea 10.8vw 12.4vw),
-    #f7f2e9;
+    radial-gradient(62% 58% at 90% 10%, rgba(241, 229, 230, 0.85), transparent 72%),
+    radial-gradient(55% 52% at 4% 94%, rgba(232, 224, 235, 0.6), transparent 74%),
+    radial-gradient(70% 40% at 46% 100%, rgba(242, 235, 225, 0.9), transparent 80%);
 }
 .mag-bg__layer--dark {
+  /* outer margin: solid charcoal-plum, no pattern */
   opacity: var(--m-dark-layer);
+  background: var(--m-charcoal);
+}
+/* dark-mode stripes live INSIDE the frame rectangle, clipped to it */
+.cover__stripes {
+  position: absolute;
+  inset: var(--m-frame-inset);
+  z-index: 1;
+  overflow: hidden;
+  contain: paint;
+  pointer-events: none;
+  opacity: var(--m-dark-layer);
+  transition: opacity var(--m-theme-t) ease;
   background:
     radial-gradient(120% 90% at 30% 30%, rgba(48, 35, 50, 0) 0%, rgba(20, 13, 20, 0.5) 100%),
     repeating-linear-gradient(90deg, var(--m-plum-2) 0 5.6vw, var(--m-charcoal) 5.6vw 8.2vw),
@@ -130,6 +139,9 @@
   transform-origin: right;
   transition: transform 0.55s var(--m-ease);
 }
+.mh__nav .mh__link { transition: opacity 0.5s var(--m-ease), translate 0.6s var(--m-ease), letter-spacing 0.6s var(--m-ease); }
+.mh__nav:hover .mh__link:not(:hover) { opacity: 0.45; }
+.mh__nav .mh__link:hover { translate: 0 -1px; letter-spacing: 0.2em; }
 .mh__link:hover::after,
 .mh__link[aria-current='page']::after { transform: scaleX(1); transform-origin: left; }
 .mh__menu-btn {
@@ -239,7 +251,7 @@
 }
 .intro__desc { flex: none; }
 .coverlines { flex: none; }
-.intro__rule { height: 1px; background: var(--m-ink); opacity: 0.85; margin-bottom: 14px; }
+.intro__rule { height: 1px; background: var(--m-accent); opacity: 1; margin-bottom: 14px; }
 .intro__vrule { width: 1px; align-self: stretch; background: var(--m-rule); min-height: 64px; }
 
 /* ── footer ── */

@@ -93,11 +93,13 @@ export interface BotanicalSpec {
   sway: string;
   dur: string;
   delay: string;
+  /** the pressed purple flower: rotates, floats, reacts to hover */
+  signature?: boolean;
 }
 
 export const BOTANICALS: BotanicalSpec[] = [
-  { id: 'lavender', src: '/images/collage/flower-lavender.webp', l: '75%', t: '55%', w: '19%', z: 6, rotate: '8deg', sway: '1.6deg', dur: '11s', delay: '0s' },
-  { id: 'daisy', src: '/images/collage/flower-daisy.webp', l: '-5.5%', t: '56%', w: '16.5%', z: 6, rotate: '-4deg', sway: '2.2deg', dur: '9s', delay: '-3s' },
-  { id: 'sprig', src: '/images/collage/flower-sprig.webp', l: '-9.5%', t: '97%', w: '19%', z: 5, rotate: '0deg', sway: '1.4deg', dur: '13s', delay: '-6s' },
-  { id: 'hydrangea', src: '/images/collage/flower-hydrangea.webp', l: '3.5%', t: '95%', w: '17%', z: 7, rotate: '6deg', sway: '1.2deg', dur: '12s', delay: '-2s' },
+  { id: 'lavender', src: '/images/collage/flower-lavender.webp', l: '81.8%', t: '60.5%', w: '14%', z: 6, rotate: '8deg', sway: '0deg', dur: '0s', delay: '0s', signature: true },
+  { id: 'sprig', src: '/images/collage/flower-sprig.webp', l: '-9.5%', t: '126%', w: '18%', z: 5, rotate: '0deg', sway: '1.4deg', dur: '13s', delay: '-6s' },
+  { id: 'hydrangea', src: '/images/collage/flower-hydrangea.webp', l: '2.5%', t: '142%', w: '12.5%', z: 7, rotate: '6deg', sway: '1.2deg', dur: '12s', delay: '-2s' },
+  { id: 'daisy', src: '/images/collage/flower-daisy.webp', l: '-7%', t: '108%', w: '12%', z: 6, rotate: '-4deg', sway: '2.2deg', dur: '9s', delay: '-3s' },
 ];

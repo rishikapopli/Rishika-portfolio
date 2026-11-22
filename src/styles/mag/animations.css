@@ -103,6 +103,13 @@
   animation: sway var(--dur, 9s) ease-in-out var(--delay, 0s) infinite alternate;
   transform-origin: var(--origin, 50% 60%);
 }
+/* signature flower: motion is driven in JS; shadow stays fixed while it turns */
+.botanical--signature img { animation: none; filter: none; transform-origin: 50% 50%; }
+.botanical--signature .sf {
+  pointer-events: auto;
+  filter: drop-shadow(1px 4px 3px rgba(var(--m-photo-shadow), calc(var(--m-botanical-shadow) * 0.85)));
+  will-change: transform;
+}
 @keyframes sway {
   from { transform: translate3d(0, 0, 0) rotate(calc(var(--sway, 2.2deg) * -1)); }
   to   { transform: translate3d(0, -4px, 0) rotate(var(--sway, 2.2deg)); }

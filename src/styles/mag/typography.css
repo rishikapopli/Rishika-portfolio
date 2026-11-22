@@ -36,7 +36,9 @@
   font-weight: 700;
   margin-left: 0.2em;
 }
-.ltr { display: inline-block; will-change: transform; }
+.ltr { display: inline-block; will-change: transform; transform-origin: 50% 88%; }
+/* once the entrance is over, let hovering letters travel past the line mask */
+.mag[data-motion='done'] .masthead__line { clip-path: none; }
 
 /* ── intro ── */
 .intro__label {
