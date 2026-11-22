@@ -162,28 +162,7 @@ a {
   mix-blend-mode: var(--grain-blend);
 }
 
-/* ═══════════════════════════════════════════════
-   ODDMENTS CSS ISOLATION
-   Theme changes must never leak into Oddments.
-   ═══════════════════════════════════════════════ */
-
-.oddments-root,
-.oddments-root *,
-.oddments-root *::before,
-.oddments-root *::after {
-  --paper: #FBF7EC;
-  --ivory: #F5EEDF;
-  --ink: #2B2233;
-  --graphite: #6A6072;
-  --lav: #C7B8E8;
-  --blush: #F3BFC8;
-  --butter: #F3DC85;
-  --stem: #7F9A74;
-  --line: rgba(43, 34, 51, 0.14);
-  --blush-wash: #F9E3E5;
-  --lav-wash: #E8E0F4;
-  --butter-wash: #F8EFC4;
-}
+/* Oddments carries its own tokens (injected with the page), so no isolation block is needed here. */
 
 /* ═══════════════════════════════════════════════
    FOCUS STYLES

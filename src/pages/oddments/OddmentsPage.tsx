@@ -399,17 +399,18 @@ const WORD_BANK = [
 
 /* Responsive percentage positions for the 10 flat-lay desk objects (desktop >= 900px) */
 const INITIAL_POSITIONS = {
-  beads: { x: 4, y: 10, rot: -4, z: 12 },
-  mustardNote: { x: 28, y: 6, rot: -12, z: 14 },
-  envelope: { x: 53, y: 4, rot: 7, z: 13 },
-  pressedFlower: { x: 78, y: 22, rot: 8, z: 15 },
-  camera: { x: 17, y: 31, rot: 6, z: 18 },
-  vinyl: { x: 55, y: 38, rot: -5, z: 17 },
-  dish: { x: 5, y: 56, rot: -3, z: 15 },
-  travelcard: { x: 23, y: 58, rot: -11, z: 19 },
-  cinemaStub: { x: 33, y: 65, rot: 10, z: 20 },
-  cherries: { x: 49, y: 63, rot: 4, z: 21 },
-  crossword: { x: 75, y: 56, rot: 8, z: 16 },
+  // INTEGRATION: deterministic default desk, matched to the supplied reference screenshot
+  beads: { x: 5.4, y: 15.0, rot: -4, z: 12 },
+  mustardNote: { x: 24.9, y: 5.0, rot: -12, z: 14 },
+  envelope: { x: 52.1, y: 4.2, rot: 7, z: 13 },
+  pressedFlower: { x: 77.2, y: 5.6, rot: 8, z: 15 },
+  camera: { x: 11.8, y: 37.4, rot: 6, z: 18 },
+  vinyl: { x: 79.7, y: 44.3, rot: -5, z: 17 },
+  dish: { x: 4.75, y: 65.9, rot: -3, z: 15 },
+  travelcard: { x: 23.25, y: 73.4, rot: -11, z: 19 },
+  cinemaStub: { x: 38.7, y: 78.8, rot: 10, z: 20 },
+  cherries: { x: 50.6, y: 70.0, rot: 4, z: 21 },
+  crossword: { x: 65.1, y: 72.3, rot: 8, z: 16 },
 };
 
 /* ============================================================================
@@ -419,7 +420,8 @@ const INITIAL_POSITIONS = {
 const STYLES = `
 @import url('https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=DM+Mono:wght@400;500&family=Schibsted+Grotesk:wght@400;500;600&display=swap');
 
-:root {
+/* INTEGRATION: tokens live on .oddments-root so the site-wide :root[data-theme] tokens can never override them */
+.oddments-root {
   --obsidian: #0B0A0D;
   --velvet: #110D16;
   --ivory: #F5EEDF;
@@ -431,6 +433,10 @@ const STYLES = `
   --blush: #E8B5BF;
   --sage: #7F9A74;
   --hairline-dark: rgba(245, 238, 223, 0.16);
+  --od-fg-rgb: 245, 238, 223;
+  --od-header-bg: rgba(11, 10, 13, 0.86);
+  --od-shadow-rgb: 0, 0, 0;
+  --od-shadow-a: 0.55;
   --hairline-light: rgba(43, 34, 51, 0.18);
   --display: "Bodoni Moda", Didot, "Times New Roman", serif;
   --sans: "Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -442,14 +448,14 @@ const STYLES = `
 html, body {
   margin: 0;
   padding: 0;
-  background-color: var(--obsidian);
-  color: var(--ivory);
+  background-color: #0B0A0D;
+  color: #F5EEDF;
   font-family: var(--sans);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
 
-:focus-visible {
+.oddments-root :focus-visible {
   outline: 1px solid var(--gold);
   outline-offset: 3px;
 }
@@ -461,6 +467,8 @@ html, body {
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
+
+.oddments-root { color: var(--ivory); }
 
 /* Obsidian flat-lay surface with quiet radial vignette */
 .archive-desk-bg {
@@ -555,7 +563,7 @@ html, body {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   padding: 8px 14px;
-  border: 1px solid rgba(245, 238, 223, 0.22);
+  border: 1px solid rgba(var(--od-fg-rgb), 0.22);
   background: transparent;
   color: var(--ivory);
   cursor: pointer;
@@ -590,6 +598,60 @@ html, body {
   border-color: var(--ink);
   background: rgba(43, 34, 51, 0.05);
 }
+
+/* ---------------------------------------------------------------------------
+   LIGHT THEME (follows the site-wide theme switch: html[data-theme='light'])
+   Same layout, same objects: only the desk surface, ink and shadows change.
+   .od-dark keeps a card in its original after-dark palette.
+   --------------------------------------------------------------------------- */
+html[data-theme='light'],
+html[data-theme='light'] body { background-color: #F2EBDD; }
+
+html[data-theme='light'] .oddments-root {
+  --obsidian: #F2EBDD;
+  --velvet: #EFE4E4;
+  --ivory: #2B2233;
+  --gold: #8C6B33;
+  --hairline-dark: rgba(43, 34, 51, 0.16);
+  --od-fg-rgb: 43, 34, 51;
+  --od-header-bg: rgba(247, 242, 233, 0.88);
+  --od-shadow-rgb: 74, 52, 44;
+  --od-shadow-a: 0.3;
+}
+html[data-theme='light'] .oddments-root .od-dark {
+  --ivory: #F5EEDF;
+  --gold: #D6B06C;
+  --hairline-dark: rgba(245, 238, 223, 0.16);
+  --od-fg-rgb: 245, 238, 223;
+}
+
+html[data-theme='light'] .archive-desk-bg {
+  background-color: #F2EBDD;
+  background-image:
+    radial-gradient(ellipse at 88% 8%, rgba(241, 229, 230, 0.9) 0%, transparent 46%),
+    radial-gradient(ellipse at 6% 96%, rgba(232, 224, 235, 0.7) 0%, transparent 44%),
+    radial-gradient(ellipse at 50% 45%, #F9F4E9 0%, #F2EBDD 62%, #E7DDC9 100%);
+}
+html[data-theme='light'] .records-room-bg {
+  background-color: #EFE6E6;
+  background-image: radial-gradient(ellipse at 48% 42%, #F8F0F1 0%, #EFE6E6 60%, #E2D6DD 100%);
+}
+html[data-theme='light'] .film-grain { mix-blend-mode: multiply; opacity: 0.06; }
+
+html[data-theme='light'] .desk-object {
+  filter: drop-shadow(0 14px 22px rgba(74, 52, 44, 0.26)) drop-shadow(0 2px 4px rgba(74, 52, 44, 0.3)) drop-shadow(0 0 0.6px rgba(43, 34, 51, 0.35));
+}
+html[data-theme='light'] .desk-object.is-dragging {
+  filter: drop-shadow(0 24px 34px rgba(74, 52, 44, 0.32)) drop-shadow(0 6px 10px rgba(74, 52, 44, 0.3)) drop-shadow(0 0 0.6px rgba(43, 34, 51, 0.35));
+}
+html[data-theme='light'] .od-mobile-obj > :first-child {
+  filter: drop-shadow(0 12px 18px rgba(74, 52, 44, 0.24)) drop-shadow(0 2px 3px rgba(74, 52, 44, 0.3)) drop-shadow(0 0 0.6px rgba(43, 34, 51, 0.35));
+}
+html[data-theme='dark'] .od-mobile-obj > :first-child,
+.od-mobile-obj > :first-child {
+  filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.55)) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.4));
+}
+html[data-theme='light'] .hairline-btn-dark:hover { background: rgba(140, 107, 51, 0.08); }
 
 @media (prefers-reduced-motion: reduce) {
   .platter-spinning { animation: none !important; }
@@ -1272,7 +1334,7 @@ function DraggableDeskObject({
         left: `${pos.x}%`,
         top: `${pos.y}%`,
         zIndex: pos.z,
-        transform: `rotate(${pos.rot}deg)`,
+        transform: `rotate(${pos.rot}deg) scale(var(--desk-scale, 1))`,
       }}
     >
       <div className="desk-object-inner relative">
@@ -1282,7 +1344,7 @@ function DraggableDeskObject({
             className="object-caption absolute left-1/2 -top-7 z-40 px-2.5 py-1 font-mono-ed text-[9.5px] whitespace-nowrap"
             style={{
               backgroundColor: 'rgba(11, 10, 13, 0.92)',
-              color: 'var(--ivory)',
+              color: '#F5EEDF',
               border: '1px solid rgba(245, 238, 223, 0.24)',
               backdropFilter: 'blur(6px)',
             }}
@@ -1303,11 +1365,11 @@ function SleeveArt({ track, size = 'md' }) {
   const isSmall = size === 'sm';
   return (
     <div
-      className="relative w-full aspect-square overflow-hidden flex flex-col justify-between p-3 select-none"
+      className="od-dark relative w-full aspect-square overflow-hidden flex flex-col justify-between p-3 select-none"
       style={{
         backgroundColor: track.sleeveBg,
         color: track.sleeveText,
-        border: '1px solid rgba(245, 238, 223, 0.14)',
+        border: '1px solid rgba(var(--od-fg-rgb), 0.14)',
       }}
     >
       {/* Subtle geometric / editorial art motif per sleeve */}
@@ -1558,7 +1620,7 @@ function RecordsRoom({ onBack }) {
             type="button"
             onClick={onBack}
             className="bg-transparent border-0 p-0 mb-4 font-mono-ed text-[10px] cursor-pointer"
-            style={{ color: 'rgba(245,238,223,0.55)' }}
+            style={{ color: 'rgba(var(--od-fg-rgb), 0.55)' }}
           >
             ← RETURN TO DESK
           </button>
@@ -1583,7 +1645,7 @@ function RecordsRoom({ onBack }) {
             <div className="font-mono-ed text-[10px] mb-1" style={{ color: 'var(--ivory)' }}>
               THE CRATE
             </div>
-            <div className="text-[12px] mb-6" style={{ color: 'rgba(245,238,223,0.58)' }}>
+            <div className="text-[12px] mb-6" style={{ color: 'rgba(var(--od-fg-rgb), 0.58)' }}>
               001–00{Math.min(6, RECORDS_DATA.length)} of {String(RECORDS_DATA.length).padStart(2, '0')} · pick one up and put it on
             </div>
 
@@ -1630,7 +1692,7 @@ function RecordsRoom({ onBack }) {
                   <div className="font-display italic text-2xl leading-tight" style={{ color: 'var(--ivory)' }}>
                     {activeTrack.title}
                   </div>
-                  <div className="font-mono-ed text-[10px] mt-1" style={{ color: 'rgba(245,238,223,0.58)' }}>
+                  <div className="font-mono-ed text-[10px] mt-1" style={{ color: 'rgba(var(--od-fg-rgb), 0.58)' }}>
                     {activeTrack.artist} · {activeTrack.album}
                   </div>
                 </div>
@@ -1639,14 +1701,14 @@ function RecordsRoom({ onBack }) {
                 </span>
               </div>
 
-              <p className="text-[13.5px] leading-relaxed mt-3 mb-4" style={{ color: 'rgba(245,238,223,0.72)' }}>
+              <p className="text-[13.5px] leading-relaxed mt-3 mb-4" style={{ color: 'rgba(var(--od-fg-rgb), 0.72)' }}>
                 {activeTrack.note}
               </p>
 
               {/* Hairline Progress Scrubber */}
               <div
                 className="w-full h-[2px] cursor-pointer relative mb-2"
-                style={{ backgroundColor: 'rgba(245,238,223,0.16)' }}
+                style={{ backgroundColor: 'rgba(var(--od-fg-rgb), 0.16)' }}
                 onClick={(e) => {
                   const rect = e.currentTarget.getBoundingClientRect();
                   const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
@@ -1662,7 +1724,7 @@ function RecordsRoom({ onBack }) {
                 <div className="h-full" style={{ width: `${progressPct}%`, backgroundColor: 'var(--gold)' }} />
               </div>
 
-              <div className="flex items-center justify-between font-mono text-[10px] mb-5" style={{ color: 'rgba(245,238,223,0.5)' }}>
+              <div className="flex items-center justify-between font-mono text-[10px] mb-5" style={{ color: 'rgba(var(--od-fg-rgb), 0.5)' }}>
                 <span>{fmtTime(elapsed)}</span>
                 <span>{activeTrack.duration}</span>
               </div>
@@ -1682,7 +1744,7 @@ function RecordsRoom({ onBack }) {
                   target="_blank"
                   rel="noreferrer"
                   className="font-mono-ed text-[10px] no-underline hover:underline"
-                  style={{ color: 'rgba(245,238,223,0.75)' }}
+                  style={{ color: 'rgba(var(--od-fg-rgb), 0.75)' }}
                 >
                   Open on Spotify ↗
                 </a>
@@ -1710,13 +1772,13 @@ function RecordsRoom({ onBack }) {
                     >
                       <span
                         className="block font-sans-ed font-semibold text-xl leading-none"
-                        style={{ color: active ? 'var(--ivory)' : 'rgba(245,238,223,0.42)' }}
+                        style={{ color: active ? 'var(--ivory)' : 'rgba(var(--od-fg-rgb), 0.42)' }}
                       >
                         {t.label}
                       </span>
                       <span
                         className="block font-mono text-[10px] mt-1"
-                        style={{ color: active ? 'var(--gold)' : 'rgba(245,238,223,0.34)' }}
+                        style={{ color: active ? 'var(--gold)' : 'rgba(var(--od-fg-rgb), 0.34)' }}
                       >
                         {t.count}
                       </span>
@@ -1731,8 +1793,8 @@ function RecordsRoom({ onBack }) {
                 rel="noreferrer"
                 className="font-mono-ed text-[9.5px] no-underline pb-0.5"
                 style={{
-                  color: 'rgba(245,238,223,0.72)',
-                  borderBottom: '1px solid rgba(245,238,223,0.35)',
+                  color: 'rgba(var(--od-fg-rgb), 0.72)',
+                  borderBottom: '1px solid rgba(var(--od-fg-rgb), 0.35)',
                 }}
               >
                 THE PLAYLIST ↗
@@ -1753,7 +1815,7 @@ function RecordsRoom({ onBack }) {
               }}
             />
 
-            <div className="font-mono-ed text-[9.5px] mb-2" style={{ color: 'rgba(245,238,223,0.45)' }}>
+            <div className="font-mono-ed text-[9.5px] mb-2" style={{ color: 'rgba(var(--od-fg-rgb), 0.45)' }}>
               {filtered.length} OF {RECORDS_DATA.length}
             </div>
 
@@ -1776,7 +1838,7 @@ function RecordsRoom({ onBack }) {
                       <div className="flex items-baseline gap-4 min-w-0">
                         <span
                           className="font-mono text-[10px] shrink-0"
-                          style={{ color: active ? 'var(--gold)' : 'rgba(245,238,223,0.42)' }}
+                          style={{ color: active ? 'var(--gold)' : 'rgba(var(--od-fg-rgb), 0.42)' }}
                         >
                           {item.num}
                         </span>
@@ -1787,12 +1849,12 @@ function RecordsRoom({ onBack }) {
                           >
                             {item.title}
                           </div>
-                          <div className="text-[12px] truncate" style={{ color: 'rgba(245,238,223,0.52)' }}>
+                          <div className="text-[12px] truncate" style={{ color: 'rgba(var(--od-fg-rgb), 0.52)' }}>
                             {item.artist}
                           </div>
                         </div>
                       </div>
-                      <span className="font-mono text-[11px] shrink-0" style={{ color: 'rgba(245,238,223,0.5)' }}>
+                      <span className="font-mono text-[11px] shrink-0" style={{ color: 'rgba(var(--od-fg-rgb), 0.5)' }}>
                         {item.duration}
                       </span>
                     </button>
@@ -1815,7 +1877,7 @@ function RecordsRoom({ onBack }) {
                     style={{ borderBottom: '1px solid var(--hairline-dark)', color: 'var(--ivory)' }}
                   >
                     <span className="font-display italic text-lg">{artist}</span>
-                    <span className="font-mono text-[10px]" style={{ color: 'rgba(245,238,223,0.5)' }}>
+                    <span className="font-mono text-[10px]" style={{ color: 'rgba(var(--od-fg-rgb), 0.5)' }}>
                       {count} {count === 1 ? 'TRACK' : 'TRACKS'}
                     </span>
                   </button>
@@ -1864,7 +1926,7 @@ function CinemaRoom({ onBack }) {
           type="button"
           onClick={onBack}
           className="bg-transparent border-0 p-0 mb-5 font-mono-ed text-[10px] cursor-pointer"
-          style={{ color: 'rgba(245,238,223,0.55)' }}
+          style={{ color: 'rgba(var(--od-fg-rgb), 0.55)' }}
         >
           ← RETURN TO DESK
         </button>
@@ -1899,7 +1961,7 @@ function CinemaRoom({ onBack }) {
             <article key={film.id} className="group">
               {/* 16:9 Atmospheric Film Still Plate */}
               <div
-                className="aspect-video mb-4 relative overflow-hidden flex flex-col justify-between p-4"
+                className="od-dark aspect-video mb-4 relative overflow-hidden flex flex-col justify-between p-4"
                 style={{
                   background: `linear-gradient(135deg, ${film.palette[0]} 0%, ${film.palette[2]} 100%)`,
                   border: '1px solid var(--hairline-dark)',
@@ -1911,7 +1973,7 @@ function CinemaRoom({ onBack }) {
                     background: `radial-gradient(circle at 74% 32%, ${film.palette[1]}44 0%, transparent 58%)`,
                   }}
                 />
-                <div className="relative z-10 flex justify-between font-mono-ed text-[8.5px]" style={{ color: 'rgba(245,238,223,0.72)' }}>
+                <div className="relative z-10 flex justify-between font-mono-ed text-[8.5px]" style={{ color: 'rgba(var(--od-fg-rgb), 0.72)' }}>
                   <span>{film.frameCaption}</span>
                   <span>{film.runtime}</span>
                 </div>
@@ -1924,11 +1986,11 @@ function CinemaRoom({ onBack }) {
                 <span className="font-mono-ed text-[10px]" style={{ color: 'var(--gold)' }}>
                   {film.director}
                 </span>
-                <span className="font-mono text-[10px]" style={{ color: 'rgba(245,238,223,0.48)' }}>
+                <span className="font-mono text-[10px]" style={{ color: 'rgba(var(--od-fg-rgb), 0.48)' }}>
                   {film.year} · {film.mood.toUpperCase()}
                 </span>
               </div>
-              <p className="text-[14px] leading-relaxed m-0" style={{ color: 'rgba(245,238,223,0.74)' }}>
+              <p className="text-[14px] leading-relaxed m-0" style={{ color: 'rgba(var(--od-fg-rgb), 0.74)' }}>
                 {film.note}
               </p>
             </article>
@@ -1950,7 +2012,7 @@ function CameraRollRoom({ onBack }) {
           type="button"
           onClick={onBack}
           className="bg-transparent border-0 p-0 mb-5 font-mono-ed text-[10px] cursor-pointer"
-          style={{ color: 'rgba(245,238,223,0.55)' }}
+          style={{ color: 'rgba(var(--od-fg-rgb), 0.55)' }}
         >
           ← RETURN TO DESK
         </button>
@@ -1964,13 +2026,13 @@ function CameraRollRoom({ onBack }) {
               Contact <em className="font-normal italic">Sheet</em>
             </h1>
           </div>
-          <p className="text-[13.5px] m-0 max-w-[38ch]" style={{ color: 'rgba(245,238,223,0.62)' }}>
+          <p className="text-[13.5px] m-0 max-w-[38ch]" style={{ color: 'rgba(var(--od-fg-rgb), 0.62)' }}>
             Select any frame to inspect full-bleed. Replace placeholder tones with your real images in <code className="font-mono text-[11px]">CONTACT_SHEET_DATA</code>.
           </p>
         </div>
 
         {/* 35mm Film Strip Container */}
-        <div className="p-4 sm:p-6" style={{ backgroundColor: '#070609', border: '1px solid var(--hairline-dark)' }}>
+        <div className="od-dark p-4 sm:p-6" style={{ backgroundColor: '#070609', border: '1px solid var(--hairline-dark)' }}>
           {/* Top Sprocket Perforations */}
           <div className="flex justify-between gap-2 mb-5 opacity-35" aria-hidden="true">
             {Array.from({ length: 18 }).map((_, i) => (
@@ -1988,13 +2050,13 @@ function CameraRollRoom({ onBack }) {
               >
                 <div className="flex justify-between font-mono text-[9.5px] mb-1.5" style={{ color: 'var(--gold)' }}>
                   <span>▶ {frame.code}</span>
-                  <span style={{ color: 'rgba(245,238,223,0.45)' }}>{frame.date}</span>
+                  <span style={{ color: 'rgba(var(--od-fg-rgb), 0.45)' }}>{frame.date}</span>
                 </div>
                 <div
-                  className="aspect-[4/3] relative overflow-hidden flex items-end p-4 transition-transform duration-300 group-hover:scale-[1.01]"
+                  className="od-dark aspect-[4/3] relative overflow-hidden flex items-end p-4 transition-transform duration-300 group-hover:scale-[1.01]"
                   style={{
                     background: `linear-gradient(140deg, ${frame.tone[0]} 0%, #0D0B10 100%)`,
-                    border: '1px solid rgba(245,238,223,0.16)',
+                    border: '1px solid rgba(var(--od-fg-rgb), 0.16)',
                   }}
                 >
                   {frame.imageUrl ? (
@@ -2007,7 +2069,7 @@ function CameraRollRoom({ onBack }) {
                       }}
                     />
                   )}
-                  <span className="relative z-10 font-mono-ed text-[9px]" style={{ color: 'rgba(245,238,223,0.68)' }}>
+                  <span className="relative z-10 font-mono-ed text-[9px]" style={{ color: 'rgba(var(--od-fg-rgb), 0.68)' }}>
                     {frame.location}
                   </span>
                 </div>
@@ -2037,7 +2099,7 @@ function CameraRollRoom({ onBack }) {
             onClick={() => setActiveFrame(null)}
           >
             <div
-              className="max-w-2xl w-full p-5 sm:p-7"
+              className="od-dark max-w-2xl w-full p-5 sm:p-7"
               style={{ backgroundColor: '#110E15', border: '1px solid var(--hairline-dark)' }}
               onClick={(e) => e.stopPropagation()}
             >
@@ -2067,7 +2129,7 @@ function CameraRollRoom({ onBack }) {
                     className="w-full h-full flex items-center justify-center font-mono-ed text-[10px]"
                     style={{
                       background: `radial-gradient(circle at 60% 35%, ${activeFrame.tone[1]}40 0%, transparent 58%)`,
-                      color: 'rgba(245,238,223,0.55)',
+                      color: 'rgba(var(--od-fg-rgb), 0.55)',
                     }}
                   >
                     [PHOTOGRAPH PLACEHOLDER · {activeFrame.code}]
@@ -2075,7 +2137,7 @@ function CameraRollRoom({ onBack }) {
                 )}
               </div>
               <h2 className="font-display italic text-2xl m-0 mb-2">{activeFrame.title}</h2>
-              <p className="text-[14.5px] leading-relaxed m-0" style={{ color: 'rgba(245,238,223,0.72)' }}>
+              <p className="text-[14.5px] leading-relaxed m-0" style={{ color: 'rgba(var(--od-fg-rgb), 0.72)' }}>
                 {activeFrame.caption}
               </p>
             </div>
@@ -2214,7 +2276,7 @@ function DailyWordRoom({ onBack }) {
           type="button"
           onClick={onBack}
           className="bg-transparent border-0 p-0 mb-5 font-mono-ed text-[10px] cursor-pointer"
-          style={{ color: 'rgba(245,238,223,0.55)' }}
+          style={{ color: 'rgba(var(--od-fg-rgb), 0.55)' }}
         >
           ← RETURN TO DESK
         </button>
@@ -2226,7 +2288,7 @@ function DailyWordRoom({ onBack }) {
             backgroundColor: '#FBF7EC',
             color: '#2B2233',
             border: '1px solid rgba(43,34,51,0.16)',
-            boxShadow: '0 24px 54px rgba(0,0,0,0.55)',
+            boxShadow: '0 24px 54px rgba(var(--od-shadow-rgb), var(--od-shadow-a))',
           }}
         >
           <div className="text-center pb-4 mb-6" style={{ borderBottom: '1px solid var(--hairline-light)' }}>
@@ -2315,7 +2377,7 @@ function MarginsRoom({ onBack }) {
   return (
     <div className="archive-desk-bg min-h-[calc(100vh-56px)] py-10 px-5 sm:px-8 lg:px-10">
       <div className="max-w-[1120px] mx-auto">
-        <button type="button" onClick={() => selected ? setSelectedId(null) : onBack()} className="bg-transparent border-0 p-0 mb-5 font-mono-ed text-[10px] cursor-pointer" style={{ color: 'rgba(245,238,223,0.58)' }}>
+        <button type="button" onClick={() => selected ? setSelectedId(null) : onBack()} className="bg-transparent border-0 p-0 mb-5 font-mono-ed text-[10px] cursor-pointer" style={{ color: 'rgba(var(--od-fg-rgb), 0.58)' }}>
           ← {selected ? 'BACK TO THE MARGINS' : 'RETURN TO DESK'}
         </button>
         <section className="relative overflow-hidden p-7 sm:p-12" style={{ background: 'linear-gradient(135deg,#FBF7EC 0%,#F1E8D9 100%)', color: '#2B2233', boxShadow: '0 24px 60px rgba(0,0,0,.5)' }}>
@@ -2378,7 +2440,7 @@ function NotesRoom({ onBack }) {
           type="button"
           onClick={onBack}
           className="bg-transparent border-0 p-0 mb-5 font-mono-ed text-[10px] cursor-pointer"
-          style={{ color: 'rgba(245,238,223,0.55)' }}
+          style={{ color: 'rgba(var(--od-fg-rgb), 0.55)' }}
         >
           ← RETURN TO DESK
         </button>
@@ -2389,7 +2451,7 @@ function NotesRoom({ onBack }) {
           style={{
             backgroundColor: '#FBF7EC',
             color: '#2B2233',
-            boxShadow: '0 24px 60px rgba(0,0,0,0.55)',
+            boxShadow: '0 24px 60px rgba(var(--od-shadow-rgb), var(--od-shadow-a))',
           }}
         >
           <div className="pb-6 mb-9 flex flex-col sm:flex-row sm:items-end justify-between gap-4" style={{ borderBottom: '1px solid var(--hairline-light)' }}>
@@ -2591,7 +2653,7 @@ function MissingPieceModal({ onClose }) {
     >
       <div
         className="w-full max-w-md p-6 sm:p-8"
-        style={{ backgroundColor: '#FBF7EC', color: '#2B2233', boxShadow: '0 24px 60px rgba(0,0,0,0.6)' }}
+        style={{ backgroundColor: '#FBF7EC', color: '#2B2233', boxShadow: '0 24px 60px rgba(var(--od-shadow-rgb), var(--od-shadow-a))' }}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between pb-3 mb-5" style={{ borderBottom: '1px solid var(--hairline-light)' }}>
@@ -2690,7 +2752,7 @@ function ArchivalSlipModal({ serial, slipIndex, onNext, onClose }) {
     >
       <div
         className="w-full max-w-md p-7 sm:p-9"
-        style={{ backgroundColor: '#FBF7EC', color: '#2B2233', boxShadow: '0 24px 60px rgba(0,0,0,0.6)' }}
+        style={{ backgroundColor: '#FBF7EC', color: '#2B2233', boxShadow: '0 24px 60px rgba(var(--od-shadow-rgb), var(--od-shadow-a))' }}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between pb-3 mb-6" style={{ borderBottom: '1px solid var(--hairline-light)' }}>
@@ -2748,6 +2810,24 @@ export default function OddmentsPage() {
   const [slipIndex, setSlipIndex] = useState(0);
   const [toast, setToast] = useState(null);
   const stageRef = useRef(null);
+  // INTEGRATION: the desk was composed at 1440px. On wider screens everything scales up with the viewport,
+  // so the arrangement stays identical to the reference at every width (below 1440 the objects' own clamps apply).
+  const calcScale = () => Math.max(1, Math.min(1.7, (typeof window === 'undefined' ? 1440 : window.innerWidth) / 1440));
+  const [deskScale, setDeskScale] = useState(calcScale);
+  // INTEGRATION: render ONE desk layout at a time. Both used to be mounted (one hidden), and the hidden copy
+  // swallowed the shared SVG gradient ids, leaving e.g. the mobile camera body unpainted.
+  const [isWide, setIsWide] = useState(() => typeof window !== 'undefined' && window.matchMedia('(min-width: 900px)').matches);
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 900px)');
+    const on = () => setIsWide(mq.matches);
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
+  }, []);
+  useEffect(() => {
+    const onResize = () => setDeskScale(calcScale());
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
 
   const showToast = useCallback((text) => {
     setToast(text);
@@ -2800,16 +2880,16 @@ export default function OddmentsPage() {
       <header
         className="sticky top-0 z-40 h-14 px-4 sm:px-8 flex items-center justify-between gap-4"
         style={{
-          backgroundColor: 'rgba(11, 10, 13, 0.86)',
+          backgroundColor: 'var(--od-header-bg)',
           backdropFilter: 'blur(8px)',
-          borderBottom: '1px solid rgba(245, 238, 223, 0.1)',
+          borderBottom: '1px solid rgba(var(--od-fg-rgb), 0.1)',
         }}
       >
         <button
           type="button"
           onClick={() => navigate('/')} /* INTEGRATION: back to the homepage */
           className="bg-transparent border-0 p-0 font-mono-ed text-[10px] cursor-pointer shrink-0 transition-colors hover:text-[#D6B06C]"
-          style={{ color: 'rgba(245, 238, 223, 0.65)' }}
+          style={{ color: 'rgba(var(--od-fg-rgb), 0.65)' }}
         >
           ← Portfolio
         </button>
@@ -2846,21 +2926,11 @@ export default function OddmentsPage() {
             type="button"
             onClick={handleResetDesk}
             className="hidden sm:inline-block bg-transparent border-0 p-0 font-mono-ed text-[10px] cursor-pointer shrink-0 transition-colors hover:text-[#D6B06C]"
-            style={{ color: 'rgba(245, 238, 223, 0.58)' }}
+            style={{ color: 'rgba(var(--od-fg-rgb), 0.58)' }}
           >
             Reset Desk
           </button>
-          <span
-            style={{
-              '--m-ink': '#F5EEDF',
-              '--m-rule': 'rgba(245,238,223,0.3)',
-              '--m-toggle-bg': 'rgba(245,238,223,0.08)',
-              '--m-toggle-knob': '#F5EEDF',
-              '--m-toggle-glyph': '#0B0A0D',
-              '--m-theme-t': '0.7s',
-              display: 'inline-flex',
-            }}
-          >
+          <span style={{ display: 'inline-flex' }}>
             <ThemeToggle />
           </span>
         </div>
@@ -2873,9 +2943,9 @@ export default function OddmentsPage() {
           className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 font-mono-ed text-[10px] text-center"
           style={{
             backgroundColor: 'rgba(17, 13, 22, 0.94)',
-            color: 'var(--ivory)',
+            color: '#F5EEDF',
             border: '1px solid rgba(214, 176, 108, 0.45)',
-            boxShadow: '0 14px 32px rgba(0,0,0,0.6)',
+            boxShadow: '0 14px 32px rgba(var(--od-shadow-rgb), var(--od-shadow-a))',
           }}
         >
           {toast}
@@ -2886,20 +2956,21 @@ export default function OddmentsPage() {
       {view === 'home' && (
         <main className="archive-desk-bg flex-1 relative">
           {/* DESKTOP FREEFORM FLAT-LAY COLLAGE (>= 900px) */}
+          {isWide && (
           <div
             ref={stageRef}
-            className="hidden min-[900px]:block relative w-full max-w-[1440px] mx-auto overflow-hidden"
-            style={{ height: 'calc(100vh - 56px)', minHeight: '640px', maxHeight: '920px' }}
+            className="relative w-full overflow-hidden" /* INTEGRATION: full-width desk, as in the reference */
+            style={{ height: 'calc(100vh - 56px)', minHeight: '640px', '--desk-scale': deskScale }}
           >
             {/* Centerpiece Anchor: Rishika's / Archive */}
             <div
-              className="absolute left-1/2 top-[47%] -translate-x-1/2 -translate-y-1/2 text-center select-none pointer-events-none"
-              style={{ zIndex: 6 }}
+              className="absolute left-1/2 top-[45.7%] text-center select-none pointer-events-none"
+              style={{ zIndex: 6, transform: 'translate(-50%, -50%) scale(var(--desk-scale, 1))' }}
             >
               <h1
                 className="font-display font-bold m-0 tracking-tight"
                 style={{
-                  fontSize: 'clamp(4.4rem, 7.6vw, 7.2rem)',
+                  fontSize: 'clamp(4.4rem, 7.6vw, 109px)',
                   lineHeight: 0.86,
                   color: 'var(--ivory)',
                 }}
@@ -2916,7 +2987,7 @@ export default function OddmentsPage() {
                   backgroundColor: '#F5EEDF',
                   color: '#4B3C63',
                   transform: 'rotate(-14deg) translate(-72px, -6px)',
-                  boxShadow: '0 8px 18px rgba(0,0,0,0.55)',
+                  boxShadow: '0 8px 18px rgba(var(--od-shadow-rgb), var(--od-shadow-a))',
                 }}
               >
                 N° 06
@@ -3078,9 +3149,11 @@ export default function OddmentsPage() {
               <CrosswordObject />
             </DraggableDeskObject>
           </div>
+          )}
 
           {/* MOBILE RECOMPOSED DARK COLLAGE (< 900px) */}
-          <div className="min-[900px]:hidden px-5 py-10 max-w-xl mx-auto">
+          {!isWide && (
+          <div className="px-5 py-10 max-w-xl mx-auto">
             <div className="text-center mb-10">
               <h1 className="font-display font-bold text-5xl m-0 leading-[0.88]" style={{ color: 'var(--ivory)' }}>
                 Rishika’s
@@ -3096,47 +3169,48 @@ export default function OddmentsPage() {
             </div>
 
             <div className="grid grid-cols-2 gap-x-5 gap-y-10 items-center justify-items-center">
-              <button type="button" onClick={() => setView('records')} className="bg-transparent border-0 p-0 cursor-pointer flex flex-col items-center gap-2">
+              <button type="button" onClick={() => setView('records')} className="od-mobile-obj bg-transparent border-0 p-0 cursor-pointer flex flex-col items-center gap-2">
                 <VinylAndSleeveObject />
                 <span className="font-mono-ed text-[9px]" style={{ color: 'var(--gold)' }}>RECORDS</span>
               </button>
 
-              <button type="button" onClick={() => setView('camera')} className="bg-transparent border-0 p-0 cursor-pointer flex flex-col items-center gap-2">
+              <button type="button" onClick={() => setView('camera')} className="od-mobile-obj bg-transparent border-0 p-0 cursor-pointer flex flex-col items-center gap-2">
                 <RetroCameraObject />
                 <span className="font-mono-ed text-[9px]" style={{ color: 'var(--gold)' }}>CAMERA ROLL</span>
               </button>
 
-              <button type="button" onClick={() => setView('cinema')} className="bg-transparent border-0 p-0 cursor-pointer flex flex-col items-center gap-2">
+              <button type="button" onClick={() => setView('cinema')} className="od-mobile-obj bg-transparent border-0 p-0 cursor-pointer flex flex-col items-center gap-2">
                 <CinemaStubObject />
                 <span className="font-mono-ed text-[9px]" style={{ color: 'var(--gold)' }}>CINEMA</span>
               </button>
 
-              <button type="button" onClick={() => setView('daily')} className="bg-transparent border-0 p-0 cursor-pointer flex flex-col items-center gap-2">
+              <button type="button" onClick={() => setView('daily')} className="od-mobile-obj bg-transparent border-0 p-0 cursor-pointer flex flex-col items-center gap-2">
                 <CrosswordObject />
                 <span className="font-mono-ed text-[9px]" style={{ color: 'var(--gold)' }}>DAILY WORD</span>
               </button>
 
-              <button type="button" onClick={() => setView('margins')} className="bg-transparent border-0 p-0 cursor-pointer flex flex-col items-center gap-2">
+              <button type="button" onClick={() => setView('margins')} className="od-mobile-obj bg-transparent border-0 p-0 cursor-pointer flex flex-col items-center gap-2">
                 <VellumEnvelopeObject />
                 <span className="font-mono-ed text-[9px]" style={{ color: 'var(--gold)' }}>THE MARGINS</span>
               </button>
 
-              <button type="button" onClick={() => setOpenOverlay('jigsaw')} className="bg-transparent border-0 p-0 cursor-pointer flex flex-col items-center gap-2">
+              <button type="button" onClick={() => setOpenOverlay('jigsaw')} className="od-mobile-obj bg-transparent border-0 p-0 cursor-pointer flex flex-col items-center gap-2">
                 <PressedFlowerObject />
                 <span className="font-mono-ed text-[9px]" style={{ color: 'var(--gold)' }}>MISSING PIECE</span>
               </button>
 
-              <button type="button" onClick={openSlip} className="bg-transparent border-0 p-0 cursor-pointer flex flex-col items-center gap-2">
+              <button type="button" onClick={openSlip} className="od-mobile-obj bg-transparent border-0 p-0 cursor-pointer flex flex-col items-center gap-2">
                 <TravelcardObject />
                 <span className="font-mono-ed text-[9px]" style={{ color: 'var(--gold)' }}>ARCHIVAL SLIP</span>
               </button>
 
-              <button type="button" onClick={() => setView('notes')} className="bg-transparent border-0 p-0 cursor-pointer flex flex-col items-center gap-2">
+              <button type="button" onClick={() => setView('notes')} className="od-mobile-obj bg-transparent border-0 p-0 cursor-pointer flex flex-col items-center gap-2">
                 <MustardPaperNoteObject />
                 <span className="font-mono-ed text-[9px]" style={{ color: 'var(--gold)' }}>CURRENTLY</span>
               </button>
             </div>
           </div>
+          )}
         </main>
       )}
 
