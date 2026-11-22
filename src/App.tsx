@@ -5,6 +5,7 @@ import { ThemeProvider } from './context/ThemeContext';
 import Grain from './components/layout/Grain';
 import PageShell from './components/magazine/PageShell';
 import HomePage from './pages/HomePage';
+import AboutPage from './pages/AboutPage';
 
 // the existing Oddments page, loaded only when visited
 const OddmentsPage = lazy(() => import('./pages/oddments/OddmentsPage'));
@@ -32,7 +33,7 @@ export default function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/oddments" element={<OddmentsPage />} />
           <Route path="/projects" element={<ProjectsPlaceholder />} />
-          <Route path="/about" element={<ComingSoon title="About" />} />
+          <Route path="/about" element={<AboutPage />} />
           <Route path="/beyond" element={<ComingSoon title="Beyond" />} />
           <Route path="/resume" element={<ComingSoon title="Resume" />} />
           <Route path="/contact" element={<ComingSoon title="Contact" />} />
