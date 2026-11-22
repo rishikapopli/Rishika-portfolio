@@ -12,12 +12,20 @@
  */
 
 export const NAV = [
-  { label: 'About', to: '/about' },
-  { label: 'Projects', to: '/projects' },
-  { label: 'Beyond', to: '/beyond' },
-  { label: 'Oddments', to: '/oddments' },
-  { label: 'Resume', to: '/resume' },
-  { label: 'Contact', to: '/contact' },
+  { label: 'About', to: '#about' },
+  { label: 'Projects', to: '#projects' },
+  { label: 'Beyond', to: '#beyond' },
+  { label: 'Oddments', to: '/oddments' }, // a separate experience, not a chapter of the scroll
+  { label: 'Resume', to: '#resume' },
+  { label: 'Contact', to: '#contact' },
+] as const;
+
+/** Chapters of the continuous portfolio, in reading order (anchors). */
+export const CHAPTERS = [
+  { id: 'projects', n: '03', title: 'Projects', note: 'Selected projects and detailed showcases' },
+  { id: 'beyond', n: '04', title: 'Beyond', note: 'Hackathons, communities and experiences' },
+  { id: 'resume', n: '05', title: 'Resume', note: 'Education, skills and experience' },
+  { id: 'contact', n: '06', title: 'Contact', note: 'A closing note, and how to reach me' },
 ] as const;
 
 export const COVER_COPY = {
@@ -36,7 +44,7 @@ export const STATEMENT = {
   label: 'In brief',
   text: 'I study computer science and I am most at home where intelligent systems meet deliberate visual storytelling. Good engineering rarely needs to shout; it shows up in clean models, calm interfaces and decisions you can explain.',
   emphasis: ['intelligent', 'systems', 'visual', 'storytelling.'],
-  cta: { label: 'More about me', to: '/about' },
+  cta: { label: 'More about me', to: '#about' },
 };
 
 export interface CollagePhoto {

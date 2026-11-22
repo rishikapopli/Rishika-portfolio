@@ -1,12 +1,46 @@
 import { useEffect, useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, m } from 'framer-motion';
 import ThemeToggle from './ThemeToggle';
 import { NAV } from '../../data/magazine';
 
+const SECTION_IDS = NAV.filter((n) => n.to.startsWith('#')).map((n) => n.to.slice(1));
+
+/** The one site header. Section links scroll the continuous page; Oddments is a separate route. */
 export default function MagazineHeader() {
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState('');
   const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const onHome = pathname === '/';
+
+  // scroll-spy: the active item is the last chapter whose top has passed ~38% of the viewport
+  useEffect(() => {
+    if (!onHome) {
+      setActive('');
+      return;
+    }
+    let raf = 0;
+    const on = () => {
+      raf = 0;
+      const line = window.innerHeight * 0.38;
+      let cur = '';
+      for (const id of SECTION_IDS) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= line) cur = id;
+      }
+      setActive(cur);
+    };
+    const tick = () => { if (!raf) raf = requestAnimationFrame(on); };
+    on();
+    window.addEventListener('scroll', tick, { passive: true });
+    window.addEventListener('resize', tick);
+    return () => {
+      window.removeEventListener('scroll', tick);
+      window.removeEventListener('resize', tick);
+      if (raf) cancelAnimationFrame(raf);
+    };
+  }, [onHome]);
 
   useEffect(() => {
     setOpen(false);
@@ -21,19 +55,38 @@ export default function MagazineHeader() {
     };
   }, [open]);
 
+  const toSection = (id: string) => (e: React.MouseEvent) => {
+    e.preventDefault();
+    setOpen(false);
+    if (onHome) document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    else navigate('/', { state: { scrollTo: id } });
+  };
+  const toTop = (e: React.MouseEvent) => {
+    if (!onHome) return;
+    e.preventDefault();
+    setOpen(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
-    <header className="mh" data-intro="header">
-      <Link to="/" className="mh__brand" aria-label="Rishika Popli — home">
+    <header className="mh">
+      <Link to="/" className="mh__brand" aria-label="Rishika Popli — back to the cover" onClick={toTop}>
         Rishika <span>Popli</span>
       </Link>
 
       <div className="mh__right">
         <nav className="mh__nav" aria-label="Primary">
-          {NAV.map((item) => (
-            <NavLink key={item.to} to={item.to} className="mh__link">
-              {item.label}
-            </NavLink>
-          ))}
+          {NAV.map((item) =>
+            item.to.startsWith('#') ? (
+              <a key={item.to} href="#/" className="mh__link" aria-current={active === item.to.slice(1) ? 'true' : undefined} onClick={toSection(item.to.slice(1))}>
+                {item.label}
+              </a>
+            ) : (
+              <NavLink key={item.to} to={item.to} className="mh__link">
+                {item.label}
+              </NavLink>
+            ),
+          )}
         </nav>
         <ThemeToggle />
         <button
@@ -66,7 +119,11 @@ export default function MagazineHeader() {
                 animate={{ opacity: 1, y: 0, transition: { delay: 0.25 + i * 0.05, duration: 0.6 } }}
                 exit={{ opacity: 0 }}
               >
-                <Link to={item.to}>{item.label}</Link>
+                {item.to.startsWith('#') ? (
+                  <a href="#/" onClick={toSection(item.to.slice(1))}>{item.label}</a>
+                ) : (
+                  <Link to={item.to}>{item.label}</Link>
+                )}
               </m.div>
             ))}
           </m.nav>

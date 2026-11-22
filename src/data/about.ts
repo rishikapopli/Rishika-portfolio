@@ -1,115 +1,73 @@
 /*
- * ABOUT — all copy lives here.
- *
- * • Anything in [square brackets] is a placeholder: replace it, or delete the line.
- * • The story below is a DRAFT in a plausible voice. Rewrite it in your own words.
- *   It deliberately contains no dates, marks or personal facts, so nothing false can slip through.
- * • Photos: put a file in /public/images/about/ and set `src`. While `src` is empty a labelled placeholder shows.
+ * ABOUT — page 02. All copy lives here.
+ * [Square brackets] are placeholders: replace them, or delete the line.
+ * Nothing is invented: personal facts, achievements and dates are yours to add.
  */
-import { RECORDS_DATA } from '../pages/oddments/records-data';
+export const ABOUT = {
+  label: 'From the editor · Page 02',
+  title: 'About Rishika',
+  subtitle: 'A student, builder and curious mind.',
 
-export const OPENING = {
-  label: 'About — a self-portrait',
-  intro:
-    'Computer science student specialising in AI. Someone who builds things, explores ideas, and cares about the creative experience behind technology.',
-  portrait: {
+  photo: {
     src: '/images/portrait-800w.webp',
     srcSet: '/images/portrait-400w.webp 400w, /images/portrait-800w.webp 800w, /images/portrait-1200w.webp 1200w',
     alt: 'Portrait of Rishika Popli',
-    caption: 'Fig. 01 — [Add a caption: where / when this was taken]',
+    caption: 'FIG. 02 — RISHIKA',
+    reveal: '[Add where and when this was taken]',
   },
-};
 
-export const STORY = {
-  label: 'In my own words',
-  pullQuote:
-    'Clarity is a form of care — in code architecture, in how an AI system explains itself, and in the whitespace around a headline.',
-  chapters: [
-    {
-      tag: 'I. On curiosity',
-      text: [
-        'I want to know how things work. Not just that a button does something, but why it does that and what happens underneath when I press it. Curiosity is less a trait for me than a default setting.',
-        'It makes me a slow person to hurry and a good person to have around when something is confusing.',
-      ],
-    },
-    {
-      tag: 'II. On learning',
-      text: [
-        'I learn by building a small, slightly wrong version of something and then fixing it until it is right. I read the documentation after I have been confused, not before. I would rather understand one thing properly than know the names of ten.',
-      ],
-    },
-    {
-      tag: 'III. On seeing',
-      text: [
-        'I notice details: the spacing of a headline, how an interface settles after you tap it, how a photograph has been cropped. To me engineering and design are the same discipline wearing different clothes, and the best work has both.',
-      ],
-    },
-  ],
-};
+  personality: {
+    lead: 'Rishika is someone who…',
+    words: [
+      { k: 'Builds.', d: 'Turns an idea into something that works, then keeps refining it until it also feels right.' },
+      { k: 'Learns.', d: 'Goes underneath the surface first. One idea properly understood beats ten half-known ones.' },
+      { k: 'Explores.', d: 'Follows curiosity across AI, design, music and places, and looks for what connects them.' },
+      { k: 'Experiments.', d: 'Makes a small, slightly wrong version first, and learns from whatever breaks.' },
+    ],
+  },
 
-export const ACADEMIC = {
-  label: 'The academic chapter',
-  institution: 'UPES',
-  programme: 'B.Tech Computer Science Engineering with Artificial Intelligence',
-  year: '[Add current year, e.g. 2nd year]',
-  semester: '[Add current semester]',
-  cgpa: '[ CGPA ]', // replace with e.g. '8.9'
-  cgpaNote: '[Add scale, e.g. out of 10 · as of semester N]',
-  schools: [
-    { level: 'Class XII', school: '[Add school name]', board: '[Add board]', year: '[Add year]', result: '[Add result]' },
-    { level: 'Class X', school: '[Add school name]', board: '[Add board]', year: '[Add year]', result: '[Add result]' },
-  ],
-  interests: ['Artificial intelligence', 'Web and product engineering', 'Visual design and typography'],
-  achievements: '[Add verified academic achievements, or delete this line]',
-};
+  /** Words in the intro that reveal a small note on hover or focus. Use {word} markers in `intro`. */
+  intro: 'I’m studying Computer Science at UPES, with a focus on {ai}. Most of my time goes into turning ideas into {products}, exploring technologies I don’t understand yet, and finding ways to make them feel considered and human. I like knowing how {systems} work, and I learn best through small, quick {experiments}.',
+  inline: {
+    ai: { text: 'AI', note: 'ORAYA and JurisAI, two AI projects, live on my Projects page.' },
+    products: { text: 'products', note: '[Add a note about a product you built or admire]' },
+    systems: { text: 'systems', note: '[Add a note about what you like about how systems work]' },
+    experiments: { text: 'experiments', note: '[Add a note about an experiment you enjoyed]' },
+  } as Record<string, { text: string; note: string }>,
 
-export interface PhotoSlot {
-  id: string;
-  label: string;
-  caption: string;
-  note?: string; // handwritten-style annotation
-  src?: string;
-  ratio: number; // width / height
-  w: string; // % of the collage width
-  l: string;
-  t: string;
-  rot: string;
-  z: number;
-}
-
-export const OUTSIDE = {
-  label: 'Off the syllabus',
-  title: 'The rest of me',
-  lede: 'A few things that have nothing to do with a transcript.',
-  photos: [
-    { id: 'p1', label: 'Travel', caption: '[Add a place]', note: 'somewhere I keep going back to', ratio: 4 / 5, w: '38%', l: '0%', t: '4%', rot: '-3deg', z: 2 },
-    { id: 'p2', label: 'Photography', caption: '[Add a photograph you made]', ratio: 5 / 4, w: '44%', l: '40%', t: '0%', rot: '2.5deg', z: 3 },
-    { id: 'p3', label: 'Music', caption: '[Add a record sleeve or a gig]', note: 'on repeat', ratio: 1, w: '30%', l: '12%', t: '50%', rot: '2deg', z: 4 },
-    { id: 'p4', label: 'Design', caption: '[Add a poster, a page, a detail]', ratio: 4 / 5, w: '32%', l: '46%', t: '44%', rot: '-2deg', z: 5 },
-    { id: 'p5', label: 'Small things', caption: '[Add something small]', note: 'little details', ratio: 1, w: '22%', l: '76%', t: '30%', rot: '4deg', z: 1 },
-  ] as PhotoSlot[],
-  items: [
-    { k: 'Music', v: [...new Set(RECORDS_DATA.map((r) => r.artist))].join(' · '), real: true, note: 'From my Afterhours archive.' },
-    { k: 'Photography', v: '[What you like to photograph, and why]' },
-    { k: 'Travelling', v: '[Places, or the way you like to travel]' },
-    { k: 'Design', v: '[Designers, publications, posters, interfaces you admire]' },
-    { k: 'Small curiosities', v: '[Things you collect, notice or can’t stop reading about]' },
-  ],
-};
-
-export const CURRENTLY = {
-  label: 'Currently',
-  updated: '[Add the month you last updated this]',
   columns: [
-    { h: 'Learning', items: ['[Add what you are learning]'] },
-    { h: 'Exploring', items: ['[Add what you are exploring]'] },
-    { h: 'Curious about', items: ['[Add what keeps pulling you in]'] },
-    { h: 'Looking forward to', items: ['[Add something ahead of you]'] },
+    {
+      n: '01', h: 'The builder',
+      text: [
+        'Computer science is where my curiosity has the most room to move. I like the moment a vague problem turns into pieces I can see, and then into something that works.',
+        'AI interests me most right now: partly for what it can do, partly for how it explains itself. I’m drawn to building products because they have to survive contact with real people.',
+      ],
+    },
+    {
+      n: '02', h: 'Beyond the screen',
+      text: [
+        'Away from the keyboard I’m interested in photography, travel, music, reading and design. [Add a sentence about what you photograph, or somewhere you’ve travelled.]',
+        'None of it feels separate from the rest. The things I notice outside technology are usually the things that end up in what I build.',
+      ],
+    },
   ],
-};
 
-export const CLOSING = {
-  statement: ['Still figuring things out.', 'Building along the way.'],
-  note: '[Add a short, personal note: one or two sentences in your own voice.]',
-  cta: { label: 'Read my résumé', to: '/resume' },
+  /** Three numbered notes under the introduction. Click to open. */
+  notes: [
+    { n: '01', h: 'A small habit', text: '[Add a short personal detail]' },
+    { n: '02', h: 'A firm opinion', text: '[Add a short personal detail]' },
+    { n: '03', h: 'A recent obsession', text: '[Add a short personal detail]' },
+  ],
+
+  quote: {
+    text: 'Clarity is a form of care: in code architecture, in how an AI system explains itself, and in the whitespace around a headline.',
+    by: 'A working principle',
+  },
+
+  strip: [
+    { k: 'Discipline', v: 'Computer Science Engineering (Artificial Intelligence), UPES' },
+    { k: 'Interests', v: 'Music, photography, travel, reading, design' },
+    { k: 'Always curious about', v: 'How systems work, and how they feel to use' },
+    { k: 'Currently exploring', v: '[Add what you’re exploring]' },
+  ],
 };

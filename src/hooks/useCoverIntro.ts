@@ -34,7 +34,6 @@ export function useCoverIntro(root: RefObject<HTMLElement | null>) {
         // starting poses first, then reveal the DOM (CSS hides [data-intro] while pending)
         gsap.set(frame.slice(0, 1).concat(frame.slice(2, 3)), { scaleX: 0 });
         gsap.set(frame.slice(1, 2).concat(frame.slice(3, 4)), { scaleY: 0 });
-        gsap.set(q('[data-intro="header"]'), { y: -14, autoAlpha: 0 });
         gsap.set([...lines1, ...lines2], { yPercent: 118, opacity: 1 });
         gsap.set(pols, { y: 90, autoAlpha: 0, scale: 0.93, rotation: () => gsap.utils.random(-5, 5) });
         gsap.set(bots, { autoAlpha: 0, scale: 0.86 });
@@ -49,11 +48,10 @@ export function useCoverIntro(root: RefObject<HTMLElement | null>) {
           },
         });
 
-        if (import.meta.env.DEV) (window as unknown as { __introTl?: gsap.core.Timeline }).__introTl = tl;
+        if (import.meta.env.DEV) { (window as unknown as { __introTl?: gsap.core.Timeline; __gsap?: typeof gsap }).__introTl = tl; (window as unknown as { __gsap?: typeof gsap }).__gsap = gsap; }
 
         tl.to(frame.slice(0, 1).concat(frame.slice(2, 3)), { scaleX: 1, duration: 1.4, ease: 'power2.inOut', stagger: 0.12 }, 0)
           .to(frame.slice(1, 2).concat(frame.slice(3, 4)), { scaleY: 1, duration: 1.4, ease: 'power2.inOut', stagger: 0.12 }, 0.1)
-          .to(q('[data-intro="header"]'), { y: 0, autoAlpha: 1, duration: 0.9 }, 0.45)
           .to(lines1, { yPercent: 0, duration: 1.25, ease: 'power4.out', stagger: 0.05 }, 0.8)
           .to(lines2, { yPercent: 0, duration: 1.25, ease: 'power4.out', stagger: 0.06 }, 1.1)
           .to(pols, { y: 0, autoAlpha: 1, scale: 1, rotation: 0, duration: 1.3, ease: 'expo.out', stagger: 0.16 }, 1.45)

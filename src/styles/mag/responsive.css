@@ -13,7 +13,7 @@
 /* ── tablet + mobile: scrolling composition ── */
 @media (max-width: 1000px) {
   .cover { height: auto; min-height: 100svh; }
-  .cover__inner { grid-template-rows: auto auto auto; }
+  .cover__inner { grid-template-rows: auto auto; }
   .mh__nav { display: none; }
   .mh__menu-btn { display: inline-block; }
 

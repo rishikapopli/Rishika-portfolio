@@ -1,5 +1,4 @@
 import MagazineFrame from './MagazineFrame';
-import MagazineHeader from './MagazineHeader';
 import HeroTitle from './HeroTitle';
 import BotanicalElement from './BotanicalElement';
 import SignatureFlower from './SignatureFlower';
@@ -16,7 +15,6 @@ export default function MagazineCover() {
       <div className="cover__stripes" aria-hidden="true" />
       <MagazineFrame />
       <div className="cover__inner">
-        <MagazineHeader />
         <div className="hero">
           <div className="hero__left">
             <HeroTitle>

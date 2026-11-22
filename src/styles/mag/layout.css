@@ -65,8 +65,9 @@
   z-index: 4;
   height: 100%;
   display: grid;
-  grid-template-rows: auto minmax(0, 1fr) auto;
-  padding: var(--m-frame-inset) calc(var(--m-frame-inset) + var(--m-gutter));
+  grid-template-rows: minmax(0, 1fr) auto;
+  /* the fixed site header occupies the top band */
+  padding: calc(var(--m-frame-inset) + var(--m-header-h)) calc(var(--m-frame-inset) + var(--m-gutter)) var(--m-frame-inset);
 }
 
 /* ── frame: four hairlines that draw in ── */
@@ -143,7 +144,7 @@
 .mh__nav:hover .mh__link:not(:hover) { opacity: 0.45; }
 .mh__nav .mh__link:hover { translate: 0 -1px; letter-spacing: 0.2em; }
 .mh__link:hover::after,
-.mh__link[aria-current='page']::after { transform: scaleX(1); transform-origin: left; }
+.mh__link[aria-current]::after { transform: scaleX(1); transform-origin: left; }
 .mh__menu-btn {
   display: none;
   font-family: var(--m-mono);
@@ -313,6 +314,32 @@
 
 /* ── placeholder shell for routes not designed yet ── */
 .mag--shell { min-height: 100svh; }
-.shell { position: relative; z-index: 4; padding: var(--m-frame-inset) calc(var(--m-frame-inset) + var(--m-gutter)); min-height: 100svh; display: flex; flex-direction: column; }
+.shell { position: relative; z-index: 4; padding: calc(var(--m-frame-inset) + var(--m-header-h)) calc(var(--m-frame-inset) + var(--m-gutter)) var(--m-frame-inset); min-height: 100svh; display: flex; flex-direction: column; }
 .shell__main { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
 .shell__title { margin: 0; font-family: var(--m-display); font-weight: 800; font-size: clamp(48px, 10vw, 140px); line-height: 1; letter-spacing: -0.03em; text-transform: uppercase; }
+
+/* ── the persistent site header (same wordmark, links and toggle as the homepage) ── */
+.site-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 90;
+  padding: var(--m-frame-inset) calc(var(--m-frame-inset) + var(--m-gutter)) 0;
+  color: var(--m-ink);
+  animation: site-header-in 0.9s var(--m-ease) 0.3s both;
+  transition: background-color 0.4s ease;
+}
+.site-header.is-stuck { background: color-mix(in srgb, var(--m-bg) 95%, transparent); }
+.site-header .mh { max-width: 1360px; margin-inline: auto; }
+@keyframes site-header-in { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .site-header { animation: none; } }
+
+/* ── continuous scroll: chapters sit below the fixed header ── */
+#about, .chapter { scroll-margin-top: calc(var(--m-frame-inset) + var(--m-header-h)); }
+.chapter { position: relative; z-index: 4; min-height: 70svh; display: flex; align-items: center; padding: clamp(60px, 8vw, 110px) calc(var(--m-frame-inset) + var(--m-gutter)); }
+.chapter__inner { width: 100%; max-width: 1280px; margin: 0 auto; }
+.chapter__rule { display: block; height: 1px; background: var(--m-ink); opacity: 0.8; margin-bottom: 16px; }
+.chapter__meta { margin: 0; color: var(--m-ink-soft); }
+.chapter__title { margin: clamp(10px, 2vw, 22px) 0 0; font-family: var(--m-display); font-weight: 800; font-size: clamp(3.2rem, 11vw, 9.5rem); line-height: 0.9; letter-spacing: -0.04em; text-transform: uppercase; }
+.chapter__title > span { display: block; overflow: hidden; padding: 0.04em 0 0.12em; }
+.chapter__title > span > span { display: inline-block; }
+.chapter__note { margin: 18px 0 0; color: var(--m-ink-soft); }
