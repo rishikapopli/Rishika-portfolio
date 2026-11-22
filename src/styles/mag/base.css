@@ -1,0 +1,68 @@
+/* ══════════════════════════════════════════════
+   MAGAZINE · BASE
+   Scoped to .mag so Oddments and other routes stay isolated.
+   ══════════════════════════════════════════════ */
+
+html {
+  background: var(--m-bg);
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--m-bg);
+  color: var(--m-ink);
+  transition: background-color var(--m-theme-t) ease, color var(--m-theme-t) ease;
+}
+
+.mag {
+  position: relative;
+  isolation: isolate;
+  color: var(--m-ink);
+  background: var(--m-bg);
+  font-family: var(--m-sans);
+  overflow-x: clip;
+  transition: background-color var(--m-theme-t) ease, color var(--m-theme-t) ease;
+}
+
+.mag a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.mag *:focus-visible {
+  outline: 2px solid var(--m-ink);
+  outline-offset: 4px;
+}
+
+/* theme transition for text/rules without touching transforms */
+.mag .mh,
+.mag .mh *,
+.mag .intro *,
+.mag .mf,
+.mag .mf *,
+.mag .statement * {
+  transition-property: color, background-color, border-color, fill, stroke, opacity, translate, transform;
+  transition-duration: var(--m-theme-t), var(--m-theme-t), var(--m-theme-t), var(--m-theme-t), var(--m-theme-t), 0.5s, 0.6s, 0.6s;
+  transition-timing-function: ease, ease, ease, ease, ease, ease, var(--m-ease), var(--m-ease);
+}
+
+/* paper grain */
+.mag-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: var(--m-grain-opacity);
+  mix-blend-mode: var(--m-grain-blend);
+  background-image: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  transition: opacity var(--m-theme-t) ease;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

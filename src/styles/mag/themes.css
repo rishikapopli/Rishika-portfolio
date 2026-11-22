@@ -1,0 +1,57 @@
+/* ══════════════════════════════════════════════
+   MAGAZINE · THEMES
+   Light is the default. Dark is its own composition,
+   not an inversion: deeper stage, champagne type,
+   aged-paper prints and gold accents.
+   ══════════════════════════════════════════════ */
+
+:root,
+:root[data-theme='light'] {
+  --m-bg: var(--m-ivory);
+  --m-ink: var(--m-plum);
+  --m-ink-soft: rgba(37, 27, 41, 0.66);
+  --m-rule: rgba(37, 27, 41, 0.34);
+  --m-rule-faint: rgba(37, 27, 41, 0.14);
+  --m-accent: var(--m-butter);
+  --m-paper: #fbf6ea;
+  --m-paper-edge: #e9dfcb;
+  --m-photo-shadow: 36, 22, 40;
+  --m-shadow-a: 0.22;
+  --m-grain-opacity: 0.075;
+  --m-grain-blend: multiply;
+  --m-tape: 197, 178, 222;
+  --m-tape-2: 226, 205, 160;
+  --m-photo-filter: none;
+  --m-light-layer: 1;
+  --m-dark-layer: 0;
+  --m-botanical-shadow: 0.3;
+  --m-toggle-bg: rgba(37, 27, 41, 0.06);
+  --m-toggle-knob: var(--m-plum);
+  --m-toggle-glyph: var(--m-ivory);
+  --m-menu-bg: var(--m-ivory);
+}
+
+:root[data-theme='dark'] {
+  --m-bg: var(--m-charcoal);
+  --m-ink: var(--m-champagne);
+  --m-ink-soft: rgba(233, 220, 203, 0.7);
+  --m-rule: rgba(233, 220, 203, 0.32);
+  --m-rule-faint: rgba(233, 220, 203, 0.12);
+  --m-accent: var(--m-gold);
+  --m-paper: #e4d6c3;
+  --m-paper-edge: #bfae97;
+  --m-photo-shadow: 6, 3, 8;
+  --m-shadow-a: 0.55;
+  --m-grain-opacity: 0.09;
+  --m-grain-blend: soft-light;
+  --m-tape: 169, 149, 200;
+  --m-tape-2: 201, 170, 120;
+  --m-photo-filter: brightness(0.93) saturate(0.95);
+  --m-light-layer: 0;
+  --m-dark-layer: 1;
+  --m-botanical-shadow: 0.6;
+  --m-toggle-bg: rgba(233, 220, 203, 0.1);
+  --m-toggle-knob: var(--m-champagne);
+  --m-toggle-glyph: var(--m-charcoal);
+  --m-menu-bg: var(--m-charcoal);
+}

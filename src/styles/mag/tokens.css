@@ -1,0 +1,37 @@
+/* ══════════════════════════════════════════════
+   MAGAZINE · DESIGN TOKENS
+   Raw palette + type + motion values. Theme files map these
+   onto semantic roles (--m-bg, --m-ink, …).
+   ══════════════════════════════════════════════ */
+
+:root {
+  /* light palette */
+  --m-ivory: #f7f2e9;
+  --m-lavender-pale: #e9e0ef;
+  --m-blush-soft: #f0dde1;
+  --m-plum: #251b29;
+  --m-butter: #f1d77b;
+
+  /* dark palette */
+  --m-charcoal: #211921;
+  --m-plum-2: #302332;
+  --m-lavender: #a995c8;
+  --m-champagne: #e9dccb;
+  --m-blush: #c994a5;
+  --m-gold: #d6b75f;
+
+  /* type */
+  --m-display: 'Bodoni Moda', 'Didot', 'Bodoni 72', Georgia, serif;
+  --m-sans: 'Schibsted Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --m-mono: 'DM Mono', ui-monospace, Menlo, monospace;
+
+  /* layout */
+  --m-frame-inset: clamp(10px, 1.4vw, 22px);
+  --m-gutter: clamp(18px, 3.2vw, 56px);
+  --m-header-h: clamp(52px, 5.4vw, 68px);
+
+  /* motion */
+  --m-ease: cubic-bezier(0.22, 0.8, 0.18, 1);
+  --m-ease-soft: cubic-bezier(0.3, 0.7, 0.2, 1);
+  --m-theme-t: 0.7s;
+}

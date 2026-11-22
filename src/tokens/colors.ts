@@ -1,0 +1,28 @@
+export const COLORS = {
+  light: {
+    paper: '#FBF7EC',
+    ivory: '#F5EEDF',
+    ink: '#2B2233',
+    graphite: '#6A6072',
+    lav: '#C7B8E8',
+    blush: '#F3BFC8',
+    butter: '#F3DC85',
+    stem: '#7F9A74',
+    lavWash: '#E8E0F4',
+    blushWash: '#F9E3E5',
+    butterWash: '#F8EFC4',
+  },
+  dark: {
+    paper: '#1C1726',
+    ivory: '#161222',
+    ink: '#F0E8D8',
+    graphite: '#9B90A8',
+    lav: '#B5A4D8',
+    blush: '#E0A8B2',
+    butter: '#E0C86E',
+    stem: '#8FB282',
+    lavWash: '#201B2E',
+    blushWash: '#251C22',
+    butterWash: '#242018',
+  },
+} as const;

@@ -1,0 +1,79 @@
+/* ═══════════════════════════════════════════════
+   EDITORIAL BUTTON SYSTEM
+   ═══════════════════════════════════════════════ */
+
+.ed-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 18px;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background-color: var(--paper);
+  border: 1px solid var(--ink);
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+  white-space: nowrap;
+}
+
+.ed-btn:hover {
+  background-color: var(--ivory);
+}
+
+.ed-btn-ink {
+  background-color: var(--ink);
+  color: var(--ivory);
+}
+
+.ed-btn-ink:hover {
+  background-color: #3d3348;
+}
+
+/* ═══════════════════════════════════════════════
+   EDITORIAL SECTION DIVIDERS
+   ═══════════════════════════════════════════════ */
+
+.ed-section-rule {
+  border: none;
+  border-top: 1px solid var(--ink);
+}
+
+/* ═══════════════════════════════════════════════
+   COVER-SPECIFIC
+   ═══════════════════════════════════════════════ */
+
+.cover-name-letter {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.cover-popli-line {
+  will-change: transform, opacity;
+}
+
+.cover-flora-item {
+  will-change: transform, opacity;
+}
+
+.cover-annotation-item {
+  will-change: opacity;
+}
+
+/* ═══════════════════════════════════════════════
+   PLACEHOLDER MARKER
+   ═══════════════════════════════════════════════ */
+
+.ed-placeholder {
+  display: inline-block;
+  padding: 2px 8px;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--graphite);
+  background-color: var(--butter-wash);
+  border: 1px dashed var(--ink);
+}
