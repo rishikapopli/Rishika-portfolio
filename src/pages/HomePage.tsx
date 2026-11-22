@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import PaperBackground from '../components/magazine/PaperBackground';
 import MagazineCover from '../components/magazine/MagazineCover';
 import AboutSection from '../components/about/AboutSection';
+import ProjectsSection from '../components/projects/ProjectsSection';
 import Chapter from '../components/magazine/Chapter';
 import { CHAPTERS } from '../data/magazine';
 import { useCoverIntro } from '../hooks/useCoverIntro';
@@ -24,7 +25,8 @@ export default function HomePage() {
       <PaperBackground />
       <MagazineCover />
       <AboutSection />
-      {CHAPTERS.map((c) => <Chapter key={c.id} {...c} />)}
+      <ProjectsSection />
+      {CHAPTERS.filter((c) => c.id !== 'projects').map((c) => <Chapter key={c.id} {...c} />)}
     </div>
   );
 }
