@@ -1,0 +1,63 @@
+# ── dependencies ──
+node_modules/
+
+# ── build + deployment output ──
+dist/
+build/
+out/
+.vercel/
+.netlify/
+.firebase/
+.wrangler/
+*.tsbuildinfo
+
+# ── environment + secrets (keep the example) ──
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# ── OS files ──
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+Desktop.ini
+
+# ── editors / IDEs ──
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+
+# ── logs, caches, test output ──
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.cache/
+.vite/
+.parcel-cache/
+.eslintcache
+.stylelintcache
+.npm/
+coverage/
+.nyc_output/
+
+# ── Python (if used for tooling or scripts) ──
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# ── Claude Code local settings (launch.json stays tracked) ──
+.claude/settings.local.json
