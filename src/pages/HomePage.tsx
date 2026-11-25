@@ -4,6 +4,7 @@ import PaperBackground from '../components/magazine/PaperBackground';
 import MagazineCover from '../components/magazine/MagazineCover';
 import AboutSection from '../components/about/AboutSection';
 import ProjectsSection from '../components/projects/ProjectsSection';
+import BeyondSection from '../components/beyond/BeyondSection';
 import Chapter from '../components/magazine/Chapter';
 import { CHAPTERS } from '../data/magazine';
 import { useCoverIntro } from '../hooks/useCoverIntro';
@@ -26,7 +27,8 @@ export default function HomePage() {
       <MagazineCover />
       <AboutSection />
       <ProjectsSection />
-      {CHAPTERS.filter((c) => c.id !== 'projects').map((c) => <Chapter key={c.id} {...c} />)}
+      <BeyondSection />
+      {CHAPTERS.filter((c) => c.id !== 'projects' && c.id !== 'beyond').map((c) => <Chapter key={c.id} {...c} />)}
     </div>
   );
 }

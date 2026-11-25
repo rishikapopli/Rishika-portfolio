@@ -62,6 +62,7 @@ export default function ProjectsSection() {
   return (
     <section id="projects" className="pj" ref={root} aria-label="Projects">
       <div className="pj-main">
+        <p className="mono pj-folio" aria-hidden="true"><span>Portfolio · Computer science &amp; AI</span><span>Page <b>03</b></span></p>
         <div className="pj-grid">
           <div className="pj-left">
             <p className="mono pj-label">Chapter 03 · Selected work</p>
