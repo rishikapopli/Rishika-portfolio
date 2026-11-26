@@ -1,0 +1,43 @@
+/* ══════════════════════════════════════════════
+   THE CLOSING CHAPTERS · shared by Resume, Contact and the footer
+   Built on the magazine's own tokens (--m-*). This file adds only the
+   pastel stock these pages are printed on, and what all three share.
+   ══════════════════════════════════════════════ */
+
+.rs, .ct, .ft {
+  --c-ivory: #f7f2e9;
+  --c-sheet: #fffcf4;
+  --c-lav: #d9cdea;
+  --c-lav-pale: #e8e0eb;
+  --c-mauve: #77598a;      /* muted purple: italics and small type on ivory */
+  --c-blush: #efccd2;
+  --c-butter: #f1d77b;
+  --c-plum: #291d29;
+  --c-hand: 'Caveat', cursive;
+  position: relative;
+  z-index: 4;
+  font-family: var(--m-sans);
+}
+:root[data-theme='dark'] :is(.rs, .ct, .ft) { --c-mauve: #c3b0e0; }
+
+#resume, #contact { scroll-margin-top: calc(var(--m-frame-inset) + var(--m-header-h)); }
+
+:is(.rs, .ct, .ft) :where(h2, h3, h4, p, ol, ul, dl, dd, figure) { margin: 0; padding: 0; }
+:is(.rs, .ct, .ft) :where(ol, ul) { list-style: none; }
+:is(.rs, .ct, .ft) :where(button) { font: inherit; color: inherit; background: none; border: 0; border-radius: 0; padding: 0; cursor: pointer; text-align: left; }
+[data-focus]:focus { outline: none; }
+
+/* a placeholder still waiting for its real words */
+:is(.rs, .ct, .ft) .is-todo { opacity: 0.78; font-style: italic; text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: 0.24em; }
+
+/* a headline line behind its mask */
+.c-ln { display: block; overflow: hidden; padding: 0.04em 0.08em 0.14em 0; margin-bottom: -0.08em; }
+.c-ln > span { display: inline-block; }
+
+/* the underlined editorial link */
+:is(.rs, .ct, .ft) .c-link {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 11px) / 100% 1px no-repeat;
+  transition: gap 0.4s var(--m-ease), background-size 0.5s var(--m-ease);
+}
+:is(.rs, .ct, .ft) .c-link:hover { gap: 14px; background-size: 38% 1px; }

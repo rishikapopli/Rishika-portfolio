@@ -27,7 +27,7 @@ export const ABOUT = {
   },
 
   /** Words in the intro that reveal a small note on hover or focus. Use {word} markers in `intro`. */
-  intro: 'I’m studying Computer Science at UPES, with a focus on {ai}. Most of my time goes into turning ideas into {products}, exploring technologies I don’t understand yet, and finding ways to make them feel considered and human. I like knowing how {systems} work, and I learn best through small, quick {experiments}.',
+  intro: 'I’m studying Computer Science at Chitkara University, with a focus on {ai}. Most of my time goes into turning ideas into {products}, exploring technologies I don’t understand yet, and finding ways to make them feel considered and human. I like knowing how {systems} work, and I learn best through small, quick {experiments}.',
   inline: {
     ai: { text: 'AI', note: 'ORAYA and JurisAI, two AI projects, live on my Projects page.' },
     products: { text: 'products', note: '[Add a note about a product you built or admire]' },
@@ -65,7 +65,7 @@ export const ABOUT = {
   },
 
   strip: [
-    { k: 'Discipline', v: 'Computer Science Engineering (Artificial Intelligence), UPES' },
+    { k: 'Discipline', v: 'Computer Science Engineering (Artificial Intelligence), Chitkara University' },
     { k: 'Interests', v: 'Music, photography, travel, reading, design' },
     { k: 'Always curious about', v: 'How systems work, and how they feel to use' },
     { k: 'Currently exploring', v: '[Add what you’re exploring]' },

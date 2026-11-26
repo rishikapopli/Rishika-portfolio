@@ -2,13 +2,7 @@ export const SITE_META = {
   name: 'Rishika Popli',
   edition: 'Vol. 01 · Issue 01',
   editionDate: 'November 2026',
-  email: 'hello@rishikapopli.com',
-  emailIsPlaceholder: true,
-  social: {
-    github: 'https://github.com/',
-    linkedin: 'https://linkedin.com/',
-  },
-  socialIsPlaceholder: true,
+  // email and social links live in data/contact.ts
 };
 
 export const PORTRAIT_CONFIG = {

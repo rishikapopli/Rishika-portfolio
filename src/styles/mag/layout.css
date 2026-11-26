@@ -276,7 +276,8 @@
   color: var(--m-ink);
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: safe center;
+  overflow-y: auto;
   padding: 90px 28px 40px;
 }
 .menu-sheet a {
@@ -325,7 +326,8 @@
   z-index: 90;
   padding: var(--m-frame-inset) calc(var(--m-frame-inset) + var(--m-gutter)) 0;
   color: var(--m-ink);
-  animation: site-header-in 0.9s var(--m-ease) 0.3s both;
+  /* "backwards", not "both": a transform held after the entrance would trap the full-screen index inside the header */
+  animation: site-header-in 0.9s var(--m-ease) 0.3s backwards;
   transition: background-color 0.4s ease;
 }
 .site-header.is-stuck { background: color-mix(in srgb, var(--m-bg) 95%, transparent); }
@@ -334,12 +336,4 @@
 @media (prefers-reduced-motion: reduce) { .site-header { animation: none; } }
 
 /* ── continuous scroll: chapters sit below the fixed header ── */
-#about, .chapter { scroll-margin-top: calc(var(--m-frame-inset) + var(--m-header-h)); }
-.chapter { position: relative; z-index: 4; min-height: 70svh; display: flex; align-items: center; padding: clamp(60px, 8vw, 110px) calc(var(--m-frame-inset) + var(--m-gutter)); }
-.chapter__inner { width: 100%; max-width: 1280px; margin: 0 auto; }
-.chapter__rule { display: block; height: 1px; background: var(--m-ink); opacity: 0.8; margin-bottom: 16px; }
-.chapter__meta { margin: 0; color: var(--m-ink-soft); }
-.chapter__title { margin: clamp(10px, 2vw, 22px) 0 0; font-family: var(--m-display); font-weight: 800; font-size: clamp(3.2rem, 11vw, 9.5rem); line-height: 0.9; letter-spacing: -0.04em; text-transform: uppercase; }
-.chapter__title > span { display: block; overflow: hidden; padding: 0.04em 0 0.12em; }
-.chapter__title > span > span { display: inline-block; }
-.chapter__note { margin: 18px 0 0; color: var(--m-ink-soft); }
+#about { scroll-margin-top: calc(var(--m-frame-inset) + var(--m-header-h)); }

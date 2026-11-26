@@ -5,8 +5,9 @@ import MagazineCover from '../components/magazine/MagazineCover';
 import AboutSection from '../components/about/AboutSection';
 import ProjectsSection from '../components/projects/ProjectsSection';
 import BeyondSection from '../components/beyond/BeyondSection';
-import Chapter from '../components/magazine/Chapter';
-import { CHAPTERS } from '../data/magazine';
+import ResumeSection from '../components/resume/ResumeSection';
+import ContactSection from '../components/contact/ContactSection';
+import SiteFooter from '../components/footer/SiteFooter';
 import { useCoverIntro } from '../hooks/useCoverIntro';
 import { useLetterHover } from '../hooks/useLetterHover';
 
@@ -28,7 +29,9 @@ export default function HomePage() {
       <AboutSection />
       <ProjectsSection />
       <BeyondSection />
-      {CHAPTERS.filter((c) => c.id !== 'projects' && c.id !== 'beyond').map((c) => <Chapter key={c.id} {...c} />)}
+      <ResumeSection />
+      <ContactSection />
+      <SiteFooter />
     </div>
   );
 }

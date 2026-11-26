@@ -29,6 +29,8 @@ export default function MagazineHeader() {
         const el = document.getElementById(id);
         if (el && el.getBoundingClientRect().top <= line) cur = id;
       }
+      // a short last chapter may never reach the line, so the end of the page belongs to it
+      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) cur = SECTION_IDS[SECTION_IDS.length - 1];
       setActive(cur);
     };
     const tick = () => { if (!raf) raf = requestAnimationFrame(on); };

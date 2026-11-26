@@ -12,20 +12,13 @@
  */
 
 export const NAV = [
+  { label: 'Home', to: '#home' }, // the cover
   { label: 'About', to: '#about' },
   { label: 'Projects', to: '#projects' },
   { label: 'Beyond', to: '#beyond' },
   { label: 'Oddments', to: '/oddments' }, // a separate experience, not a chapter of the scroll
   { label: 'Resume', to: '#resume' },
   { label: 'Contact', to: '#contact' },
-] as const;
-
-/** Chapters of the continuous portfolio, in reading order (anchors). */
-export const CHAPTERS = [
-  { id: 'projects', n: '03', title: 'Projects', note: 'Selected projects and detailed showcases' },
-  { id: 'beyond', n: '04', title: 'Beyond', note: 'Hackathons, communities and experiences' },
-  { id: 'resume', n: '05', title: 'Resume', note: 'Education, skills and experience' },
-  { id: 'contact', n: '06', title: 'Contact', note: 'A closing note, and how to reach me' },
 ] as const;
 
 export const COVER_COPY = {

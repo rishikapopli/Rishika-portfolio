@@ -10,7 +10,7 @@ import { BOTANICALS } from '../../data/magazine';
 /** The cover: masthead + botanicals left, scrapbook right. */
 export default function MagazineCover() {
   return (
-    <section className="cover" aria-label="Cover">
+    <section id="home" className="cover" aria-label="Cover">
       <div className="cover__wash" aria-hidden="true" />
       <div className="cover__stripes" aria-hidden="true" />
       <MagazineFrame />
