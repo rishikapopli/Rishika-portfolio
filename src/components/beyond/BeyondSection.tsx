@@ -2,22 +2,22 @@ import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
-import { CLOSING, CLUBS, EXCHANGE, HACKATHONS, PLACES, VOICES } from '../../data/beyond';
+import { COMMUNITIES, EXCHANGE, HACKATHONS, VOICES, type Tone } from '../../data/beyond';
 import Opening from './Opening';
-import Life from './Life';
-import PartOf from './PartOf';
-import Voices from './Voices';
-import Places from './Places';
-import Closing from './Closing';
+import Diaries from './Diaries';
+import Communities from './Communities';
+import Speaking from './Speaking';
+import Cultures from './Cultures';
 import Progress from './Progress';
 import Panel, { Facts } from './Panel';
 import Shot from './Shot';
+import T from './Text';
 import type { OpenPanel, PanelKind } from './types';
 import '../../styles/beyond.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
-/** Chapter 04 of the continuous scroll: five experiences and a close, about seven viewport heights. */
+/** Chapter 04 of the continuous scroll: "Beyond", a five-feature magazine in flat colour blocks. */
 export default function BeyondSection() {
   const root = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
@@ -31,6 +31,7 @@ export default function BeyondSection() {
   const close = useCallback(() => {
     setPanel(null);
     opener.current?.focus?.({ preventScroll: true });
+    opener.current = null;
   }, []);
   const go = useCallback((id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
@@ -40,74 +41,90 @@ export default function BeyondSection() {
     const el = root.current;
     if (!el || reduced) return;
     const ctx = gsap.context(() => {
-      // 01: the title parts and the photograph grows between the halves
-      gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '.bd-code', start: 'top top', end: 'bottom bottom', scrub: 0.6 } })
-        .to('.bd-code__w1', { xPercent: -9 }, 0)
-        .to('.bd-code__w2', { xPercent: 9 }, 0)
-        .to('.bd-code__photo', { scale: 1.28, yPercent: -4 }, 0)
-        .to('.bd-code__index', { opacity: 0.35 }, 0.7);
-      // headings rise from their masks
-      gsap.utils.toArray<HTMLElement>('.bd-h > span').forEach((h) => {
-        gsap.from(h, { yPercent: 105, duration: 1.1, ease: 'power4.out', scrollTrigger: { trigger: h, start: 'top 88%' } });
+      const through = (trigger: string) => ({ trigger, start: 'top bottom', end: 'bottom top', scrub: 0.6 });
+
+      // text is moved on whole pixels (force3D off) so it stays sharp
+      const flat = { force3D: false };
+
+      // 01: leaving the cover, the four quarters drift further apart
+      gsap.to('.bd-open .bd-q', { ...flat, x: (k: number) => (k % 2 ? 12 : -12), y: (k: number) => (k < 2 ? -12 : 12), ease: 'none', scrollTrigger: { trigger: '.bd-open', start: 'top top', end: 'bottom top', scrub: 0.5 } });
+
+      // headlines rise from their masks
+      gsap.utils.toArray<HTMLElement>('.bd-h').forEach((h) => {
+        gsap.from(h.querySelectorAll('[data-ln]'), { ...flat, yPercent: 112, duration: 1, stagger: 0.1, ease: 'power4.out', clearProps: 'transform', scrollTrigger: { trigger: h, start: 'top 85%' } });
       });
-      gsap.utils.toArray<HTMLElement>('.bd-head__meta').forEach((m) => {
-        gsap.from(m, { opacity: 0, y: 12, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: m, start: 'top 90%' } });
+      // blocks are uncovered with a hard edge, never faded
+      gsap.utils.toArray<HTMLElement>('[data-rv]').forEach((n) => {
+        gsap.fromTo(n, { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.9, ease: 'power3.inOut', clearProps: 'clipPath', scrollTrigger: { trigger: n, start: 'top 90%' } });
       });
-      ScrollTrigger.batch('[data-rv]', {
-        start: 'top 92%',
-        onEnter: (b) => gsap.fromTo(b, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.08, ease: 'power3.out', overwrite: true }),
-      });
-      // 04: the dark band rises over the page
-      gsap.fromTo('.bd-voices__bg', { clipPath: 'inset(14% 5% 0% 5%)' }, { clipPath: 'inset(0% 0% 0% 0%)', ease: 'none', scrollTrigger: { trigger: '.bd-voices', start: 'top 95%', end: 'top 35%', scrub: 0.5 } });
-      // the close: a line that draws
-      gsap.from('.bd-close__rule', { scaleX: 0, transformOrigin: 'left', duration: 1.4, ease: 'power3.inOut', scrollTrigger: { trigger: '.bd-close', start: 'top 80%' } });
+
+      // 04: the voice builds, letter by letter
+      gsap.from('[data-letter]', { ...flat, yPercent: 104, stagger: 0.07, ease: 'none', scrollTrigger: { trigger: '.bd-say__head', start: 'top 95%', end: 'top 45%', scrub: 0.4 } });
+
+      // 05: the signature transition, a round window widening to the full page (scrubbed, never pinned)
+      gsap.fromTo('.bd-window__view', { clipPath: 'circle(16% at 50% 50%)' }, { clipPath: 'circle(75% at 50% 50%)', ease: 'none', scrollTrigger: { trigger: '.bd-window', start: 'top 85%', end: 'top 22%', scrub: 0.5 } });
     }, el);
+    document.fonts?.ready.then(() => ScrollTrigger.refresh());
     return () => ctx.revert();
   }, [reduced]);
 
-  const idx = (list: { id: string }[]) => (panel ? list.findIndex((x) => x.id === panel.id) : -1);
-  const step = <T extends { id: string }>(list: T[], d: number, kind: PanelKind) => {
-    const i = idx(list);
-    setPanel({ kind, id: list[(i + d + list.length) % list.length].id });
+  let content: React.ReactNode = null;
+  let eyebrow = '', title = '', count: string | undefined, prev: (() => void) | undefined, next: (() => void) | undefined;
+  let tone: Tone = 'cobalt';
+  // previous / next within a list
+  const paging = <X extends { id: string }>(list: X[], kind: PanelKind) => {
+    const n = list.findIndex((x) => x.id === panel!.id);
+    count = `${n + 1} / ${list.length}`;
+    prev = () => setPanel({ kind, id: list[(n - 1 + list.length) % list.length].id });
+    next = () => setPanel({ kind, id: list[(n + 1) % list.length].id });
+    return list[n];
   };
 
-  let content: React.ReactNode = null;
-  let eyebrow = '', title = '', count: string | undefined, prev: (() => void) | undefined, nextFn: (() => void) | undefined;
   if (panel?.kind === 'hack') {
-    const h = HACKATHONS.find((x) => x.id === panel.id)!; const n = idx(HACKATHONS);
-    eyebrow = 'Hackathon / achievement'; title = h.event; count = `${n + 1} / ${HACKATHONS.length}`;
-    prev = () => step(HACKATHONS, -1, 'hack'); nextFn = () => step(HACKATHONS, 1, 'hack');
-    content = (<><Facts items={[['Organiser', h.organiser], ['Year', h.year], ['Role', h.role], ['Project', h.project], ['Team contribution', h.contribution], ['Outcome', h.outcome], ['Link', h.link]]} /><Shot photo={h.photo} className="bd-panel__shot" /></>);
-  } else if (panel?.kind === 'club') {
-    const c = CLUBS.find((x) => x.id === panel.id)!; const n = idx(CLUBS);
-    eyebrow = `Club · ${c.domain}`; title = c.name; count = `${n + 1} / ${CLUBS.length}`;
-    prev = () => step(CLUBS, -1, 'club'); nextFn = () => step(CLUBS, 1, 'club');
-    content = (<><Facts items={[['Role', c.role], ['Years', c.year], ['Activities', c.activities], ['Events', c.events], ['Contributions', c.contributions]]} /><blockquote className="bd-panel__quote">{c.reflection}</blockquote><div className="bd-panel__photos">{c.photos.map((p, i) => <Shot key={i} photo={p} className="bd-panel__shot" />)}</div></>);
+    const h = paging(HACKATHONS, 'hack');
+    eyebrow = 'The Hackathon Diaries'; title = h.event;
+    content = (<>
+      <p className="bd-panel__lede"><T>{h.project}</T></p>
+      <Facts items={[['Organiser', h.organiser], ['Year', h.year], ['My role', h.role], ['Team', h.team], ['My contribution', h.contribution], ...(h.outcome ? [['Outcome', h.outcome] as [string, string]] : []), ['Link', h.link]]} />
+      <blockquote className="bd-panel__quote"><T>{h.moment}</T></blockquote>
+      <div className="bd-panel__photos">{h.photos.map((p, i) => <Shot key={i} photo={p} tone={i ? 'marigold' : 'cobalt'} form={i ? 'sun' : 'half'} className="bd-panel__shot" />)}</div>
+    </>);
+  } else if (panel?.kind === 'community') {
+    const c = paging(COMMUNITIES, 'community');
+    tone = c.tone; eyebrow = 'Communities'; title = c.name;
+    content = (<>
+      <p className="bd-panel__lede"><T>{c.domain}</T></p>
+      <Facts items={[['My role', c.role], ['Years', c.years], ['Contributed', c.contributions], ['Activities', c.activities], ['Events', c.events]]} />
+      <blockquote className="bd-panel__quote"><T>{c.reflection}</T></blockquote>
+      <div className="bd-panel__photos">{c.photos.map((p, i) => <Shot key={i} photo={p} tone={c.tone} form={c.emblem} className="bd-panel__shot" />)}</div>
+    </>);
   } else if (panel?.kind === 'voice') {
-    const v = VOICES.find((x) => x.id === panel.id)!; const n = idx(VOICES);
-    eyebrow = v.kind; title = v.event; count = `${n + 1} / ${VOICES.length}`;
-    prev = () => step(VOICES, -1, 'voice'); nextFn = () => step(VOICES, 1, 'voice');
-    content = (<><Facts items={[['Year', v.year], ['Role', v.role], ['Details', v.detail], ['Outcome', v.outcome], ['What I took from it', v.note]]} /></>);
-  } else if (panel?.kind === 'exchange') {
-    eyebrow = 'Cultural exchange'; title = EXCHANGE.programme;
-    content = (<><div className="bd-panel__photos">{EXCHANGE.photos.map((p, i) => <Shot key={i} photo={p} className="bd-panel__shot" />)}</div><Facts items={[['Host', EXCHANGE.host], ['Location', EXCHANGE.place], ['Dates', EXCHANGE.dates], ['International exposure', EXCHANGE.exposure], ['Cross-cultural interactions', EXCHANGE.cross], ['Collaborative learning', EXCHANGE.collab]]} /><blockquote className="bd-panel__quote">{EXCHANGE.reflection}</blockquote></>);
-  } else if (panel?.kind === 'place') {
-    const p = PLACES.find((x) => x.id === panel.id)!; const n = idx(PLACES);
-    eyebrow = `${p.country} · ${p.date}`; title = p.name; count = `${n + 1} / ${PLACES.length}`;
-    prev = () => step(PLACES, -1, 'place'); nextFn = () => step(PLACES, 1, 'place');
-    content = (<><Shot photo={p.photo} className="bd-panel__shot bd-panel__shot--big" /><p className="mono bd-ph">{p.note}</p><blockquote className="bd-panel__quote">{p.story}</blockquote></>);
+    const v = paging(VOICES, 'voice');
+    tone = 'lilac'; eyebrow = 'The Art of Speaking Up'; title = v.kind;
+    content = (<>
+      <p className="bd-panel__lede"><T>{v.event}</T></p>
+      <Facts items={[[v.headLabel, v.headline], [v.subLabel, v.sub], ['Year', v.year], ['Role', v.role], ['Outcome', v.outcome]]} />
+      <blockquote className="bd-panel__quote"><T>{v.note}</T></blockquote>
+      <div className="bd-panel__photos"><Shot photo={v.photo} tone="lilac" form="arch" className="bd-panel__shot" /></div>
+    </>);
+  } else if (panel?.kind === 'culture') {
+    tone = 'sage'; eyebrow = 'Across Cultures'; title = EXCHANGE.programme;
+    content = (<>
+      <Facts items={[['Host', EXCHANGE.host], ['Where', EXCHANGE.place], ['When', EXCHANGE.dates], ['Exposure', EXCHANGE.exposure], ['Interactions', EXCHANGE.interactions], ['Collaboration', EXCHANGE.collaboration]]} />
+      <blockquote className="bd-panel__quote"><T>{EXCHANGE.reflection}</T></blockquote>
+      <div className="bd-panel__photos">{EXCHANGE.frames.map((x, i) => <Shot key={i} photo={x.photo} tone="sage" form="scene" className="bd-panel__shot" />)}</div>
+    </>);
   }
 
   return (
     <section id="beyond" ref={root} className="bd" aria-label="Beyond">
       <Progress reduced={reduced} />
       <Opening go={go} />
-      <Life />
-      <PartOf open={open} />
-      <Voices open={open} />
-      <Places open={open} />
-      <Closing next={() => go(CLOSING.nextId)} />
-      <Panel open={!!panel} onClose={close} eyebrow={eyebrow} title={title} count={count} onPrev={prev} onNext={nextFn}>{content}</Panel>
+      <Diaries open={open} />
+      <Communities open={open} />
+      <Speaking open={open} />
+      <Cultures open={open} />
+      <Panel tone={tone} open={!!panel} onClose={close} eyebrow={eyebrow} title={title} count={count} onPrev={prev} onNext={next}>{content}</Panel>
     </section>
   );
 }

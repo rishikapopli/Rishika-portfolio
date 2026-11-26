@@ -1,0 +1,63 @@
+/*
+ * The two games share the Oddments editorial paper: warm cream, mauve-brown type, hairline rules.
+ * They are printed matter, so they stay light whichever way the site's theme switch is set.
+ */
+.pp {
+  --pp-bg: #F2EBDD;
+  --pp-paper: #FBF7EC;
+  --pp-white: #FFFDF8;
+  --pp-head: #46303F;     /* deep mauve brown: headings */
+  --pp-text: #5E4955;     /* mauve brown: reading text */
+  --pp-soft: #796471;     /* labels and notes */
+  --pp-line: rgba(70, 48, 63, 0.2);
+  --pp-coral: #D4907C;
+  --pp-coral-ink: #9A4F3E;
+  --pp-mustard: #CDAA55;
+  --pp-butter: #EBD488;
+  --pp-sage: #A9C09B;
+  --pp-sage-ink: #4F6A45;
+  --pp-lilac: #C7B8E8;
+  --pp-lilac-wash: #E8E0F4;
+  --pp-blush: #F9E3E5;
+  /* Oddments tokens used by shared pieces such as focus rings */
+  --gold: #8C6B33;
+  --od-fg-rgb: 70, 48, 63;
+
+  flex: 1;
+  min-height: calc(100vh - 56px);
+  padding: 18px 16px 56px;
+  background: var(--pp-bg);
+  color: var(--pp-text);
+  font-family: var(--sans);
+  color-scheme: light;
+}
+.pp *, .pp *::before, .pp *::after { box-sizing: border-box; }
+.pp :where(h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset, legend) { margin: 0; padding: 0; }
+.pp :where(ul, ol) { list-style: none; }
+.pp :where(fieldset) { border: 0; min-width: 0; }
+.pp :where(button) { font: inherit; color: inherit; background: none; border: 0; border-radius: 0; padding: 0; cursor: pointer; }
+.pp :where(h1, h2, h3) { color: var(--pp-head); font-family: var(--display); }
+.pp h1:focus-visible, .pp h2:focus-visible, .pp section:focus-visible { outline: none; }
+.pp__wrap { width: min(1120px, 100%); margin-inline: auto; }
+.pp__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.pp__label { font-family: var(--mono); font-size: 10px; line-height: 1.6; letter-spacing: 0.15em; text-transform: uppercase; color: var(--pp-soft); }
+.pp .pp__back { min-height: 32px; font-family: var(--mono); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--pp-soft); }
+.pp .pp__back:hover { color: var(--pp-head); }
+
+/* the hairline button used across Oddments */
+.pp .pp__btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 0 16px; border: 1px solid rgba(70, 48, 63, 0.34); font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--pp-head); transition: border-color 0.2s ease, background-color 0.2s ease; }
+.pp .pp__btn:hover { border-color: var(--pp-head); background: rgba(70, 48, 63, 0.05); }
+.pp .pp__btn--main { background: var(--pp-butter); border-color: var(--pp-head); }
+.pp .pp__btn--main:hover { background: var(--pp-lilac); }
+.pp .pp__btn[aria-pressed='true'] { background: var(--pp-lilac-wash); border-color: var(--pp-head); }
+
+/* a sheet of paper with a hairline edge */
+.pp__sheet { background: var(--pp-paper); border: 1px solid var(--pp-line); box-shadow: 0 18px 40px rgba(74, 52, 44, 0.12); }
+
+@media (max-width: 600px) {
+  .pp { padding: 14px 10px 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pp *, .pp *::before, .pp *::after { animation: none !important; transition: none !important; }
+}

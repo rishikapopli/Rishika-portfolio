@@ -1,0 +1,114 @@
+/* THE MISSING PIECE — a cabinet of framed prints, and one of them on the table. */
+
+/* ── masthead ── */
+.mp__mast { display: grid; justify-items: center; text-align: center; gap: 6px; padding: 14px 0 22px; border-bottom: 3px double var(--pp-line); }
+.pp .mp__mast h1 { font-weight: 700; font-size: clamp(44px, 8vw, 92px); line-height: 1.02; letter-spacing: -0.015em; }
+.mp__intro { max-width: 32em; font-family: var(--display); font-style: italic; font-size: clamp(16px, 2vw, 20px); line-height: 1.45; }
+.pp__label.mp__tally { color: var(--pp-coral-ink); }
+.pp .mp__chance { margin-top: 8px; }
+
+.mp__resume { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-top: 18px; padding: 12px 0; border-block: 1px solid var(--pp-line); }
+.mp__thumb { width: 64px; border: 1px solid var(--pp-line); padding: 3px; background: var(--pp-paper); }
+.mp__thumb svg { display: block; width: 100%; }
+.mp__resume p { flex: 1 1 220px; display: grid; font-size: 14px; }
+.mp__resume p b { font-family: var(--display); font-size: 20px; color: var(--pp-head); }
+
+.mp__index { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 28px; padding: 12px 0; border-bottom: 1px solid var(--pp-line); }
+.pp .mp__index button { min-height: 36px; font-family: var(--display); font-size: 15.5px; color: var(--pp-text); }
+.mp__index i { margin-right: 4px; color: var(--pp-coral-ink); }
+.pp .mp__index button:hover { color: var(--pp-head); text-decoration: underline; text-decoration-color: var(--pp-mustard); text-underline-offset: 6px; }
+
+/* ── a drawer: its label in the margin, the prints beside it ── */
+.mp-drawer { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 28px; padding: 34px 0 30px; border-bottom: 1px solid var(--pp-line); scroll-margin-top: 64px; }
+.mp-drawer > header { padding-top: 10px; border-top: 4px solid var(--accent, var(--pp-mustard)); align-self: start; }
+.mp-drawer--places { --accent: var(--pp-coral); }
+.mp-drawer--nature { --accent: var(--pp-sage); }
+.mp-drawer--food { --accent: var(--pp-lilac); }
+.mp-drawer--art { --accent: var(--pp-coral); }
+.mp-drawer--curios { --accent: var(--pp-sage); }
+.pp .mp-drawer h2 { margin: 2px 0 6px; font-weight: 600; font-style: italic; font-size: 26px; line-height: 1.12; }
+.mp-drawer__note { font-size: 13px; color: var(--pp-soft); }
+.mp-drawer ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 26px 18px; }
+.pp .mp-print { display: grid; justify-items: start; align-content: start; gap: 3px; width: 100%; text-align: left; }
+.mp-print__frame { display: block; width: 100%; padding: 7px; margin-bottom: 6px; background: var(--pp-white); border: 1px solid var(--pp-line); box-shadow: 0 6px 14px rgba(74, 52, 44, 0.12); transition: translate 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
+.mp-print__frame svg { display: block; width: 100%; height: auto; }
+.mp-print:hover .mp-print__frame, .mp-print:focus-visible .mp-print__frame { translate: 0 -5px; border-color: var(--pp-head); box-shadow: 0 14px 24px rgba(74, 52, 44, 0.18); }
+.mp-print em { font-style: normal; color: var(--pp-sage-ink); }
+.mp-print__title { font-family: var(--display); font-size: 16px; line-height: 1.25; color: var(--pp-head); }
+
+/* ── choosing the cut ── */
+.pp .mp__return { margin-bottom: 8px; }
+.mp__mount { padding: clamp(8px, 1.6vw, 18px); }
+.mp__detail { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 44px; align-items: start; padding-top: 8px; }
+.mp__detail .mp__mount { width: min(100%, 540px, max(280px, calc(100dvh - 150px))); justify-self: end; }
+.mp__detail .mp__mount svg { display: block; width: 100%; height: auto; }
+.mp__choose { display: grid; gap: 14px; align-content: start; }
+.pp .mp__choose h2 { font-weight: 700; font-size: clamp(34px, 4.4vw, 54px); line-height: 1.04; }
+.mp__line { font-family: var(--display); font-style: italic; font-size: 19px; }
+.pp__label.mp__best { padding: 12px 0; border-block: 1px solid var(--pp-line); }
+.mp__row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.mp__fine { font-size: 12.5px; line-height: 1.6; color: var(--pp-soft); }
+
+/* ── the puzzle ── */
+.mp__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 10px 28px; width: min(100%, 860px); margin-inline: auto; padding-bottom: 10px; border-bottom: 1px solid var(--pp-line); }
+.pp .mp__head h2 { font-weight: 700; font-size: clamp(28px, 4vw, 40px); line-height: 1.08; }
+.mp__figures { display: flex; gap: 28px; }
+.mp__figures div { min-width: 56px; }
+.mp__figures dd { font-family: var(--display); font-variation-settings: 'opsz' 9; font-variant-numeric: lining-nums tabular-nums; font-size: 26px; line-height: 1.1; color: var(--pp-head); }
+.mp__source { position: absolute; width: 0; height: 0; overflow: hidden; }
+.mp__table { display: grid; grid-template-columns: auto 220px; justify-content: center; gap: 36px; align-items: start; padding-top: 18px; }
+/* as large as the window allows, so the whole board is visible at once */
+.mp__table .mp__mount { width: clamp(280px, calc(100dvh - 200px), min(604px, 100vw - 320px)); }
+
+.mp-board { position: relative; width: 100%; aspect-ratio: 1; background: var(--pp-lilac-wash); outline: 1px solid var(--pp-line); outline-offset: 3px; touch-action: none; user-select: none; }
+.pp .mp-tile, .mp-board__gap { position: absolute; width: calc(100% / var(--n)); height: calc(100% / var(--n)); left: calc(var(--col) * 100% / var(--n)); top: calc(var(--row) * 100% / var(--n)); }
+.pp .mp-tile { padding: 1.5px; cursor: default; transition: left 0.16s ease, top 0.16s ease; }
+.mp-tile svg { display: block; width: 100%; height: 100%; pointer-events: none; }
+.pp .mp-tile.is-movable { cursor: pointer; }
+.mp-tile::after { content: ''; position: absolute; inset: 1.5px; border: 1px solid rgba(43, 34, 51, 0.28); pointer-events: none; }
+.mp-tile.is-movable:hover::after { border: 3px solid var(--pp-mustard); }
+/* the suggested piece wears a double frame, so it stands out on any picture */
+.mp-tile.is-hint::after { border: 5px solid var(--pp-mustard); box-shadow: inset 0 0 0 2px #46303F, 0 0 0 2px #46303F; animation: mp-nudge 1.1s ease-in-out 3; }
+.pp .mp-tile.is-hint { z-index: 1; }
+.pp .mp-tile:focus-visible { outline: none; z-index: 2; }
+.mp-tile:focus-visible::after { border: 3px solid var(--pp-head); }
+.mp-board__gap { border: 4px solid var(--pp-lilac-wash); outline: 1px dashed rgba(43, 34, 51, 0.45); outline-offset: -7px; pointer-events: none; }
+.mp-board__whole { display: block; animation: mp-in 0.6s ease; }
+.mp-board__whole svg { display: block; width: 100%; height: auto; }
+
+.mp__side { display: grid; gap: 14px; align-content: start; }
+.mp__reference { display: grid; gap: 6px; }
+.mp__reference svg { display: block; width: 100%; height: auto; padding: 5px; background: var(--pp-paper); border: 1px solid var(--pp-line); }
+.mp__stack { display: grid; gap: 8px; }
+.mp__tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.pp .mp__tools .pp__btn { padding: 0 6px; letter-spacing: 0.08em; text-align: center; }
+.mp__hint { min-height: 22px; font-family: var(--display); font-style: italic; font-size: 17px; line-height: 1.3; color: var(--pp-coral-ink); }
+.mp__done { display: grid; gap: 8px; padding-top: 12px; border-top: 4px solid var(--pp-sage); animation: mp-in 0.5s ease; }
+.mp__done-score { font-family: var(--display); font-variation-settings: 'opsz' 14; font-variant-numeric: lining-nums; font-size: 62px; line-height: 1; color: var(--pp-head); }
+.mp__done .mp__stack { margin-top: 8px; }
+
+@keyframes mp-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes mp-nudge { 50% { border-color: var(--pp-coral); } }
+
+@media (max-width: 1023px) {
+  .mp-drawer { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .mp-drawer ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 759px) {
+  .mp__detail { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .mp__detail .mp__mount { justify-self: center; width: min(100%, 460px); }
+  .mp__table { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 18px; }
+  .mp__table .mp__mount { width: min(100%, 560px); padding: 8px; }
+  .mp__side { width: min(100%, 560px); }
+  .mp__reference { grid-template-columns: 120px minmax(0, 1fr); align-items: end; gap: 12px; }
+  .mp__stack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mp__tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mp__done .mp__stack { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 599px) {
+  .mp-drawer { padding: 24px 0; }
+  .mp-drawer ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
+  .mp__index { justify-content: flex-start; gap: 0 18px; }
+  .mp__figures { width: 100%; justify-content: space-between; }
+  .mp__table { padding-top: 14px; }
+}

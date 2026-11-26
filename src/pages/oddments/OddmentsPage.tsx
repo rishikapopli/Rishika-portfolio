@@ -1,6 +1,6 @@
 // @ts-nocheck
 /*
- * ODDMENTS — the original page, copied unchanged from
+ * ODDMENTS — the original page, copied from
  * Rishika_Popli_Portfolio_Redesign/02_Existing_Implementation/oddments_tactile_digital_scrapbook_with_margins.tsx
  *
  * Integration edits only (search "INTEGRATION"):
@@ -8,12 +8,16 @@
  *  2. "← Portfolio" now navigates to "/" (it previously showed a placeholder toast)
  *  3. the shared theme switch sits beside "Reset Desk"
  *  4. root element also carries .oddments-root (existing isolation hook in global.css)
+ *
+ * The Daily Word and Missing Piece games were rebuilt and now live in ./games/.
  * `@ts-nocheck` keeps the untyped original as it was written.
  */
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom'; // INTEGRATION
 import ThemeToggle from '../../components/magazine/ThemeToggle'; // INTEGRATION
 import RecordsRoom from './RecordsRoom'; // INTEGRATION: redesigned Records page
+import LetterpressRoom from './games/letterpress/LetterpressRoom'; // the Daily Word game
+import MissingPieceRoom from './games/piece/MissingPieceRoom'; // the visual puzzle collection
 
 /* ============================================================================
    1. CENTRALIZED EDITABLE ARCHIVE DATA
@@ -244,21 +248,6 @@ const SLIPS_DATA = [
     title: 'Three-Frame Story',
     text: 'Tell today’s story using only three details: a sound you noticed, a shadow, and one line someone said.',
   },
-];
-
-const WORD_BANK = [
-  'SERIF',
-  'PRINT',
-  'VINYL',
-  'FOLIO',
-  'PROSE',
-  'FRAME',
-  'LINEN',
-  'DRAFT',
-  'QUIET',
-  'GRAIN',
-  'PLATE',
-  'SCENE',
 ];
 
 /* Responsive percentage positions for the 10 flat-lay desk objects (desktop >= 900px) */
@@ -1460,225 +1449,6 @@ function CameraRollRoom({ onBack }) {
   );
 }
 
-/* 6C. DAILY WORD (New Yorker / NYT Newsprint Clipping on Warm Ivory #FBF7EC) */
-function DailyWordRoom({ onBack }) {
-  const [wordIdx, setWordIdx] = useState(
-    () => Math.floor(Date.now() / (1000 * 60 * 60 * 24)) % WORD_BANK.length
-  );
-  const [guesses, setGuesses] = useState([]);
-  const [current, setCurrent] = useState('');
-  const [status, setStatus] = useState('playing');
-  const [msg, setMsg] = useState('');
-
-  const target = WORD_BANK[wordIdx];
-
-  const evaluate = (guess, ans) => {
-    const res = Array(5).fill('absent');
-    const a = ans.split('');
-    const g = guess.split('');
-    for (let i = 0; i < 5; i++) {
-      if (g[i] === a[i]) {
-        res[i] = 'correct';
-        a[i] = null;
-        g[i] = null;
-      }
-    }
-    for (let i = 0; i < 5; i++) {
-      if (g[i]) {
-        const idx = a.indexOf(g[i]);
-        if (idx !== -1) {
-          res[i] = 'present';
-          a[idx] = null;
-        }
-      }
-    }
-    return res;
-  };
-
-  const handleKey = useCallback(
-    (key) => {
-      if (status !== 'playing') return;
-      if (key === 'BACKSPACE') {
-        setCurrent((c) => c.slice(0, -1));
-        setMsg('');
-        return;
-      }
-      if (key === 'ENTER') {
-        if (current.length < 5) {
-          setMsg('Five letters required.');
-          return;
-        }
-        const next = [...guesses, current];
-        setGuesses(next);
-        if (current === target) {
-          setStatus('won');
-          setMsg(`Solved in ${next.length} of 6.`);
-        } else if (next.length >= 6) {
-          setStatus('lost');
-          setMsg(`Answer: ${target}.`);
-        } else {
-          setMsg('');
-        }
-        setCurrent('');
-        return;
-      }
-      if (/^[A-Z]$/.test(key) && current.length < 5) {
-        setCurrent((c) => c + key);
-        setMsg('');
-      }
-    },
-    [current, guesses, status, target]
-  );
-
-  useEffect(() => {
-    const onKeyDown = (e) => {
-      if (e.metaKey || e.ctrlKey || e.altKey) return;
-      if (e.key === 'Backspace') {
-        e.preventDefault();
-        handleKey('BACKSPACE');
-      } else if (e.key === 'Enter') {
-        e.preventDefault();
-        handleKey('ENTER');
-      } else if (/^[a-zA-Z]$/.test(e.key)) {
-        handleKey(e.key.toUpperCase());
-      }
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [handleKey]);
-
-  const keyStates = {};
-  guesses.forEach((g) => {
-    const ev = evaluate(g, target);
-    g.split('').forEach((ch, idx) => {
-      if (ev[idx] === 'correct') keyStates[ch] = 'correct';
-      else if (ev[idx] === 'present' && keyStates[ch] !== 'correct') keyStates[ch] = 'present';
-      else if (!keyStates[ch]) keyStates[ch] = 'absent';
-    });
-  });
-
-  const tileStyle = (st) => {
-    if (st === 'correct') return { backgroundColor: '#6D8563', color: '#FBF7EC', borderColor: '#6D8563' };
-    if (st === 'present') return { backgroundColor: '#C9A85C', color: '#FBF7EC', borderColor: '#C9A85C' };
-    if (st === 'absent') return { backgroundColor: '#5D5663', color: '#FBF7EC', borderColor: '#5D5663' };
-    return { backgroundColor: 'transparent', color: '#2B2233', borderColor: 'rgba(43,34,51,0.24)' };
-  };
-
-  const rows = Array.from({ length: 6 }, (_, r) => {
-    if (r < guesses.length) {
-      const ev = evaluate(guesses[r], target);
-      return guesses[r].split('').map((ch, i) => ({ ch, st: ev[i] }));
-    }
-    if (r === guesses.length) {
-      return Array.from({ length: 5 }, (_, i) => ({ ch: current[i] || '', st: 'empty' }));
-    }
-    return Array.from({ length: 5 }, () => ({ ch: '', st: 'empty' }));
-  });
-
-  const kb = [
-    ['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P'],
-    ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L'],
-    ['ENTER', 'Z', 'X', 'C', 'V', 'B', 'N', 'M', '⌫'],
-  ];
-
-  return (
-    <div className="archive-desk-bg min-h-[calc(100vh-56px)] py-10 px-4 sm:px-8 flex flex-col items-center justify-center">
-      <div className="w-full max-w-[540px]">
-        <button
-          type="button"
-          onClick={onBack}
-          className="bg-transparent border-0 p-0 mb-5 font-mono-ed text-[10px] cursor-pointer"
-          style={{ color: 'rgba(var(--od-fg-rgb), 0.55)' }}
-        >
-          ← RETURN TO DESK
-        </button>
-
-        {/* Fine Newsprint Clipping Card */}
-        <div
-          className="p-6 sm:p-9"
-          style={{
-            backgroundColor: '#FBF7EC',
-            color: '#2B2233',
-            border: '1px solid rgba(43,34,51,0.16)',
-            boxShadow: '0 24px 54px rgba(var(--od-shadow-rgb), var(--od-shadow-a))',
-          }}
-        >
-          <div className="text-center pb-4 mb-6" style={{ borderBottom: '1px solid var(--hairline-light)' }}>
-            <span className="font-mono-ed text-[9.5px] block mb-1" style={{ color: 'var(--graphite)' }}>
-              THE DAILY ODDITY · EDITION N°{String(wordIdx + 1).padStart(2, '0')}
-            </span>
-            <h1 className="font-display font-bold text-3xl sm:text-4xl m-0">Five Letters</h1>
-          </div>
-
-          <div className="grid gap-2 max-w-[280px] mx-auto mb-4">
-            {rows.map((row, r) => (
-              <div key={r} className="grid grid-cols-5 gap-2">
-                {row.map((cell, c) => (
-                  <div
-                    key={c}
-                    className="aspect-square flex items-center justify-center font-mono text-lg"
-                    style={{ border: '1px solid', ...tileStyle(cell.st) }}
-                  >
-                    {cell.ch}
-                  </div>
-                ))}
-              </div>
-            ))}
-          </div>
-
-          <div className="min-h-[26px] text-center mb-4">
-            {msg && <span className="font-display italic text-lg">{msg}</span>}
-          </div>
-
-          <div className="space-y-1.5 mb-6">
-            {kb.map((r, i) => (
-              <div key={i} className="flex justify-center gap-1">
-                {r.map((k) => {
-                  const st = keyStates[k];
-                  const wide = k === 'ENTER' || k === '⌫';
-                  return (
-                    <button
-                      key={k}
-                      type="button"
-                      onClick={() => handleKey(k === '⌫' ? 'BACKSPACE' : k)}
-                      className={`h-9 ${wide ? 'px-2.5 text-[9.5px]' : 'w-8 text-[11px]'} font-mono flex items-center justify-center cursor-pointer`}
-                      style={{
-                        border: '1px solid',
-                        ...(st ? tileStyle(st) : { backgroundColor: '#F3ECE0', color: '#2B2233', borderColor: 'rgba(43,34,51,0.18)' }),
-                      }}
-                    >
-                      {k}
-                    </button>
-                  );
-                })}
-              </div>
-            ))}
-          </div>
-
-          <div className="flex items-center justify-between pt-4" style={{ borderTop: '1px solid var(--hairline-light)' }}>
-            <span className="font-mono-ed text-[9px]" style={{ color: 'var(--graphite)' }}>
-              TYPE OR CLICK
-            </span>
-            <button
-              type="button"
-              onClick={() => {
-                setWordIdx((i) => (i + 1) % WORD_BANK.length);
-                setGuesses([]);
-                setCurrent('');
-                setStatus('playing');
-                setMsg('');
-              }}
-              className="hairline-btn-light py-1.5 px-3 text-[9.5px]"
-            >
-              Next Edition →
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 /* 6D. NOTES (Fine Stationery: Currently + Open When Curious Letters) */
 function MarginsRoom({ onBack }) {
   const [category, setCategory] = useState('ALL');
@@ -1848,198 +1618,6 @@ function NotesRoom({ onBack }) {
   );
 }
 
-/* 6E. THE MISSING PIECE (Gallery-Grade 3x3 Pressed Botanical Sliding Puzzle) */
-function BotanicalPlateSVG({ viewBox = '0 0 300 300' }) {
-  return (
-    <svg viewBox={viewBox} className="w-full h-full block">
-      <rect width="300" height="300" fill="#FBF7EC" />
-      <rect x="12" y="12" width="276" height="276" fill="#F5EEDF" stroke="rgba(43,34,51,0.22)" strokeWidth="1" />
-      <circle cx="96" cy="96" r="64" fill="#E8E0F4" fillOpacity="0.65" />
-      <circle cx="212" cy="196" r="68" fill="#F4DCE0" fillOpacity="0.65" />
-      <path d="M58 274 C 82 212 114 176 150 146 C 188 116 222 86 244 44" fill="none" stroke="#7F9A74" strokeWidth="3.5" strokeLinecap="round" />
-      <path d="M150 278 C 148 224 146 184 150 146" fill="none" stroke="#7F9A74" strokeWidth="3" strokeLinecap="round" />
-      <g transform="translate(150 146)">
-        {[0, 45, 90, 135, 180, 225, 270, 315].map((deg, idx) => (
-          <path
-            key={deg}
-            d="M0 -8 C 16 -22 26 -58 0 -72 C -26 -58 -16 -22 0 -8 Z"
-            fill={idx % 2 === 0 ? '#E4D189' : '#EEDFA4'}
-            fillOpacity="0.88"
-            transform={`rotate(${deg})`}
-          />
-        ))}
-        <circle r="15" fill="#3D3127" />
-      </g>
-      <g transform="translate(222 80) rotate(18)">
-        {[0, 90, 180, 270].map((deg) => (
-          <ellipse key={deg} cy="-16" rx="10" ry="16" fill="#9A90D0" fillOpacity="0.85" transform={`rotate(${deg})`} />
-        ))}
-        <circle r="4" fill="#DFCA88" />
-      </g>
-    </svg>
-  );
-}
-
-const SOLVED_BOARD = [1, 2, 3, 4, 5, 6, 7, 8, 0];
-
-function makeSolvableBoard() {
-  const b = [...SOLVED_BOARD];
-  let empty = 8;
-  let prev = -1;
-  for (let i = 0; i < 38; i++) {
-    const r = Math.floor(empty / 3);
-    const c = empty % 3;
-    const adj = [];
-    if (r > 0) adj.push(empty - 3);
-    if (r < 2) adj.push(empty + 3);
-    if (c > 0) adj.push(empty - 1);
-    if (c < 2) adj.push(empty + 1);
-    const valid = adj.filter((x) => x !== prev);
-    const pick = valid[Math.floor(Math.random() * valid.length)];
-    [b[empty], b[pick]] = [b[pick], b[empty]];
-    prev = empty;
-    empty = pick;
-  }
-  return b;
-}
-
-function MissingPieceModal({ onClose }) {
-  const [tiles, setTiles] = useState(makeSolvableBoard);
-  const [moves, setMoves] = useState(0);
-  const [peek, setPeek] = useState(false);
-
-  const solved = tiles.every((v, i) => v === SOLVED_BOARD[i]);
-
-  const slide = useCallback((idx) => {
-    setTiles((curr) => {
-      const empty = curr.indexOf(0);
-      const r1 = Math.floor(idx / 3);
-      const c1 = idx % 3;
-      const r2 = Math.floor(empty / 3);
-      const c2 = empty % 3;
-      if (Math.abs(r1 - r2) + Math.abs(c1 - c2) !== 1) return curr;
-      const next = [...curr];
-      [next[idx], next[empty]] = [next[empty], next[idx]];
-      setMoves((m) => m + 1);
-      return next;
-    });
-  }, []);
-
-  useEffect(() => {
-    const onKey = (e) => {
-      if (e.key === 'Escape') {
-        onClose();
-        return;
-      }
-      if (solved || peek) return;
-      const empty = tiles.indexOf(0);
-      const r = Math.floor(empty / 3);
-      const c = empty % 3;
-      let target = -1;
-      if (e.key === 'ArrowUp' && r < 2) target = empty + 3;
-      if (e.key === 'ArrowDown' && r > 0) target = empty - 3;
-      if (e.key === 'ArrowLeft' && c < 2) target = empty + 1;
-      if (e.key === 'ArrowRight' && c > 0) target = empty - 1;
-      if (target !== -1) {
-        e.preventDefault();
-        slide(target);
-      }
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [tiles, solved, peek, slide, onClose]);
-
-  const sliceVB = (v) => {
-    const i = v - 1;
-    return `${(i % 3) * 100} ${Math.floor(i / 3) * 100} 100 100`;
-  };
-
-  return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4"
-      style={{ backgroundColor: 'rgba(6, 5, 8, 0.84)', backdropFilter: 'blur(6px)' }}
-      role="dialog"
-      aria-modal="true"
-      aria-label="The Missing Piece"
-      onClick={onClose}
-    >
-      <div
-        className="w-full max-w-md p-6 sm:p-8"
-        style={{ backgroundColor: '#FBF7EC', color: '#2B2233', boxShadow: '0 24px 60px rgba(var(--od-shadow-rgb), var(--od-shadow-a))' }}
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="flex items-start justify-between pb-3 mb-5" style={{ borderBottom: '1px solid var(--hairline-light)' }}>
-          <div>
-            <span className="font-mono-ed text-[9.5px] block mb-1" style={{ color: 'var(--graphite)' }}>
-              PRESSED PLATE · 3×3 STUDY
-            </span>
-            <h2 className="font-display font-bold text-2xl m-0">The Missing Piece</h2>
-          </div>
-          <button type="button" onClick={onClose} className="hairline-btn-light py-1 px-2.5 text-[9.5px]">
-            Close
-          </button>
-        </div>
-
-        <div className="flex items-center justify-between mb-4 font-mono-ed text-[9.5px]" style={{ color: 'var(--graphite)' }}>
-          <span>MOVES · {moves}</span>
-          <div className="flex gap-2">
-            <button type="button" onClick={() => setPeek((p) => !p)} className="hairline-btn-light py-1 px-2.5 text-[9.5px]">
-              {peek ? 'Hide' : 'Peek Original'}
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setTiles(makeSolvableBoard());
-                setMoves(0);
-                setPeek(false);
-              }}
-              className="hairline-btn-light py-1 px-2.5 text-[9.5px]"
-            >
-              Reset
-            </button>
-          </div>
-        </div>
-
-        <div className="max-w-[310px] mx-auto p-1.5" style={{ border: '1px solid var(--hairline-light)' }}>
-          {peek ? (
-            <div className="aspect-square">
-              <BotanicalPlateSVG />
-            </div>
-          ) : (
-            <div className="grid grid-cols-3 gap-1">
-              {tiles.map((v, idx) =>
-                v === 0 ? (
-                  solved ? (
-                    <div key="done" className="aspect-square">
-                      <BotanicalPlateSVG viewBox="200 200 100 100" />
-                    </div>
-                  ) : (
-                    <div key="empty" className="aspect-square" style={{ backgroundColor: 'rgba(43,34,51,0.05)' }} />
-                  )
-                ) : (
-                  <button
-                    key={v}
-                    type="button"
-                    onClick={() => slide(idx)}
-                    className="aspect-square p-0 border-0 cursor-pointer overflow-hidden bg-transparent"
-                    aria-label={`Slide tile ${v}`}
-                  >
-                    <BotanicalPlateSVG viewBox={sliceVB(v)} />
-                  </button>
-                )
-              )}
-            </div>
-          )}
-        </div>
-
-        <div className="mt-4 text-center font-mono-ed text-[9px]" style={{ color: 'var(--graphite)' }}>
-          {solved ? 'PLATE RESTORED.' : 'CLICK ADJACENT TILES OR USE ARROW KEYS'}
-        </div>
-      </div>
-    </div>
-  );
-}
-
 /* 6F. A LITTLE SOMETHING (Numbered Archival Print Slip Dispenser) */
 function ArchivalSlipModal({ serial, slipIndex, onNext, onClose }) {
   const slip = SLIPS_DATA[slipIndex % SLIPS_DATA.length];
@@ -2112,12 +1690,12 @@ function ArchivalSlipModal({ serial, slipIndex, onNext, onClose }) {
 
 export default function OddmentsPage() {
   const navigate = useNavigate(); // INTEGRATION
-  const [view, setView] = useState('home'); // home | records | cinema | camera | daily | notes | margins
+  const [view, setView] = useState('home'); // home | records | cinema | camera | daily | piece | notes | margins
   const [positions, setPositions] = useState(INITIAL_POSITIONS);
   const [topZ, setTopZ] = useState(30);
   const [smooth, setSmooth] = useState(false);
   const [beadsShifted, setBeadsShifted] = useState(false);
-  const [openOverlay, setOpenOverlay] = useState(null); // null | 'jigsaw' | 'slip'
+  const [openOverlay, setOpenOverlay] = useState(null); // null | 'slip'
   const [slipSerial, setSlipSerial] = useState(0);
   const [slipIndex, setSlipIndex] = useState(0);
   const [toast, setToast] = useState(null);
@@ -2179,6 +1757,7 @@ export default function OddmentsPage() {
     { key: 'cinema', label: 'CINEMA' },
     { key: 'camera', label: 'CAMERA ROLL' },
     { key: 'daily', label: 'DAILY WORD' },
+    { key: 'piece', label: 'MISSING PIECE' },
     { key: 'notes', label: 'NOTES' },
     { key: 'margins', label: 'THE MARGINS' },
   ];
@@ -2207,7 +1786,7 @@ export default function OddmentsPage() {
         </button>
 
         {/* Centered / Spaced Uppercase Bodoni Moda Links */}
-        <nav aria-label="Archive rooms" className="flex items-center gap-4 sm:gap-7 lg:gap-9 overflow-x-auto py-1">
+        <nav aria-label="Archive rooms" className="flex items-center gap-4 sm:gap-7 lg:gap-5 xl:gap-9 overflow-x-auto py-1">
           {navItems.map((item) => {
             const active = view === item.key;
             return (
@@ -2357,7 +1936,7 @@ export default function OddmentsPage() {
               smooth={smooth}
               onStartDrag={handleStartDrag}
               onMoveDrag={handleMoveDrag}
-              onCleanClick={() => setOpenOverlay('jigsaw')}
+              onCleanClick={() => setView('piece')}
             >
               <PressedFlowerObject />
             </DraggableDeskObject>
@@ -2506,7 +2085,7 @@ export default function OddmentsPage() {
                 <span className="font-mono-ed text-[9px]" style={{ color: 'var(--gold)' }}>THE MARGINS</span>
               </button>
 
-              <button type="button" onClick={() => setOpenOverlay('jigsaw')} className="od-mobile-obj bg-transparent border-0 p-0 cursor-pointer flex flex-col items-center gap-2">
+              <button type="button" onClick={() => setView('piece')} className="od-mobile-obj bg-transparent border-0 p-0 cursor-pointer flex flex-col items-center gap-2">
                 <PressedFlowerObject />
                 <span className="font-mono-ed text-[9px]" style={{ color: 'var(--gold)' }}>MISSING PIECE</span>
               </button>
@@ -2529,12 +2108,12 @@ export default function OddmentsPage() {
       {view === 'records' && <RecordsRoom onBack={() => setView('home')} />}
       {view === 'cinema' && <CinemaRoom onBack={() => setView('home')} />}
       {view === 'camera' && <CameraRollRoom onBack={() => setView('home')} />}
-      {view === 'daily' && <DailyWordRoom onBack={() => setView('home')} />}
+      {view === 'daily' && <LetterpressRoom onBack={() => setView('home')} />}
+      {view === 'piece' && <MissingPieceRoom onBack={() => setView('home')} />}
       {view === 'notes' && <NotesRoom onBack={() => setView('home')} />}
       {view === 'margins' && <MarginsRoom onBack={() => setView('home')} />}
 
       {/* Gallery-Grade Overlays from Flat-Lay Keepsakes */}
-      {openOverlay === 'jigsaw' && <MissingPieceModal onClose={() => setOpenOverlay(null)} />}
       {openOverlay === 'slip' && (
         <ArchivalSlipModal
           serial={slipSerial}

@@ -1,0 +1,96 @@
+/*
+ * ANSWER DICTIONARY — words that can be a puzzle answer.
+ * Hand-picked common five-letter words (no proper nouns, abbreviations or crude and grim words).
+ * Edit freely: every entry must also appear in words-guesses.ts.
+ */
+export const ANSWERS: readonly string[] = (
+  'about above actor acute adapt admit adopt adult after again agent agree ahead alarm album alert alike alive ' +
+  'allow alone along alter amber among angel angle ankle apart apple apply apron arena argue arise armor aroma ' +
+  'arrow aside asset atlas attic audio audit avoid await awake award aware bacon badge badly bagel baker banjo ' +
+  'barge basic basil basin batch baton beach beads beard beast begin belly below bench berry birch birth black ' +
+  'blade blame bland blank blast blaze bleak blend bless blimp blind blink bliss block blond bloom bluff blunt ' +
+  'blurb blush board boast bonus booth bound boxer brace braid brain brake brand brass brave bread break breed ' +
+  'briar brick bride brief brine bring brink brisk broad broil brook broom broth brown brush buddy budge buggy ' +
+  'bugle build built bulge bulky bunch bunny burnt burst bushy buyer cabin cable cacao cadet camel cameo canal ' +
+  'candy canoe caper cargo carol carry carve catch cater cause cease cedar chain chair chalk champ chant chaos ' +
+  'charm chart chase cheap cheat check cheek cheer chess chest chewy chick chief child chili chill chime chimp ' +
+  'china chirp choir choke chord chunk churn cider cinch civic civil claim clamp clang clank clash clasp class ' +
+  'clean clear clerk click cliff climb cling cloak clock clone close cloth cloud clove clown clump coach coast ' +
+  'cobra cocoa colon color comet comfy comic comma coral corny couch cough could count court cover crack craft ' +
+  'cramp crane crank crash crate crave crawl crazy creak cream creek creep cress crest crick cried crimp crisp ' +
+  'croak crook cross crowd crown crumb crush crust cubic curly curry curve cycle daily dairy daisy dance dandy ' +
+  'debit debut decay decor delay delta denim dense depot depth derby diary digit diner dingy dirty disco ditch ' +
+  'diver dizzy dodge dolly donor donut doubt dough dowry dozen draft drain drake drama drape drawl dread dream ' +
+  'dress drier drift drill drink drive droll drone droop dryer dully dumpy dusky dusty duvet dwarf dwell eager ' +
+  'eagle early earth easel ebony eerie eight eject elate elbow elder elect elite email ember empty enact enjoy ' +
+  'ensue enter entry envoy epoch equal equip erase erect error erupt essay ether ethic evade event every evoke ' +
+  'exact exalt excel exert exile exist expel extra fable facet faint fairy faith false fancy fault favor feast ' +
+  'fella fence feral ferry fetch fever fiber field fiend fiery fifth fifty fight filly final finch first fishy ' +
+  'fixed fizzy fjord flair flake flaky flame flank flare flash flask fleet flesh flick flier fling flint float ' +
+  'flock flood floor flora flour fluff fluid fluke flunk flush flute foamy focal focus foggy folio folly force ' +
+  'forge forgo forth forty forum found foyer frail frame frank freak fresh friar frill frisk frock frond front ' +
+  'frost froth frown fruit fudge fully fungi funky funny furry fussy fuzzy gable gaily gamer gamma gauge gauze ' +
+  'gecko geese genie genre ghost giant giddy given glade glare glass glaze gleam glean glide glint gloat globe ' +
+  'gloom glory gloss glove gnome golem goody gooey goofy goose gorge gourd grace grade graft grain grand grant ' +
+  'grape graph grasp grass grate grave gravy graze great greed green greet grief grill grime grimy grind gripe ' +
+  'groan groom gross group grout grove growl gruel gruff grunt guard guava guess guest guide guild guilt gulch ' +
+  'gully gumbo gummy guppy gusty habit hairy halve handy happy hardy haste hasty hatch haunt haven havoc hazel ' +
+  'heady heard heart heath heave heavy hedge hefty heist hello hence hilly hinge hippo hitch hoard hobby hoist ' +
+  'holly honey honor horse hotel hotly hound house hovel hover howdy human humid humor humph hunch hurry husky ' +
+  'hutch hyena icing ideal idiom idler igloo image imply inbox index infer inlet inner input inter intro irony ' +
+  'islet issue itchy ivory jaunt jazzy jelly jerky jetty jewel jiffy joint joker jolly joust judge juice juicy ' +
+  'jumbo jumpy juror karma kayak kebab khaki kiosk kitty knack knead kneel knife knock koala label labor laden ' +
+  'ladle lager lance lanky lapel lapse large larva lasso latch later latte laugh layer leafy leaky learn lease ' +
+  'leash least leave ledge leech lefty legal leggy lemon lemur level lever light liken lilac limbo limit linen ' +
+  'liner lingo lithe liver livid llama lobby local lodge lofty logic login loopy loose lorry lover lower lowly ' +
+  'loyal lucid lucky lunar lunch lunge lurch lyric macaw macro madam madly magic magma maize major mango mania ' +
+  'manic manly manor maple march marry marsh mason match mauve maybe mayor mealy meant meaty medal media melee ' +
+  'melon mercy merge merit merry metal meter metro micro midge midst might milky mimic mince miner minor minty ' +
+  'minus mirth miser misty mocha modal model modem mogul moist molar money month moody moose moral morph mossy ' +
+  'motel motif motor motto mound mount mourn mouse mousy mouth movie mower muddy mulch mummy munch mural murky ' +
+  'mushy music musty naive nanny nasal nasty naval needy neigh nerdy nerve never newly niche niece night ninja ' +
+  'ninth noble nobly noise noisy nomad noose north notch novel nudge nurse nutty nylon nymph occur ocean octet ' +
+  'oddly offer often olive omega onion onset opera optic orbit order organ other otter ought ounce outdo outer ' +
+  'overt owner oxide ozone paddy paint panel panic pansy paper parka parry parse party pasta paste pasty patch ' +
+  'patio patty pause payee payer peace peach pearl pecan pedal penny perch peril perky pesky pesto petal petty ' +
+  'phase phone phony photo piano picky piece piety piggy pilot pinch pinky pinto piper pitch pithy pivot pixel ' +
+  'pixie pizza place plaid plain plait plane plank plant plate plaza plead pleat pluck plumb plume plump plunk ' +
+  'plush poach point poise poker polar polka porch poser posse pouch pound power prank prawn preen press price ' +
+  'pride prime print prior prism privy prize probe prone prong proof prose proud prove prowl proxy prune psalm ' +
+  'pudgy puffy pulse punch pupil puppy puree purge purse pushy putty quack quail quake qualm quart queen query ' +
+  'quest queue quick quiet quill quilt quirk quite quota quote racer radar radio rainy raise rally ramen ranch ' +
+  'range rapid ratio raven razor reach react ready realm rebel recap refer regal reign relax relay relic remit ' +
+  'renew repay repel reply rerun reset retro retry reuse revel rhino rhyme rider ridge right rigid rigor ripen ' +
+  'risky rival river roach roast robin robot rocky rodeo rogue roomy roost rotor rough round rouse route rover ' +
+  'rowdy royal ruddy rugby ruler rumba rumor rural rusty sadly saint salad sally salon salsa salty sandy sassy ' +
+  'satin sauce saucy sauna savor savvy scald scale scaly scamp scant scare scarf scary scene scent scoff scold ' +
+  'scone scoop scope score scorn scour scout scowl scrap screw scrub scuba sedan sense serum serve setup seven ' +
+  'sever sewer shack shade shady shaft shake shaky shall shame shank shape shard share shark sharp shave shawl ' +
+  'shear sheen sheep sheer sheet shelf shell shift shine shiny shire shirk shirt shoal shock shoot shore short ' +
+  'shout shove showy shred shrew shrub shrug shush siege sieve sight silky silly since singe siren sixth sixty ' +
+  'skate skier skill skimp skirt skull skunk slack slang slant slash slate sleek sleep sleet slice slick slide ' +
+  'slime slimy sling slink slope slosh sloth slump slurp slush slyly smack small smart smash smear smell smelt ' +
+  'smile smirk smite smith smock smoke smoky snack snail snake snaky snare snarl sneak sneer sniff snipe snoop ' +
+  'snore snort snout snowy snuff soapy sober soggy solar solid solve sonar sonic sorry sound south sower space ' +
+  'spade spare spark spasm spawn speak spear speck speed spell spend spice spicy spike spiky spill spine spiny ' +
+  'spite splat split spoil spoke spoof spook spool spoon spore sport spout spray spree sprig spurt squad squat ' +
+  'stack staff stage staid stain stair stake stale stalk stall stamp stand stare stark start stash state stead ' +
+  'steak steal steam steed steel steep steer stern stick stiff still stilt sting stink stint stock stoic stoke ' +
+  'stole stomp stone stony stool stoop store stork storm story stout stove strap straw stray strip strut stuck ' +
+  'study stuff stump stunt style suave sugar suite sulky sunny super surge surly sushi swami swamp swank swarm ' +
+  'swath swear sweat sweep sweet swell swift swill swine swing swirl swish swoon swoop sword syrup tabby table ' +
+  'taboo tacit tacky taffy taken tally talon tango tangy taper tapir tardy tarot taste tasty taunt tawny teach ' +
+  'teary tease teddy teeth tempo tenet tenor tense tenth tepid terra terse testy thank their theme there these ' +
+  'theta thick thief thigh thing think third thorn those three throb throw thrum thumb thump thyme tiara tibia ' +
+  'tidal tiger tight tilde timer timid tipsy titan title toast today toddy token tonal tonic tooth topaz topic ' +
+  'torch torso total totem touch tough towel tower trace track tract trade trail train trait tramp trash trawl ' +
+  'tread treat trend triad trial tribe trick trite troll troop trope trout trove truce truck truly trump trunk ' +
+  'truss trust truth tuber tulip tummy tunic turbo tutor twang tweak tweed tweet twice twine twirl twist tying ' +
+  'udder ultra uncle uncut under undid undue unfit unify union unite unity unlit until unzip upset urban usage ' +
+  'usher usual utter vague valet valid valor value valve vapor vault vegan venue verge verse verve vicar video ' +
+  'vigil vigor villa vinyl viola viral visit visor vista vital vivid vixen vocal vogue voice vouch vowel wacky ' +
+  'wafer wager wagon waist waive waltz waste watch water waver waxen weary weave wedge weedy weigh weird whack ' +
+  'whale wharf wheat wheel whelp where which whiff while whine whiny whirl whisk white whole whose widen widow ' +
+  'width wield wince winch windy wiser wispy witch witty woman women woody woozy wordy world worry worse worst ' +
+  'worth would wrath wreak wrest wring wrist write wrong yacht yearn yeast yield young youth zebra zesty zonal'
+).split(' ');

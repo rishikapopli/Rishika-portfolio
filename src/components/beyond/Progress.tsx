@@ -19,6 +19,12 @@ export default function Progress({ reduced }: { reduced: boolean }) {
     return () => { vis.disconnect(); io.disconnect(); };
   }, []);
 
+  // while Beyond fills the screen, the page grain is lifted so its flat colours stay crisp
+  useEffect(() => {
+    document.documentElement.classList.toggle('bd-in-view', shown);
+    return () => document.documentElement.classList.remove('bd-in-view');
+  }, [shown]);
+
   const go = (id: string) => {
     setMenu(false);
     document.getElementById(id)?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
@@ -26,11 +32,12 @@ export default function Progress({ reduced }: { reduced: boolean }) {
   const cur = BEYOND_CHAPTERS[Math.max(0, active)];
 
   return (
-    <nav className={`bd-prog${shown ? ' is-on' : ''}`} aria-label="Beyond chapters">
+    <nav className={`bd-prog${shown ? ' is-on' : ''}${active <= 0 ? ' is-first' : ''}`} aria-label="Beyond chapters">
+      <p className="mono bd-prog__page" aria-hidden="true">{cur.n}</p>
       <ol className="bd-prog__rail">
         {BEYOND_CHAPTERS.map((c, i) => (
           <li key={c.id}>
-            <button type="button" className={`bd-prog__tick${i === active ? ' on' : ''}`} onClick={() => go(c.id)} aria-current={i === active ? 'step' : undefined} tabIndex={shown ? 0 : -1}>
+            <button type="button" className={`bd-prog__tick bd-t-${c.tone}${i === active ? ' on' : ''}`} onClick={() => go(c.id)} aria-current={i === active ? 'step' : undefined} tabIndex={shown ? 0 : -1}>
               <span className="mono bd-prog__lab">{c.n} {c.short}</span><i aria-hidden="true" />
             </button>
           </li>
@@ -38,7 +45,7 @@ export default function Progress({ reduced }: { reduced: boolean }) {
       </ol>
       <div className="bd-prog__pill">
         <button type="button" className="mono bd-prog__cur" aria-expanded={menu} onClick={() => setMenu((m) => !m)} tabIndex={shown ? 0 : -1}>
-          {cur.n} / 05 · {cur.short} <span aria-hidden="true">{menu ? '×' : '+'}</span>
+          {cur.n} / {String(BEYOND_CHAPTERS.length).padStart(2, '0')} · {cur.short} <span aria-hidden="true">{menu ? '×' : '+'}</span>
         </button>
         {menu && (
           <ul className="bd-prog__menu">
