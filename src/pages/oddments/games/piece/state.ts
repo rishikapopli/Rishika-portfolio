@@ -1,69 +1,51 @@
-/* THE MISSING PIECE — saved progress and records. Pure functions only. */
-import { CELLS, isSolvable, isSolved, scoreFor, shuffleBoard, slide, type Board } from './slide';
+/* THE MISSING PIECE — the one puzzle on the table. Pure functions only. */
+import { CELLS, isSolvable, isSolved, shuffleBoard, slide, solvedBoard, type Board } from './slide';
 
-export interface Game {
-  picture: string;
-  /** the arrangement this attempt began with, for "Restart" */
-  start: Board;
+export interface Table {
+  version: 3;
+  /** id of the one portrait on the table */
+  portrait: string;
   board: Board;
   moves: number;
-  seconds: number;
-  hints: number;
+  /** true for a shuffled puzzle; "Restart" lays the picture out whole and clears it */
+  shuffled: boolean;
 }
-export interface Best { score: number; moves: number; seconds: number }
-export interface Saved {
-  version: 2;
-  game: Game | null;
-  /** best finished attempt per picture */
-  records: Record<string, Best>;
-}
-export const STORAGE_KEY = 'oddments.missing-piece.3x3';
-export const blank: Saved = { version: 2, game: null, records: {} };
+export const STORAGE_KEY = 'oddments.missing-piece.portrait';
 
-/** Nine positions, each number once, and reachable from the solved picture. */
-const isBoard = (b: unknown): b is Board => Array.isArray(b) && b.length === CELLS
-  && [...b].sort((x, y) => x - y).every((v, i) => v === i) && isSolvable(b as Board);
+/** A shuffled puzzle that the player has put back together. */
+export const isComplete = (t: Table) => t.shuffled && isSolved(t.board);
 
-function isGame(g: unknown): g is Game {
-  const x = g as Game;
-  return !!x && typeof x.picture === 'string' && isBoard(x.start) && isBoard(x.board)
-    && typeof x.moves === 'number' && typeof x.seconds === 'number' && typeof x.hints === 'number';
-}
-export function isSaved(v: unknown): v is Saved {
-  const s = v as Saved;
-  return !!s && s.version === 2 && (s.game === null || isGame(s.game)) && !!s.records && typeof s.records === 'object';
+/** A portrait laid out and shuffled. `avoid` is an arrangement not to deal again. */
+export function deal(portrait: string, random: () => number = Math.random, avoid?: Board): Table {
+  let board = shuffleBoard(random);
+  while (avoid && board.join() === avoid.join()) board = shuffleBoard(random);
+  return { version: 3, portrait, board, moves: 0, shuffled: true };
 }
 
-const lay = (picture: string, start: Board): Game => ({ picture, start, board: start.slice(), moves: 0, seconds: 0, hints: 0 });
+/** Same portrait, new arrangement. */
+export const shuffle = (t: Table, random: () => number = Math.random): Table => deal(t.portrait, random, t.board);
 
-/** A picture, freshly shuffled. */
-export const newGame = (saved: Saved, picture: string, random: () => number = Math.random): Saved => ({ ...saved, game: lay(picture, shuffleBoard(random)) });
+/** The next portrait in turn, already shuffled. */
+export const changePortrait = (t: Table, ids: readonly string[], random: () => number = Math.random): Table =>
+  deal(ids[(ids.indexOf(t.portrait) + 1) % ids.length], random);
 
-/** The same shuffle again, from the beginning. */
-export const restart = (saved: Saved): Saved => (saved.game ? { ...saved, game: lay(saved.game.picture, saved.game.start) } : saved);
+/** Same portrait, whole again. */
+export const restart = (t: Table): Table => ({ ...t, board: solvedBoard(), moves: 0, shuffled: false });
 
-export function countHint(saved: Saved): Saved {
-  const game = saved.game;
-  return !game || isSolved(game.board) ? saved : { ...saved, game: { ...game, hints: game.hints + 1 } };
+/** Slide the piece at `from`. A completed puzzle stays as it is. */
+export function move(t: Table, from: number): Table {
+  if (isComplete(t)) return t;
+  const board = slide(t.board, from);
+  return board ? { ...t, board, moves: t.moves + 1 } : t;
 }
 
-/** Slide a piece. A finished board no longer moves; finishing one records the best score. */
-export function move(saved: Saved, from: number, seconds: number): Saved {
-  const game = saved.game;
-  if (!game || isSolved(game.board)) return saved;
-  const board = slide(game.board, from);
-  if (!board) return saved;
-  const next: Game = { ...game, board, moves: game.moves + 1, seconds };
-  if (!isSolved(board)) return { ...saved, game: next };
-  const result: Best = { score: scoreFor(next.moves, seconds, next.hints), moves: next.moves, seconds };
-  const old = saved.records[game.picture];
-  return { ...saved, game: next, records: { ...saved.records, [game.picture]: !old || result.score > old.score ? result : old } };
-}
-
-/** A picture chosen by chance: not the one named, and one not yet restored while any remain. */
-export function randomPicture(ids: readonly string[], saved: Saved, except: string | null, random: () => number = Math.random): string {
-  const others = ids.filter((id) => id !== except);
-  const fresh = others.filter((id) => !saved.records[id]);
-  const pool = fresh.length ? fresh : others;
-  return pool[Math.floor(random() * pool.length)];
+/** Saved progress is accepted only for a known portrait and a reachable nine-place board. */
+export function isTable(ids: readonly string[]) {
+  return (v: unknown): v is Table => {
+    const t = v as Table;
+    return !!t && t.version === 3 && ids.includes(t.portrait)
+      && Array.isArray(t.board) && t.board.length === CELLS
+      && [...t.board].sort((a, b) => a - b).every((n, i) => n === i) && isSolvable(t.board)
+      && Number.isInteger(t.moves) && t.moves >= 0 && typeof t.shuffled === 'boolean';
+  };
 }

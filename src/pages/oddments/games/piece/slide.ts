@@ -42,14 +42,6 @@ export function pieceMoving(board: Board, direction: Direction): number | null {
   return colOf(gap) > 0 ? gap - 1 : null;
 }
 
-/** Which way the piece at `from` will travel when it slides into the space. */
-export function directionOf(board: Board, from: number): Direction {
-  const step = board.indexOf(0) - from;
-  if (step === -SIDE) return 'up';
-  if (step === SIDE) return 'down';
-  return step === -1 ? 'left' : 'right';
-}
-
 /** How far the pieces are from home, counted in single steps. */
 export function distance(board: Board): number {
   let sum = 0;
@@ -85,45 +77,3 @@ export function shuffleBoard(random: () => number = Math.random): Board {
   }
   return board;
 }
-
-/**
- * The next move on a shortest route home: the position of the piece to slide, or null if the board
- * is already solved (or could never be). Searches deeper and deeper, pruned by `distance`.
- */
-export function hint(board: Board): number | null {
-  if (isSolved(board) || !isSolvable(board)) return null;
-  const work = board.slice();
-  const route: number[] = [];
-  /* returns true on reaching home, otherwise the smallest estimate that went over the limit */
-  const search = (gap: number, travelled: number, came: number, limit: number): true | number => {
-    const away = distance(work);
-    if (travelled + away > limit) return travelled + away;
-    if (away === 0) return true;
-    let over = Infinity;
-    for (const from of neighbours(gap)) {
-      if (from === came) continue;
-      work[gap] = work[from];
-      work[from] = 0;
-      route.push(from);
-      const found = search(from, travelled + 1, gap, limit);
-      if (found === true) return true;
-      route.pop();
-      work[from] = work[gap];
-      work[gap] = 0;
-      over = Math.min(over, found);
-    }
-    return over;
-  };
-  let limit = distance(board);
-  for (;;) {
-    const found = search(board.indexOf(0), 0, -1, limit);
-    if (found === true) return route[0];
-    limit = found;
-  }
-}
-
-export const START_SCORE = 1000;
-/** 1000, less 4 for every move, 2 for every second and 25 for every hint; never below 100. */
-export const scoreFor = (moves: number, seconds: number, hints: number) => Math.max(100, START_SCORE - 4 * moves - 2 * seconds - 25 * hints);
-
-export const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
