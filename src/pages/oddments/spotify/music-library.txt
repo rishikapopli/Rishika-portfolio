@@ -1,0 +1,53 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  AFTERHOURS · my music library
+#  Playlist: https://open.spotify.com/playlist/3YWi9kL7Ebspnb9XXgCBS9
+#
+#  One song per line, below this box. Lines starting with # are ignored.
+#  Parts are separated by | (or a tab, so rows pasted from a spreadsheet work).
+#
+#    link | title | artists | album | year | length | album link | artwork link
+#
+#  Give EITHER a Spotify song link, OR at least a title and an artist.
+#  Leave any other part empty. Separate several artists with ;   Length is m:ss.
+#
+#  Examples (these are patterns, not songs: replace the words in capitals):
+#
+#    https://open.spotify.com/track/ID
+#    https://open.spotify.com/track/ID | TITLE | ARTIST; ARTIST | ALBUM
+#    | TITLE | ARTIST | ALBUM                      (no link: opens a Spotify search)
+#    TITLE | ARTIST | ALBUM                        (same thing)
+#
+#  QUICKEST: in the Spotify desktop app, open the playlist, click a song, press
+#  Cmd+A then Cmd+C (Ctrl on Windows) and paste below. A link alone gets its title
+#  and cover automatically; artists and album names show only if you add them.
+#
+#  EVERYTHING AT ONCE: save a spreadsheet or playlist export in this folder as
+#  music-library.csv, with columns such as Link, Title, Artist, Album, Artwork,
+#  Duration (the columns written by exportify.app, a third-party site, also work).
+#
+#  Albums and artists are worked out from the songs. Save and the room updates.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Portfolio Playlist, in playlist order, typed from screenshots of the playlist (30 Nov 2026).
+# A name ending in … was cut off in the screenshot: replace it with the full name when you can.
+https://open.spotify.com/track/3C0nOe05EIt1390bVABLyN | On The Floor | Jennifer Lopez; Pitbull | Love? | | 4:44
+https://open.spotify.com/track/54PbBpquVfhfrwRwvjSXbI | We Don't Talk Anymore (feat. Selena Gomez) | Charlie Puth; Selena Gomez | Nine Track Mind (Special… | | 3:37
+| Lovers | Anna of the North | Lovers | | 3:35
+| Let Me Love You | DJ Snake; Justin Bieber | Encore | | 3:25
+| Señorita | Shawn Mendes; Camila Cabello | Señorita | | 3:10
+| Starboy | The Weeknd; Daft Punk | Starboy | | 3:50
+| Attention | Charlie Puth | Voicenotes | | 3:28
+| One Of The Girls (with JENNIE, Lily R… | The Weeknd; JENNIE; Lily-Rose Depp | The Idol Episode 4 (Musi… | | 4:04
+| Blinding Lights | The Weeknd | After Hours | | 3:20
+| Die For You | The Weeknd | Starboy | | 4:20
+| Timeless (feat Playboi Carti) | The Weeknd; Playboi Carti | Hurry Up Tomorrow | | 4:16
+| Cry For Me | The Weeknd | Hurry Up Tomorrow | | 3:44
+| vampire | Olivia Rodrigo | GUTS | | 3:39
+| Shape of You | Ed Sheeran | ÷ (Deluxe) | | 3:53
+| Chahun Main Ya Naa | Palak Muchhal; Arijit Singh; Jeet Gannguli | Aashiqui 2 | | 5:04
+| deja vu | Olivia Rodrigo | SOUR | | 3:35
+| drivers license | Olivia Rodrigo | SOUR | | 4:02
+| back to friends | sombr | back to friends | | 3:19
+| jealousy, jealousy | Olivia Rodrigo | SOUR | | 2:53
+| Teenage Dream | Stephen Dawes | Teenage Dream | | 2:58
+| I Wanna Be Yours | Arctic Monkeys | AM | | 3:03

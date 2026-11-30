@@ -16,6 +16,7 @@ import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'; // INTEGRATION
 import ThemeToggle from '../../components/magazine/ThemeToggle'; // INTEGRATION
 import RecordsRoom from './RecordsRoom'; // INTEGRATION: redesigned Records page
+import { LIBRARY } from './spotify/collection';
 import LetterpressRoom from './games/letterpress/LetterpressRoom'; // the Daily Word game
 import MissingPieceRoom from './games/piece/MissingPieceRoom'; // the visual puzzle collection
 
@@ -24,7 +25,7 @@ import MissingPieceRoom from './games/piece/MissingPieceRoom'; // the visual puz
    Swap in your real tracks, films, photographs, notes, and prompts here.
    ============================================================================ */
 
-// RECORDS_DATA now lives in ./records-data.ts
+// the records come from ./spotify/ (one Spotify playlist)
 
 const CINEMA_DATA = [
   {
@@ -912,7 +913,7 @@ function VinylAndSleeveObject() {
             style={{ borderTop: '1px solid rgba(25,21,30,0.28)' }}
           >
             <span>NIGHT ROTATION</span>
-            <span>08 TRACKS</span>
+            <span>{LIBRARY.length ? `${String(LIBRARY.length).padStart(2, '0')} TRACKS` : 'ON SPOTIFY'}</span>
           </div>
         </div>
       </div>

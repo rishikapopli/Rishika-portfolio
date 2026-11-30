@@ -1,5 +1,11 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { RECORDS_DATA, type RecordItem } from './records-data';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import {
+  LIBRARY, PLAYLIST_NAME, PLAYLIST_URL, UNREAD_LINES,
+  albumIndex, artistsIn, clock, openUrl, search, type Track,
+} from './spotify/collection';
+import { useCovers } from './spotify/useCovers';
+import { useAlbumArt } from './spotify/useAlbumArt';
+import { useAudioPlayer } from './audio/useAudioPlayer';
 import './records.css';
 
 /* ───────── helpers ───────── */
@@ -11,56 +17,26 @@ const ago = (t: number) => {
   const h = Math.round(m / 60);
   return h < 24 ? `${h} h ago` : `${Math.round(h / 24)} d ago`;
 };
-const fmt = (sec: number) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+const pad = (n: number, width = 2) => String(n).padStart(width, '0');
+const read = <T,>(key: string, fallback: T): T => {
+  try {
+    return JSON.parse(localStorage.getItem(key) || '') as T;
+  } catch {
+    return fallback;
+  }
+};
+const keep = (key: string, value: unknown) => {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    /* storage unavailable */
+  }
+};
 
-/** Real album artwork: looked up once per album (iTunes Search), cached locally, never blocks rendering. */
-function useAlbumArt(items: RecordItem[]) {
-  const [art, setArt] = useState<Record<string, string>>(() => {
-    try {
-      return JSON.parse(localStorage.getItem('od-art-v2') || '{}');
-    } catch {
-      return {};
-    }
-  });
-
-  useEffect(() => {
-    let alive = true;
-    items.forEach(async (t) => {
-      if (t.artUrl || art[t.id] !== undefined) return;
-      try {
-        const q = encodeURIComponent(`${t.artist} ${t.album}`);
-        const r = await fetch(`https://itunes.apple.com/search?term=${q}&entity=album&limit=10`);
-        const j = await r.json();
-        const norm = (v: string) => v.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-        const wantArtist = norm(t.artist).split(' ')[0];
-        const wantAlbum = norm(t.album);
-        // only accept a cover whose artist matches, so a wrong album never stands in for the right one
-        const hit =
-          j?.results?.find((x: any) => norm(x.artistName || '').includes(wantArtist) && norm(x.collectionName || '').includes(wantAlbum)) ||
-          j?.results?.find((x: any) => norm(x.artistName || '').includes(wantArtist));
-        const url: string = hit?.artworkUrl100?.replace('100x100bb', '600x600bb') || '';
-        if (!alive) return;
-        setArt((prev) => {
-          const next = { ...prev, [t.id]: url };
-          try {
-            localStorage.setItem('od-art-v2', JSON.stringify(next));
-          } catch {
-            /* storage unavailable */
-          }
-          return next;
-        });
-      } catch {
-        /* offline: typographic sleeves stay */
-      }
-    });
-    return () => {
-      alive = false;
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  return (t: RecordItem) => t.artUrl || art[t.id] || '';
-}
+/** label colours from the room's own palette, taken in turn */
+const ACCENTS = ['#C8A96B', '#D6A5B0', '#8CAAD6', '#B5A8D6', '#C98A7A', '#DFC578'];
+/** how many sleeves stand behind the front one before the crate scrolls */
+const SLEEVES_SHOWN = 4;
 
 function Heart({ on }: { on: boolean }) {
   return (
@@ -76,22 +52,36 @@ function Heart({ on }: { on: boolean }) {
   );
 }
 
-/** A sleeve: real artwork when we have it, otherwise a deliberate typographic cover. */
-function Sleeve({ t, src, className = '' }: { t: RecordItem; src: string; className?: string }) {
-  const [broken, setBroken] = useState(false);
-  const showImg = src && !broken;
+/**
+ * A sleeve: Spotify's artwork exactly as supplied (nothing is laid over it), otherwise
+ * a typographic cover.
+ */
+function Sleeve({ image, title, byline, loading = false, className = '' }: { image: string; title: string; byline: string; loading?: boolean; className?: string }) {
+  const [broken, setBroken] = useState('');
+  const [shown, setShown] = useState('');
+  const showImg = image && broken !== image;
   return (
-    <span className={`rec-sleeve ${className}`} style={{ background: t.sleeveBg, color: t.sleeveText }}>
+    <span className={`rec-sleeve ${className}${(showImg ? shown !== image : loading) ? ' is-loading' : ''}`} style={{ color: '#F5EEDF' }}>
       {showImg ? (
-        <img src={src} alt={`${t.album} by ${t.artist}`} loading="lazy" onError={() => setBroken(true)} draggable={false} />
-      ) : (
-        <span className="rec-sleeve__type" aria-hidden="true">
-          <span className="rec-sleeve__disc" style={{ background: t.sleeveAccent }} />
-          <span className="rec-sleeve__album">{t.album}</span>
-          <span className="rec-sleeve__artist">{t.artist}</span>
-        </span>
+        <img
+          src={image}
+          alt={byline ? `${title} by ${byline}` : title}
+          className={shown === image ? 'is-in' : ''}
+          ref={(el) => { if (el?.complete && el.naturalWidth) setShown(image); }}
+          onLoad={() => setShown(image)}
+          onError={() => setBroken(image)}
+          draggable={false}
+        />
+      ) : loading ? null : (
+        <>
+          <span className="rec-sleeve__type" aria-hidden="true">
+            <span className="rec-sleeve__disc" />
+            <span className="rec-sleeve__album">{title}</span>
+            <span className="rec-sleeve__artist">{byline}</span>
+          </span>
+          <span className="rec-sleeve__gloss" aria-hidden="true" />
+        </>
       )}
-      <span className="rec-sleeve__gloss" aria-hidden="true" />
     </span>
   );
 }
@@ -132,24 +122,33 @@ function SignatureLabel({ cat, accent = '#B18C55' }: { cat: string; accent?: str
   );
 }
 
-/* ───────── turntable ───────── */
+/* ───────── turntable ─────────
+   Driven by the audio element alone: the record turns and the needle comes down only
+   while sound is running, and the arm travels inward as the song really progresses. */
 
-function Turntable({ t, playing, armDown, progress, onToggle }: { t: RecordItem; playing: boolean; armDown: boolean; progress: number; onToggle: () => void }) {
-  const arm = playing && armDown ? 25 + progress * 11 : -3;
+interface Disc {
+  key: string;
+  cat: string;
+  etch: string;
+  accent: string;
+}
+
+function Turntable({ disc, playing, progress, ready, onKnob }: { disc: Disc; playing: boolean; progress: number; ready: boolean; onKnob: () => void }) {
+  const arm = playing ? 25 + progress * 11 : -3;
   return (
     <div className={`tt${playing ? ' is-playing' : ''}`}>
       <div className="tt-body">
         <div className="tt-platter">
           <div className="tt-strobe" />
-          <div className="tt-drop" key={t.id}>
+          <div className="tt-drop" key={disc.key}>
             <div className={`tt-vinyl${playing ? ' spin' : ''}`}>
               <svg className="sv-etch" viewBox="0 0 100 100" aria-hidden="true">
                 <defs><path id="sv-etch" d="M 50 50 m -23.6 0 a 23.6 23.6 0 1 1 47.2 0 a 23.6 23.6 0 1 1 -47.2 0" /></defs>
                 <text fontFamily="'DM Mono', monospace" fontSize="1.9" letterSpacing="0.9" fill="#C9A56B" opacity="0.55">
-                  <textPath href="#sv-etch">{`AH·${t.num}·A · ${t.year} · RISHIKA’S ARCHIVE · RP · `}</textPath>
+                  <textPath href="#sv-etch">{disc.etch}</textPath>
                 </text>
               </svg>
-              <SignatureLabel cat={`NO. ${t.num}`} accent={t.labelColor} />
+              <SignatureLabel cat={disc.cat} accent={disc.accent} />
             </div>
           </div>
           <div className="tt-sheen" />
@@ -168,7 +167,7 @@ function Turntable({ t, playing, armDown, progress, onToggle }: { t: RecordItem;
         <span className="tt-pitch" aria-hidden="true"><i /></span>
         <div className="tt-controls">
           <span className={`tt-led${playing ? ' on' : ''}`} />
-          <button type="button" className="tt-knob" onClick={onToggle} aria-label={playing ? 'Lift the needle' : 'Drop the needle'}>
+          <button type="button" className="tt-knob" onClick={onKnob} disabled={!ready} aria-label={playing ? 'Lift the needle' : 'Drop the needle'}>
             <span />
           </button>
           <span className="tt-speed">33 · 45</span>
@@ -182,124 +181,178 @@ function Turntable({ t, playing, armDown, progress, onToggle }: { t: RecordItem;
 /* ───────── page ───────── */
 
 export default function RecordsRoom({ onBack }: { onBack: () => void }) {
-  const [selectedId, setSelectedId] = useState(RECORDS_DATA[0].id);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [elapsed, setElapsed] = useState(34);
+  const [selectedId, setSelectedId] = useState(LIBRARY[0]?.id ?? '');
   const [tab, setTab] = useState<'songs' | 'artists' | 'albums'>('songs');
   const [query, setQuery] = useState('');
-  const [shuffle, setShuffle] = useState(false);
-  const [repeat, setRepeat] = useState<'off' | 'all' | 'one'>('off');
-  const [favs, setFavs] = useState<string[]>(() => {
-    try {
-      return JSON.parse(localStorage.getItem('od-fav-tracks') || '[]');
-    } catch {
-      return [];
-    }
+  /** the album whose songs are being shown, if one was picked */
+  const [albumKey, setAlbumKey] = useState('');
+  const [favs, setFavs] = useState<string[]>(() => read('od-library-favs', []));
+  // what has been picked up on this device (nothing here knows what was listened to)
+  const [picks, setPicks] = useState<{ id: string; at: number }[]>(() => read('od-library-picks', []));
+
+  // Spotify's public cover (and title) for any linked song that lacks its own
+  const wanted = LIBRARY.filter((t) => t.link && (!t.title || !t.image)).map((t) => t.link);
+  const { coverOf, pending } = useCovers(LIBRARY.length ? wanted : [PLAYLIST_URL]);
+  // recalculated on every render, as titles and covers arrive
+  const linked: Track[] = LIBRARY.map((t) => {
+    const cover = coverOf(t.link);
+    return { ...t, title: t.title || cover?.title || '', image: t.image || cover?.image || '' };
   });
+  // albums still without a cover (no link to take it from) are looked up by name and artist
+  const bare = linked.filter((t) => !t.image && !(t.link && pending(t.link)));
+  const { artOf, artPending, fromApple } = useAlbumArt(bare);
+  const record = (t: Track) => `${t.album}|${t.artists[0]}`;
+  const covered = new Map(linked.filter((t) => t.image && t.album).map((t) => [record(t), t.image]));
+  const tracks: Track[] = linked.map((t) => ({ ...t, image: t.image || covered.get(record(t)) || artOf(t) }));
+  const appleUsed = bare.some((t) => !covered.get(record(t)) && fromApple(t));
+  const playlistCover = coverOf(PLAYLIST_URL);
 
-  const [needleDown, setNeedleDown] = useState(true);
-  // a real, local listening history: only records you actually put on, on this device
-  const [history, setHistory] = useState<{ id: string; at: number }[]>(() => {
-    try {
-      return JSON.parse(localStorage.getItem('od-history') || '[]');
-    } catch {
-      return [];
+  const listed = tracks.length > 0;
+  const track = tracks.find((t) => t.id === selectedId) ?? tracks[0];
+  const index = track ? tracks.indexOf(track) : -1;
+  const loading = (t: Track) => (Boolean(t.link) && (!t.title || !t.image) && pending(t.link)) || (!t.image && artPending(t));
+  const nameOf = (t: Track) => t.title || (loading(t) ? 'Finding the title…' : 'Spotify track');
+
+  const { albums: allAlbums, keyOf } = albumIndex(tracks);
+  const openAlbum = allAlbums.find((a) => a.key === albumKey);
+  const filtered = search(openAlbum ? openAlbum.songs : tracks, query);
+  const queue = filtered.length ? filtered : tracks;
+  const found = search(tracks, query);
+  const artists = artistsIn(tracks);
+  const shownArtists = artistsIn(found);
+  const shownAlbums = allAlbums.filter((a) => a.songs.some((s) => found.some((f) => f.id === s.id)));
+  // the archive: every other album stands behind the sleeve of the one in hand
+  const currentAlbum = track ? keyOf(track) : '';
+  const behind = allAlbums.filter((a) => a.key !== currentAlbum);
+
+  // what to do when a file plays out (assigned below, once the queue is known)
+  const onEnded = useRef<() => void>(() => {});
+  const player = useAudioPlayer(() => onEnded.current());
+  const source = track?.audio ?? '';
+  const mine = Boolean(source) && player.src === source;
+  const playing = mine && player.status === 'playing';
+  /** playing, or about to: what the play button offers to pause */
+  const engaged = mine && (player.status === 'playing' || player.status === 'loading');
+  // the selected record is on the deck, ready; nothing starts without a visitor's action
+  useEffect(() => {
+    player.load(source);
+  }, [source, player.load]);
+
+  /** Selects a record. Music already playing carries on with it, if it has a file. */
+  const select = (id: string, start = engaged) => {
+    const next = tracks.find((t) => t.id === id);
+    setSelectedId(id);
+    if (start && next?.audio) {
+      if (id !== track?.id || !engaged) player.play(next.audio);
+    } else if (id !== track?.id) player.pause();
+    setPicks((p) => {
+      const list = [{ id, at: Date.now() }, ...p.filter((x) => x.id !== id)].slice(0, 8);
+      keep('od-library-picks', list);
+      return list;
+    });
+  };
+  const toggle = () => {
+    if (!source) return;
+    if (engaged) player.pause();
+    else player.play(source);
+  };
+  /** Taking an album out of the crate shows its songs and puts the first on the deck. */
+  const showAlbum = (key: string) => {
+    const album = allAlbums.find((a) => a.key === key);
+    if (!album) return;
+    setAlbumKey(key);
+    setQuery('');
+    setTab('songs');
+    // browsing never interrupts a song that is playing
+    if (!engaged && keyOf(track) !== key) select(album.songs[0].id);
+  };
+  /** The next record in the list; while music is playing, the next one that can be heard. */
+  const neighbour = (by: number, audible: boolean) => {
+    const here = queue.findIndex((t) => t.id === track.id);
+    for (let n = 1; n <= queue.length; n++) {
+      const t = queue[(((here < 0 ? (by > 0 ? -1 : 0) : here) + by * n) % queue.length + queue.length) % queue.length];
+      if (t.id !== track.id && (!audible || t.audio)) return t;
     }
-  });
-  const artFor = useAlbumArt(RECORDS_DATA);
-  const track = RECORDS_DATA.find((r) => r.id === selectedId) || RECORDS_DATA[0];
-
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return RECORDS_DATA;
-    return RECORDS_DATA.filter((t) => [t.title, t.artist, t.album].some((v) => v.toLowerCase().includes(q)));
-  }, [query]);
-  const queue = filtered.length ? filtered : RECORDS_DATA;
-
-  const artists = useMemo(() => {
-    const m = new Map<string, number>();
-    RECORDS_DATA.forEach((t) => m.set(t.artist, (m.get(t.artist) || 0) + 1));
-    return [...m.entries()];
-  }, []);
-
-  const albums = useMemo(() => {
-    const m = new Map<string, RecordItem>();
-    filtered.forEach((t) => !m.has(t.album) && m.set(t.album, t));
-    return [...m.values()];
-  }, [filtered]);
-
-  // the listening ritual: lift the needle, swap the record, settle the sleeve, then lower the needle
-  const settle = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  const select = useCallback((t: RecordItem, play = true) => {
-    setSelectedId(t.id);
-    setElapsed(0);
-    if (play) {
-      setIsPlaying(true);
-      setHistory((h) => {
-        const next = [{ id: t.id, at: Date.now() }, ...h.filter((x) => x.id !== t.id)].slice(0, 4);
-        try {
-          localStorage.setItem('od-history', JSON.stringify(next));
-        } catch {
-          /* ignore */
-        }
-        return next;
-      });
-    }
-    setNeedleDown(false);
-    clearTimeout(settle.current);
-    settle.current = setTimeout(() => setNeedleDown(true), 1300);
-  }, []);
-  useEffect(() => () => clearTimeout(settle.current), []);
-
-  const goNext = useCallback(() => {
-    const i = queue.findIndex((t) => t.id === selectedId);
-    let n: RecordItem;
-    if (shuffle && queue.length > 1) {
-      const pool = queue.filter((t) => t.id !== selectedId);
-      n = pool[Math.floor(Math.random() * pool.length)];
-    } else {
-      n = queue[(i + 1) % queue.length];
-    }
-    select(n);
-  }, [queue, selectedId, shuffle, select]);
-
-  const goPrev = () => {
-    if (elapsed > 3) return setElapsed(0);
-    const i = queue.findIndex((t) => t.id === selectedId);
-    select(queue[(i - 1 + queue.length) % queue.length]);
+    return undefined;
+  };
+  const step = (by: number) => {
+    if (by < 0 && mine && player.time > 3) return player.seek(0);
+    const t = neighbour(by, engaged);
+    if (t) select(t.id);
+  };
+  const random = () => {
+    const pool = queue.filter((t) => t.id !== track.id && (!engaged || t.audio));
+    if (pool.length) select(pool[Math.floor(Math.random() * pool.length)].id);
+  };
+  // a song that finishes leads on to the next one with a file, and the list stops at its end
+  onEnded.current = () => {
+    const after = queue.slice(queue.findIndex((t) => t.id === track.id) + 1).find((t) => t.audio);
+    if (after) select(after.id, true);
   };
 
-  // simulated progress only: no audio source is ever invented
-  useEffect(() => {
-    if (!isPlaying) return;
-    const id = setInterval(() => setElapsed((e) => e + 1), 1000);
-    return () => clearInterval(id);
-  }, [isPlaying]);
-
-  useEffect(() => {
-    if (!isPlaying || elapsed < track.durationSec) return;
-    const i = queue.findIndex((t) => t.id === selectedId);
-    if (repeat === 'one') setElapsed(0);
-    else if (repeat === 'all' || shuffle || i < queue.length - 1) goNext();
-    else {
-      setIsPlaying(false);
-      setElapsed(0);
-    }
-  }, [elapsed, isPlaying, track.durationSec, repeat, shuffle, queue, selectedId, goNext]);
+  const duration = mine ? player.duration : 0;
+  const progress = duration ? Math.min(1, player.time / duration) : 0;
+  const seekAt = (e: React.PointerEvent<HTMLDivElement>) => {
+    const box = e.currentTarget.getBoundingClientRect();
+    player.seek(((e.clientX - box.left) / box.width) * duration);
+  };
+  /** the line under the bar: the time reached, or why there is none */
+  const status = !source
+    ? 'No audio file yet'
+    : mine && player.status === 'error'
+      ? player.error
+      : mine && player.status === 'loading'
+        ? 'Loading…'
+        : clock(Math.floor(mine ? player.time : 0));
+  const audible = tracks.some((t) => t.audio);
 
   const toggleFav = (id: string) =>
     setFavs((f) => {
       const next = f.includes(id) ? f.filter((x) => x !== id) : [...f, id];
-      try {
-        localStorage.setItem('od-fav-tracks', JSON.stringify(next));
-      } catch {
-        /* ignore */
-      }
+      keep('od-library-favs', next);
       return next;
     });
 
-  const progress = Math.min(1, elapsed / track.durationSec);
-  const others = RECORDS_DATA.filter((t) => t.id !== track.id);
+  // the crate keeps its size: beyond four sleeves it scrolls
+  const strips = useRef<HTMLDivElement>(null);
+  const [stripsHeight, setStripsHeight] = useState<number>();
+  useLayoutEffect(() => {
+    const measure = () => {
+      const one = strips.current?.firstElementChild as HTMLElement | null;
+      setStripsHeight(one && behind.length > SLEEVES_SHOWN ? one.offsetHeight * SLEEVES_SHOWN : undefined);
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, [behind.length]);
+  // a song removed from the file cannot stay filtered or selected
+  useEffect(() => {
+    if (albumKey && !openAlbum) setAlbumKey('');
+  }, [albumKey, openAlbum]);
+
+  const number = pad(index + 1, 3);
+  const byline = track?.artists.join(', ') ?? '';
+  const spotify = track ? openUrl(track) : PLAYLIST_URL;
+  const openLabel = !track || track.link ? 'Open on Spotify' : 'Search on Spotify';
+  const sleeveName = track ? track.album || nameOf(track) : playlistCover?.title || PLAYLIST_NAME;
+  const sleeveImage = track ? track.image : (playlistCover?.image ?? '');
+  const sleeveLoading = track ? loading(track) : pending(PLAYLIST_URL);
+  const disc: Disc = {
+    key: track?.id ?? 'playlist',
+    cat: track ? `NO. ${number}` : 'THE PLAYLIST',
+    etch: `${track ? `AH·${number}·A · ${track.year ? `${track.year} · ` : ''}` : 'AH·A · '}RISHIKA’S ARCHIVE · RP · `,
+    accent: ACCENTS[Math.max(0, index) % ACCENTS.length],
+  };
+  const count = (n: number) => (n ? n : '—');
+  const allTimed = filtered.length > 0 && filtered.every((t) => t.seconds);
+  const recent = picks.map((p) => ({ ...p, t: tracks.find((t) => t.id === p.id) })).filter((p) => p.t).slice(0, 2);
+  const nothing = (
+    <div className="rec-waiting">
+      <p>
+        The {tab} haven’t been catalogued here yet. <a href={PLAYLIST_URL} target="_blank" rel="noreferrer">Browse the playlist on Spotify ↗</a>
+      </p>
+    </div>
+  );
 
   return (
     <div className="rec">
@@ -313,65 +366,79 @@ export default function RecordsRoom({ onBack }: { onBack: () => void }) {
             <h1 className="rec-title">AFTERHOURS</h1>
             <p className="rec-sub">Somewhere between the songs and the memories.</p>
           </div>
-          <div className={`rec-now${isPlaying ? ' is-on' : ''}`} key={track.id}>
+          <div className={`rec-now${playing ? ' is-on' : ''}`} key={track?.id ?? 'playlist'} aria-live="polite">
             <div className="rec-now__kicker">
-              <i /> {isPlaying ? 'On the platter' : 'Resting'} · NO. {track.num}
+              <i /> {track ? `${playing ? 'On the platter' : 'Selected record'} · NO. ${number}` : 'The playlist'}
             </div>
-            <h2 className="rec-now__title">{track.title}</h2>
+            <h2 className="rec-now__title">{track ? nameOf(track) : sleeveName}</h2>
             <div className="rec-now__artist">
-              {track.artist} <span>· {track.album} · {track.year}</span>
+              {byline}
+              <span>
+                {track
+                  ? [track.album, track.year].filter(Boolean).map((v, i) => `${i || byline ? ' · ' : ''}${v}`).join('')
+                  : 'On Spotify'}
+              </span>
             </div>
-            <p className="rec-now__note">{track.note}</p>
+            <p className="rec-now__note">
+              {audible ? 'Records with an audio file play right here, on the turntable.' : 'No audio has been added to these records yet. Each one links to Spotify.'}
+            </p>
           </div>
         </header>
 
         <div className="rec-grid">
           <section className="rec-crate-col" aria-label="My collection">
             <div className="rec-kicker">My collection</div>
-            <div className="rec-note">{String(RECORDS_DATA.length).padStart(2, '0')} records · pick one up and put it on</div>
+            <div className="rec-note">
+              {allAlbums.length ? `${pad(allAlbums.length)} ${allAlbums.length === 1 ? 'album' : 'albums'} · pick one up` : 'One playlist, on Spotify'}
+            </div>
 
             <div className="crate">
               <div className="crate-stack">
-                {others.slice(0, 4).map((t, i) => (
-                  <button key={t.id} type="button" className="crate-strip" onClick={() => select(t)} style={{ zIndex: i + 1, '--dx': '0px', '--rot': '0deg' } as React.CSSProperties} aria-label={`${t.title}, ${t.artist}`}>
-                    <Sleeve t={t} src={artFor(t)} />
-                    <span className="crate-strip__tab">
-                      {t.num} · {t.artist}
-                    </span>
+                <div className="crate-strips" ref={strips} style={{ maxHeight: stripsHeight }}>
+                  {behind.map((a, i) => (
+                    <button key={a.key} type="button" className="crate-strip" onClick={() => showAlbum(a.key)} style={{ zIndex: i + 1 }} aria-label={`Show the songs from ${a.name || nameOf(a.songs[0])}`} title={a.name || nameOf(a.songs[0])}>
+                      <Sleeve image={a.image} title={a.name || nameOf(a.songs[0])} byline={a.songs[0].artists.join(', ')} loading={loading(a.songs[0])} />
+                    </button>
+                  ))}
+                </div>
+                {track ? (
+                  <button key={track.id} type="button" className="crate-front-sleeve" onClick={() => showAlbum(currentAlbum)} aria-label={`Show the songs from ${sleeveName}`}>
+                    <Sleeve image={sleeveImage} title={sleeveName} byline={byline} loading={sleeveLoading} />
                   </button>
-                ))}
-                <button key={track.id} type="button" className="crate-front-sleeve" onClick={() => setIsPlaying((p) => !p)} aria-label={`${track.title}: ${isPlaying ? 'pause' : 'play'}`}>
-                  <Sleeve t={track} src={artFor(track)} />
-                </button>
+                ) : (
+                  <a className="crate-front-sleeve" href={PLAYLIST_URL} target="_blank" rel="noreferrer" aria-label={`${sleeveName} on Spotify`}>
+                    <Sleeve image={sleeveImage} title={sleeveName} byline="" loading={sleeveLoading} />
+                  </a>
+                )}
               </div>
               <div className="crate-board">
-                <span className="crate-plate">N° {track.num} · {track.year}</span>
+                <span className="crate-plate">{track ? `N° ${number}${track.year ? ` · ${track.year}` : ''}` : 'Side A'}</span>
               </div>
             </div>
 
             <p className="rec-annot">
-              Archive · {String(RECORDS_DATA.length).padStart(2, '0')} records · {String(artists.length).padStart(2, '0')} artists · {String(favs.length).padStart(2, '0')} kept
+              {listed
+                ? `Archive · ${pad(tracks.length)} records · ${artists.length ? pad(artists.length) : '—'} artists · ${pad(favs.filter((id) => tracks.some((t) => t.id === id)).length)} kept`
+                : 'Artwork from Spotify'}
             </p>
             <div className="rec-history">
-              <div className="rec-history__h">Recently spun</div>
-              {history.length ? (
+              <div className="rec-history__h">Recently picked</div>
+              {recent.length ? (
                 <ol>
-                  {history.slice(0, 2).map((h) => {
-                    const t = RECORDS_DATA.find((r) => r.id === h.id);
-                    return t ? (
-                      <li key={h.id}>
-                        <button type="button" onClick={() => select(t)}>
-                          <b>{t.title}</b>
-                          <small>
-                            {t.artist} · {ago(h.at)}
-                          </small>
-                        </button>
-                      </li>
-                    ) : null;
-                  })}
+                  {recent.map(({ id, at, t }) => (
+                    <li key={id}>
+                      <button type="button" onClick={() => select(id)}>
+                        <b>{nameOf(t!)}</b>
+                        <small>
+                          {t!.artists.length ? `${t!.artists.join(', ')} · ` : ''}
+                          {ago(at)}
+                        </small>
+                      </button>
+                    </li>
+                  ))}
                 </ol>
               ) : (
-                <p>Put a record on and this fills in.</p>
+                <p>Pick a record and this fills in.</p>
               )}
             </div>
           </section>
@@ -379,78 +446,83 @@ export default function RecordsRoom({ onBack }: { onBack: () => void }) {
           {/* ── the turntable ── */}
           <section className="rec-deck-col" aria-label="Turntable">
             <div className="rec-mat">
-            <Turntable t={track} playing={isPlaying} armDown={needleDown} progress={progress} onToggle={() => setIsPlaying((p) => !p)} />
+              <Turntable disc={disc} playing={playing} progress={progress} ready={Boolean(source)} onKnob={toggle} />
 
-            <div className="rec-player">
-              <div className="rec-player__now">
-                <Sleeve t={track} src={artFor(track)} className="rec-player__thumb" />
-                <div className="rec-player__meta">
-                  <div className="rec-player__title">{track.title}</div>
-                  <div className="rec-player__artist">
-                    {track.artist} · {track.album}
+              <div className="rec-player">
+                <div className="rec-player__now">
+                  <Sleeve image={sleeveImage} title={sleeveName} byline={byline} loading={sleeveLoading} className="rec-player__thumb" />
+                  <div className="rec-player__meta">
+                    <div className="rec-player__title">{track ? nameOf(track) : sleeveName}</div>
+                    <div className="rec-player__artist">{track ? [byline, track.album].filter(Boolean).join(' · ') || 'On Spotify' : 'On Spotify'}</div>
                   </div>
-                </div>
-                <button type="button" className={`rec-icon${favs.includes(track.id) ? ' on' : ''}`} onClick={() => toggleFav(track.id)} aria-pressed={favs.includes(track.id)} aria-label="Favourite this track">
-                  <Heart on={favs.includes(track.id)} />
-                </button>
-              </div>
-
-              <div
-                className="rec-bar"
-                role="slider"
-                aria-label="Track progress"
-                aria-valuemin={0}
-                aria-valuemax={track.durationSec}
-                aria-valuenow={elapsed}
-                tabIndex={0}
-                onClick={(e) => {
-                  const r = e.currentTarget.getBoundingClientRect();
-                  setElapsed(Math.round(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * track.durationSec));
-                }}
-                onKeyDown={(e) => {
-                  if (e.key === 'ArrowRight') setElapsed((v) => Math.min(track.durationSec, v + 5));
-                  if (e.key === 'ArrowLeft') setElapsed((v) => Math.max(0, v - 5));
-                }}
-              >
-                <span style={{ width: `${progress * 100}%` }} />
-              </div>
-              <div className="rec-times">
-                <span>{fmt(Math.min(elapsed, track.durationSec))}</span>
-                <span>{track.duration}</span>
-              </div>
-
-              <div className="rec-controls">
-                <button type="button" className={`rec-icon${shuffle ? ' on' : ''}`} onClick={() => setShuffle((s) => !s)} aria-pressed={shuffle} aria-label="Shuffle">
-                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M3 7h3c4 0 5 10 9 10h5M3 17h3c1.6 0 2.7-1.4 3.7-3M15 7h5M17 4l3 3-3 3M17 14l3 3-3 3" /></svg>
-                </button>
-                <button type="button" className="rec-icon" onClick={goPrev} aria-label="Previous">
-                  <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9.5 12z" /></svg>
-                </button>
-                <button type="button" className="rec-play" onClick={() => setIsPlaying((p) => !p)} aria-label={isPlaying ? 'Pause' : 'Play'}>
-                  {isPlaying ? (
-                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /></svg>
-                  ) : (
-                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+                  {track && (
+                    <button type="button" className={`rec-icon${favs.includes(track.id) ? ' on' : ''}`} onClick={() => toggleFav(track.id)} aria-pressed={favs.includes(track.id)} aria-label="Favourite this track">
+                      <Heart on={favs.includes(track.id)} />
+                    </button>
                   )}
-                </button>
-                <button type="button" className="rec-icon" onClick={goNext} aria-label="Next">
-                  <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M16 5h2v14h-2zM4 5l10.5 7L4 19z" /></svg>
-                </button>
-                <button
-                  type="button"
-                  className={`rec-icon${repeat !== 'off' ? ' on' : ''}`}
-                  onClick={() => setRepeat((r) => (r === 'off' ? 'all' : r === 'all' ? 'one' : 'off'))}
-                  aria-label={`Repeat: ${repeat}`}
-                >
-                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M4 11V9a3 3 0 0 1 3-3h12m0 0-3-3m3 3-3 3M20 13v2a3 3 0 0 1-3 3H5m0 0 3 3m-3-3 3-3" /></svg>
-                  {repeat === 'one' && <b className="rec-one">1</b>}
-                </button>
-              </div>
+                </div>
 
-              <a className="rec-link" href={track.spotifyUrl} target="_blank" rel="noreferrer">
-                Open on Spotify ↗
-              </a>
-            </div>
+                <div
+                  className="rec-bar"
+                  role="slider"
+                  aria-label="Track progress"
+                  aria-valuemin={0}
+                  aria-valuemax={Math.round(duration)}
+                  aria-valuenow={Math.round(mine ? player.time : 0)}
+                  aria-valuetext={duration ? `${clock(Math.floor(player.time))} of ${clock(Math.round(duration))}` : status}
+                  aria-disabled={!duration}
+                  tabIndex={duration ? 0 : -1}
+                  onPointerDown={(e) => {
+                    if (!duration) return;
+                    e.currentTarget.setPointerCapture(e.pointerId);
+                    seekAt(e);
+                  }}
+                  onPointerMove={(e) => {
+                    if (duration && e.currentTarget.hasPointerCapture(e.pointerId)) seekAt(e);
+                  }}
+                  onKeyDown={(e) => {
+                    const to = { ArrowRight: player.time + 5, ArrowLeft: player.time - 5, Home: 0, End: duration }[e.key];
+                    if (to === undefined || !duration) return;
+                    e.preventDefault();
+                    player.seek(to);
+                  }}
+                >
+                  {duration > 0 && <span style={{ width: `${progress * 100}%` }} />}
+                </div>
+                <div className="rec-times">
+                  <span role="status">{status}</span>
+                  <span>{duration ? clock(Math.round(duration)) : track?.seconds ? clock(track.seconds) : ''}</span>
+                </div>
+
+                <div className="rec-controls">
+                  {tracks.length > 1 && (
+                    <>
+                      <button type="button" className="rec-icon" onClick={random} aria-label="Choose a random record">
+                        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M3 7h3c4 0 5 10 9 10h5M3 17h3c1.6 0 2.7-1.4 3.7-3M15 7h5M17 4l3 3-3 3M17 14l3 3-3 3" /></svg>
+                      </button>
+                      <button type="button" className="rec-icon" onClick={() => step(-1)} aria-label="Previous track">
+                        <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9.5 12z" /></svg>
+                      </button>
+                    </>
+                  )}
+                  <button type="button" className="rec-play" onClick={toggle} disabled={!source} aria-label={engaged ? 'Pause' : 'Play'} title={source ? undefined : 'No audio file for this record yet'}>
+                    {engaged ? (
+                      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /></svg>
+                    ) : (
+                      <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+                    )}
+                  </button>
+                  {tracks.length > 1 && (
+                    <button type="button" className="rec-icon" onClick={() => step(1)} aria-label="Next track">
+                      <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M16 5h2v14h-2zM4 5l10.5 7L4 19z" /></svg>
+                    </button>
+                  )}
+                </div>
+
+                <a className="rec-link" href={spotify} target="_blank" rel="noreferrer">
+                  {openLabel} ↗
+                </a>
+              </div>
             </div>
           </section>
 
@@ -460,92 +532,119 @@ export default function RecordsRoom({ onBack }: { onBack: () => void }) {
               <div>
                 {(
                   [
-                    ['songs', RECORDS_DATA.length],
-                    ['artists', artists.length],
-                    ['albums', new Set(RECORDS_DATA.map((t) => t.album)).size],
+                    ['songs', count(tracks.length)],
+                    ['artists', count(artists.length)],
+                    ['albums', count(allAlbums.length)],
                   ] as const
                 ).map(([k, n]) => (
-                  <button key={k} type="button" className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>
+                  <button
+                    key={k}
+                    type="button"
+                    className={tab === k ? 'on' : ''}
+                    onClick={() => {
+                      setTab(k);
+                      if (k !== 'songs') setAlbumKey('');
+                    }}
+                    aria-pressed={tab === k}
+                  >
                     <span>{k}</span>
                     <em>{n}</em>
                   </button>
                 ))}
               </div>
-              <a href="https://open.spotify.com/" target="_blank" rel="noreferrer">
+              <a href={PLAYLIST_URL} target="_blank" rel="noreferrer">
                 The playlist ↗
               </a>
             </div>
 
-            <input className="rec-search" type="text" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="filter by title, artist or album" aria-label="Filter records" />
-            <div className="rec-count">
-              {filtered.length} of {RECORDS_DATA.length}
-            </div>
-
-            {tab === 'songs' && (
-              <ol className="rec-tracks">
-                {filtered.map((t) => {
-                  const active = t.id === track.id;
-                  return (
-                    <li key={t.id} className={active ? 'active' : ''}>
-                      <button type="button" className="rec-row" onClick={() => select(t)}>
-                        <span className="rec-row__n">{active && isPlaying ? <span className="eq"><i /><i /><i /></span> : t.num}</span>
-                        <span className="rec-row__t">
-                          <b>{t.title}</b>
-                          <small>{t.artist}</small>
-                        </span>
-                        <span className="rec-row__d">{t.duration}</span>
-                      </button>
-                      <button type="button" className={`rec-icon rec-row__fav${favs.includes(t.id) ? ' on' : ''}`} onClick={() => toggleFav(t.id)} aria-pressed={favs.includes(t.id)} aria-label={`Favourite ${t.title}`}>
-                        <Heart on={favs.includes(t.id)} />
-                      </button>
-                    </li>
-                  );
-                })}
-                {!filtered.length && <li className="rec-empty">Nothing in the crate matches that.</li>}
-              </ol>
-            )}
-
-            {tab === 'songs' && (
-              <div className="rec-foot">
-                Side A · {RECORDS_DATA.length} tracks · {fmt(RECORDS_DATA.reduce((a, t) => a + t.durationSec, 0))}
+            <input className="rec-search" type="text" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="filter by title, artist or album" aria-label="Filter records" disabled={!listed} />
+            {listed && (
+              <div className="rec-count">
+                {found.length === tracks.length && !openAlbum ? `${tracks.length} of ${tracks.length}` : `${tab === 'songs' ? filtered.length : found.length} of ${tracks.length}`}
               </div>
             )}
 
-            {tab === 'artists' && (
+            {tab === 'songs' && openAlbum && (
+              <button type="button" className="rec-chip" onClick={() => setAlbumKey('')} aria-label="Show every song again">
+                <span>{openAlbum.name || nameOf(openAlbum.songs[0])}</span> <i aria-hidden="true">×</i>
+              </button>
+            )}
+
+            {!listed ? (
+              nothing
+            ) : tab === 'songs' ? (
+              <>
+                <ol className="rec-tracks">
+                  {filtered.map((t) => {
+                    const active = t.id === track.id;
+                    return (
+                      <li key={t.id} className={active ? 'active' : ''}>
+                        <button type="button" className="rec-row" onClick={() => select(t.id)} aria-current={active ? 'true' : undefined}>
+                          <span className="rec-row__n">{pad(tracks.indexOf(t) + 1, 3)}</span>
+                          <span className="rec-row__t">
+                            <b title={nameOf(t)}>{nameOf(t)}</b>
+                            <small title={t.artists.join(', ')}>{t.artists.join(', ')}</small>
+                          </span>
+                          <span className="rec-row__d">{t.seconds ? clock(t.seconds) : ''}</span>
+                        </button>
+                        <a className="rec-row__go" href={openUrl(t)} target="_blank" rel="noreferrer" aria-label={`${t.link ? 'Open' : 'Search for'} ${nameOf(t)} on Spotify`}>↗</a>
+                        <button type="button" className={`rec-icon rec-row__fav${favs.includes(t.id) ? ' on' : ''}`} onClick={() => toggleFav(t.id)} aria-pressed={favs.includes(t.id)} aria-label={`Favourite ${nameOf(t)}`}>
+                          <Heart on={favs.includes(t.id)} />
+                        </button>
+                      </li>
+                    );
+                  })}
+                  {!filtered.length && <li className="rec-empty">Nothing in the crate matches that.</li>}
+                </ol>
+                <div className="rec-foot">
+                  Side A · {filtered.length} {filtered.length === 1 ? 'track' : 'tracks'}
+                  {allTimed ? ` · ${clock(filtered.reduce((a, t) => a + t.seconds, 0))}` : ''}
+                </div>
+              </>
+            ) : tab === 'artists' ? (
               <ul className="rec-artists">
-                {artists.map(([a, n]) => (
-                  <li key={a}>
+                {shownArtists.map((a) => (
+                  <li key={a.name}>
                     <button
                       type="button"
                       onClick={() => {
-                        setQuery(a);
+                        setQuery(a.name);
                         setTab('songs');
                       }}
                     >
-                      <span>{a}</span>
+                      <span>{a.name}</span>
                       <small>
-                        {n} {n === 1 ? 'track' : 'tracks'}
+                        {a.songs} {a.songs === 1 ? 'track' : 'tracks'}
                       </small>
                     </button>
                   </li>
                 ))}
+                {!shownArtists.length && <li className="rec-empty">{artists.length ? 'Nothing in the crate matches that.' : 'No artist names have been added yet.'}</li>}
+              </ul>
+            ) : (
+              <ul className="rec-albums">
+                {shownAlbums.map((a) => (
+                  <li key={a.key}>
+                    <button type="button" className={a.key === currentAlbum ? 'on' : ''} onClick={() => showAlbum(a.key)}>
+                      <Sleeve image={a.image} title={a.name || nameOf(a.songs[0])} byline={a.songs[0].artists.join(', ')} loading={loading(a.songs[0])} />
+                      <b>{a.name || 'Album not named'}</b>
+                      <small>{[a.name ? '' : nameOf(a.songs[0]), a.songs[0].artists.join(', '), `${a.songs.length} ${a.songs.length === 1 ? 'track' : 'tracks'}`].filter(Boolean).join(' · ')}</small>
+                    </button>
+                    {a.url && <a href={a.url} target="_blank" rel="noreferrer">On Spotify ↗</a>}
+                  </li>
+                ))}
+                {!shownAlbums.length && <li className="rec-empty">{allAlbums.length ? 'Nothing in the crate matches that.' : tracks.some(loading) ? 'Covers are arriving…' : 'No album details have been added yet.'}</li>}
               </ul>
             )}
 
-            {tab === 'albums' && (
-              <ul className="rec-albums">
-                {albums.map((t) => (
-                  <li key={t.id}>
-                    <button type="button" className={t.id === track.id ? 'on' : ''} onClick={() => select(t)}>
-                      <Sleeve t={t} src={artFor(t)} />
-                      <b>{t.album}</b>
-                      <small>
-                        {t.artist} · {t.year}
-                      </small>
-                    </button>
-                  </li>
-                ))}
-              </ul>
+            {appleUsed && <p className="rec-credit">Some covers from Apple’s iTunes Search</p>}
+
+            {import.meta.env.DEV && (!listed || UNREAD_LINES.length > 0) && (
+              <div className="rec-owner">
+                <b>Owner note (hidden on the live site).</b>{' '}
+                {!listed && 'Add your songs in src/pages/oddments/spotify/music-library.txt, or save a spreadsheet beside it as music-library.csv.'}
+                {UNREAD_LINES.length > 0 && ` ${UNREAD_LINES.length} line(s) were skipped: each needs a Spotify song link, or a title and an artist.`}
+              </div>
             )}
           </section>
         </div>

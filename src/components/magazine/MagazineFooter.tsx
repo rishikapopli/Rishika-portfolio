@@ -1,13 +1,14 @@
 import { Link } from 'react-router-dom';
 import { COVER_COPY } from '../../data/magazine';
+import { toChapter } from './coverLinks';
 
 export default function MagazineFooter() {
   return (
-    <footer className="mf" data-intro="footer">
-      <Link to="/about" className="mono mf__cue">
+    <footer className="mf">
+      <Link to="/about" className="mono mf__cue" data-intro="footer" onClick={toChapter('/about')}>
         {COVER_COPY.footerCue} <i aria-hidden="true">↓</i>
       </Link>
-      <span className="mono mf__right">{COVER_COPY.footerRight}</span>
+      <span className="mono mf__right" data-intro="footer">{COVER_COPY.footerRight}</span>
     </footer>
   );
 }

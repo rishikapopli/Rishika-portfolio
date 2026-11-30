@@ -6,7 +6,7 @@
 
 /* ── short desktop screens: keep the whole cover in view ── */
 @media (min-width: 1001px) and (max-height: 760px) {
-  .masthead { --name-size: min(13vw, 34svh); }
+  .masthead, .cv-echo { --name-size: min(13vw, 34svh); }
   .intro__note { display: none; }
 }
 
@@ -24,7 +24,7 @@
   }
   .hero__left { padding-left: clamp(18px, 4.6vw, 40px); gap: clamp(28px, 5vw, 48px); }
   .hero__left { --ns: calc((100vw - 2 * var(--m-gutter) - 2 * var(--m-frame-inset) - 14vw) / 4.2); }
-  .masthead { --name-size: var(--ns); }
+  .masthead, .cv-echo { --name-size: var(--ns); }
   .masthead-stage { margin-top: clamp(14px, 3vw, 30px); }
   .intro { margin-top: calc(var(--ns) * 1.35); padding-left: 0; flex-wrap: wrap; align-items: flex-start; gap: 28px 40px; }
   .intro__vrule { display: none; }

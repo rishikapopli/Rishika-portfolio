@@ -11,6 +11,8 @@
  * art-direction reference. Replace the photographs with your own memories.
  */
 
+import { ABOUT } from './about';
+
 export const NAV = [
   { label: 'Home', to: '#home' }, // the cover
   { label: 'About', to: '#about' },
@@ -31,6 +33,30 @@ export const COVER_COPY = {
   ],
   footerCue: 'Turn the page',
   footerRight: 'Portfolio · Computer science & AI',
+};
+
+/**
+ * What is tucked behind the cover's clickable objects. Every sentence comes from
+ * data/about.ts, so editing it there updates the notes too.
+ */
+export interface CoverNote {
+  title: string;
+  text: string;
+  cta: { label: string; section: string };
+}
+
+const word = (i: number): CoverNote => ({
+  title: ABOUT.personality.words[i].k,
+  text: ABOUT.personality.words[i].d,
+  cta: { label: 'Read about me', section: 'about' },
+});
+
+export const COVER_NOTES: Record<'window' | 'book' | 'sea' | 'sunset' | 'lavender', CoverNote> = {
+  window: word(0),
+  book: word(1),
+  sea: word(2),
+  sunset: word(3),
+  lavender: { title: 'Machines that learn.', text: ABOUT.inline.ai.note, cta: { label: 'See the projects', section: 'projects' } },
 };
 
 export const STATEMENT = {
@@ -96,11 +122,15 @@ export interface BotanicalSpec {
   delay: string;
   /** the pressed purple flower: rotates, floats, reacts to hover */
   signature?: boolean;
+  /** handwritten annotation shown on hover */
+  note: string;
+  /** how far it travels with the pointer, in px */
+  depth: number;
 }
 
 export const BOTANICALS: BotanicalSpec[] = [
-  { id: 'lavender', src: '/images/collage/flower-lavender.webp', l: '81.8%', t: '60.5%', w: '14%', z: 6, rotate: '8deg', sway: '0deg', dur: '0s', delay: '0s', signature: true },
-  { id: 'sprig', src: '/images/collage/flower-sprig.webp', l: '-9.5%', t: '126%', w: '18%', z: 5, rotate: '0deg', sway: '1.4deg', dur: '13s', delay: '-6s' },
-  { id: 'hydrangea', src: '/images/collage/flower-hydrangea.webp', l: '2.5%', t: '142%', w: '12.5%', z: 7, rotate: '6deg', sway: '1.2deg', dur: '12s', delay: '-2s' },
-  { id: 'daisy', src: '/images/collage/flower-daisy.webp', l: '-7%', t: '108%', w: '12%', z: 6, rotate: '-4deg', sway: '2.2deg', dur: '9s', delay: '-3s' },
+  { id: 'lavender', src: '/images/collage/flower-lavender.webp', l: '81.8%', t: '60.5%', w: '14%', z: 6, rotate: '8deg', sway: '0deg', dur: '0s', delay: '0s', signature: true, note: 'there’s a note here', depth: 17 },
+  { id: 'sprig', src: '/images/collage/flower-sprig.webp', l: '-9.5%', t: '126%', w: '18%', z: 5, rotate: '0deg', sway: '1.4deg', dur: '13s', delay: '-6s', note: 'a little sprig', depth: -10 },
+  { id: 'hydrangea', src: '/images/collage/flower-hydrangea.webp', l: '2.5%', t: '142%', w: '12.5%', z: 7, rotate: '6deg', sway: '1.2deg', dur: '12s', delay: '-2s', note: 'pressed & kept', depth: 24 },
+  { id: 'daisy', src: '/images/collage/flower-daisy.webp', l: '-7%', t: '108%', w: '12%', z: 6, rotate: '-4deg', sway: '2.2deg', dur: '9s', delay: '-3s', note: 'she loves me…', depth: -18 },
 ];

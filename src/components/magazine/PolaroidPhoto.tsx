@@ -1,6 +1,8 @@
-import type { CSSProperties } from 'react';
+import type { CSSProperties, PointerEvent as ReactPointerEvent } from 'react';
 import { m, useTransform, type MotionStyle, type MotionValue } from 'framer-motion';
-import type { CollagePhoto } from '../../data/magazine';
+import gsap from 'gsap';
+import { COVER_NOTES, type CollagePhoto } from '../../data/magazine';
+import type { OpenNote } from './CoverDiscovery';
 
 function PaperClip() {
   return (
@@ -20,20 +22,35 @@ function PaperClip() {
   );
 }
 
+/** Brushing past a print sets it swinging from its top edge: harder if the pointer was quick. */
+function swing(e: ReactPointerEvent<HTMLDivElement>) {
+  if (e.pointerType !== 'mouse' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const el = e.currentTarget;
+  const box = el.getBoundingClientRect();
+  const side = e.clientX < box.left + box.width / 2 ? -1 : 1;
+  const push = 2 + Math.min(24, Math.abs(e.movementX) + Math.abs(e.movementY)) * 0.16;
+  gsap.timeline()
+    .to(el, { rotation: side * push, duration: 0.22, ease: 'power2.out', overwrite: true })
+    .to(el, { rotation: 0, duration: 1.7, ease: 'elastic.out(1, 0.28)' });
+}
+
 interface Props {
   photo: CollagePhoto;
   mx: MotionValue<number>;
   my: MotionValue<number>;
+  onOpen: OpenNote;
 }
 
 /**
- * Layers: GSAP animates .pol-pos (entrance) → Framer animates the inner
- * wrappers (pointer depth, hover lift). Nothing fights over one transform.
+ * Layers, outermost first, one owner per transform:
+ * .pol-pos scroll transition · .pol-in entrance · .pol-swing hover physics ·
+ * .pol-par pointer depth · .pol-drift idle motion · figure hover lift.
  */
-export default function PolaroidPhoto({ photo, mx, my }: Props) {
-  const x = useTransform(mx, (v) => v * photo.depth * 20);
-  const y = useTransform(my, (v) => v * photo.depth * 14);
+export default function PolaroidPhoto({ photo, mx, my, onOpen }: Props) {
+  const x = useTransform(mx, (v) => v * photo.depth * 28);
+  const y = useTransform(my, (v) => v * photo.depth * 19);
   const tilt = parseFloat(photo.rotate) >= 0 ? 1.6 : -1.6;
+  const note = COVER_NOTES[photo.id];
 
   const pos = {
     '--l': photo.l,
@@ -43,23 +60,40 @@ export default function PolaroidPhoto({ photo, mx, my }: Props) {
   } as CSSProperties;
 
   return (
-    <div className="pol-pos" data-intro="polaroid" data-pol={photo.id} style={pos}>
-      <m.div style={{ x, y }}>
-        <m.figure
-          className="polaroid"
-          style={{ '--r': photo.rotate } as MotionStyle}
-          whileHover={{ y: -12, rotate: tilt, scale: 1.025 }}
-          transition={{ type: 'spring', stiffness: 150, damping: 19, mass: 0.9 }}
-        >
-          <span className="polaroid__photo" style={{ aspectRatio: photo.ratio }}>
-            <img src={photo.src} alt={photo.alt} decoding="async" draggable={false} />
-          </span>
-          {photo.tapes?.map((t) => (
-            <span key={t} className={`tape tape--${t}${photo.tapeTone === 'butter' ? ' tape--butter' : ''}`} aria-hidden="true" />
-          ))}
-          {photo.clip && <PaperClip />}
-        </m.figure>
-      </m.div>
+    <div className="pol-pos" data-pol={photo.id} style={pos}>
+      <div className="pol-in" data-intro="polaroid">
+        <div className="pol-swing" onPointerEnter={swing}>
+          <m.div className="pol-par" style={{ x, y }}>
+            <div className={`pol-drift pol-drift--${photo.id}`}>
+              <m.figure
+                className="polaroid"
+                style={{ '--r': photo.rotate } as MotionStyle}
+                whileHover={{ y: -12, rotate: tilt, scale: 1.045 }}
+                transition={{ type: 'spring', stiffness: 150, damping: 17, mass: 0.9 }}
+              >
+                <span className="polaroid__photo" style={{ aspectRatio: photo.ratio }}>
+                  <img src={photo.src} alt={photo.alt} decoding="async" draggable={false} />
+                </span>
+                {photo.tapes?.map((t) => (
+                  <span key={t} className={`tape tape--${t}${photo.tapeTone === 'butter' ? ' tape--butter' : ''}`} aria-hidden="true" />
+                ))}
+                {photo.clip && <PaperClip />}
+                <span className="polaroid__note" aria-hidden="true">
+                  {note.title} <i>turn me over</i>
+                </span>
+                <button
+                  type="button"
+                  className="pol-open"
+                  data-cursor="open"
+                  aria-haspopup="dialog"
+                  aria-label={`Look closer: ${photo.alt}. A note is written on the back.`}
+                  onClick={(e) => onOpen(photo.id, e.currentTarget, parseFloat(photo.rotate))}
+                />
+              </m.figure>
+            </div>
+          </m.div>
+        </div>
+      </div>
     </div>
   );
 }

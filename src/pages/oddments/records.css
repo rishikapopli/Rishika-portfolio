@@ -513,3 +513,66 @@ html[data-theme='dark'] .rec-mat { background: rgba(255, 240, 225, 0.04); box-sh
 .rec-crate-col { padding-top: clamp(0px, 0.8vw, 12px); }
 .rec-annot { margin-top: 16px; }
 @media (max-width: 980px) { .crate { width: min(300px, 78vw); } }
+
+/* ═══ SPOTIFY ═══
+   The official player sits on the deck; artwork is shown exactly as supplied. */
+/* covers fade in over a soft shimmer; sleeves in the grid tilt a touch more when picked at */
+.rec-sleeve img { opacity: 0; transform: scale(1.015); transition: opacity 0.6s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+.rec-sleeve img.is-in { opacity: 1; transform: none; }
+.rec-sleeve.is-loading::before { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(245, 238, 223, 0.04) 30%, rgba(245, 238, 223, 0.2) 50%, rgba(245, 238, 223, 0.04) 70%) 0 0 / 220% 100%; animation: rec-shimmer 1.6s linear infinite; }
+@keyframes rec-shimmer { from { background-position: 120% 0; } to { background-position: -100% 0; } }
+.rec-albums button:focus-visible .rec-sleeve { transform: translateY(-4px) rotate(-0.8deg); }
+@media (prefers-reduced-motion: reduce) {
+  .rec-sleeve img { transition: none; transform: none; }
+  .rec-sleeve.is-loading::before { animation: none; }
+  .tt-vinyl.spin { animation: none; }
+}
+.rec-sleeve { background: radial-gradient(120% 120% at 20% 10%, #4a3a4c, #231a26 70%); }
+.rec-sleeve__disc { background: #C58F9C; }
+.rec-row { padding-right: 62px; }
+.rec-row__go { position: absolute; right: 30px; top: 50%; transform: translateY(-50%); padding: 6px; font: 400 12px var(--mono); color: var(--r-grey); text-decoration: none; }
+.rec-row__go:hover { color: var(--r-accent); }
+.rec-artists li { display: flex; align-items: center; }
+.rec-artists li button { flex: 1; text-align: left; gap: 12px; }
+.rec-artists li > a { padding: 8px 6px; font: 400 12px var(--mono); color: var(--r-grey); text-decoration: none; }
+.rec-albums li > a { display: inline-block; margin-top: 5px; font: 400 9px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--r-accent); }
+.rec-waiting { border-block: 1px solid var(--r-line); padding: 18px 2px; font: italic 400 1.05rem/1.5 var(--display); }
+.rec-waiting p { margin: 0; }
+.rec-owner { margin-top: 14px; padding: 10px; border: 1px dashed var(--r-line); font: 400 11px/1.6 var(--mono); overflow-wrap: anywhere; }
+.rec-owner b { font-weight: 500; }
+.rec-search:disabled { opacity: 0.45; cursor: default; }
+/* long catalogues scroll inside the index instead of stretching the room */
+@media (min-width: 981px) {
+  .rec-tracks, .rec-artists, .rec-albums { max-height: min(62vh, 620px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+  .rec-albums { padding: 4px 6px 4px 4px; }
+}
+@media (max-width: 980px) {
+  .rec-tracks, .rec-artists, .rec-albums { max-height: 70vh; overflow-y: auto; scrollbar-width: thin; }
+}
+/* phones: the title and the selected song stack (a later two-column rule was winning) */
+@media (max-width: 980px) {
+  .rec-head { grid-template-columns: minmax(0, 1fr); }
+}
+/* the crate holds every album: past four, the sleeves behind scroll and the front one stays put */
+.crate-strips { display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.crate-strips::-webkit-scrollbar { display: none; }
+.crate-strips .crate-strip { flex: none; }
+a.crate-front-sleeve { text-decoration: none; }
+.rec-waiting a { color: var(--r-accent); }
+/* the album being shown, with a way back to every song */
+.rec-chip { display: inline-flex; align-items: center; gap: 10px; max-width: 100%; margin: 2px 0 8px; padding: 5px 10px 5px 12px; border: 1px solid var(--r-line); border-radius: 999px; background: none; color: var(--r-ink); font: italic 500 0.95rem var(--display); cursor: pointer; transition: border-color 0.25s; }
+.rec-chip:hover { border-color: var(--r-gold); }
+.rec-chip span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.rec-chip i { font: 400 14px var(--mono); font-style: normal; color: var(--r-accent); }
+.rec-credit { margin: 14px 0 0; text-align: right; font: 400 8.5px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--r-grey); }
+/* long song titles shorten with an ellipsis instead of widening their column (phones, mostly) */
+.rec-grid > * { min-width: 0; }
+@media (max-width: 980px) {
+  .rec-grid { grid-template-columns: minmax(0, 1fr) !important; }
+}
+/* the player waits quietly when a record has no audio file */
+.rec-play:disabled { opacity: 0.4; cursor: default; transform: none; }
+.tt-knob:disabled { cursor: default; }
+.rec-bar { touch-action: none; }
+.rec-bar[aria-disabled='true'] { cursor: default; }
+.rec-times span:first-child { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-right: 10px; }

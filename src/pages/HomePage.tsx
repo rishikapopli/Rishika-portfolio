@@ -13,8 +13,8 @@ import { useLetterHover } from '../hooks/useLetterHover';
 
 export default function HomePage() {
   const root = useRef<HTMLDivElement>(null);
-  useCoverIntro(root);
   const { state } = useLocation();
+  useCoverIntro(root, Boolean((state as { scrollTo?: string } | null)?.scrollTo));
   // arriving from another route (e.g. back from Oddments): scroll to the requested chapter
   useEffect(() => {
     const id = (state as { scrollTo?: string } | null)?.scrollTo;

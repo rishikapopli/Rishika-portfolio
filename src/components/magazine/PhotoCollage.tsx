@@ -2,9 +2,10 @@ import { useEffect } from 'react';
 import { useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
 import PolaroidPhoto from './PolaroidPhoto';
 import { COLLAGE } from '../../data/magazine';
+import type { OpenNote } from './CoverDiscovery';
 
-/** Scrapbook on the right. Pointer position adds a whisper of depth. */
-export default function PhotoCollage() {
+/** Scrapbook on the right. Pointer position adds a layer of depth. */
+export default function PhotoCollage({ onOpen }: { onOpen: OpenNote }) {
   const reduce = useReducedMotion();
   const rawX = useMotionValue(0);
   const rawY = useMotionValue(0);
@@ -24,7 +25,7 @@ export default function PhotoCollage() {
   return (
     <div className="collage" role="group" aria-label="Photograph collage">
       {COLLAGE.map((p) => (
-        <PolaroidPhoto key={p.id} photo={p} mx={mx} my={my} />
+        <PolaroidPhoto key={p.id} photo={p} mx={mx} my={my} onOpen={onOpen} />
       ))}
     </div>
   );

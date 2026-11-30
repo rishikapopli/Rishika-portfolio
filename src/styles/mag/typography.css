@@ -13,7 +13,8 @@
 }
 
 /* ── masthead ── */
-.masthead {
+.masthead,
+.cv-echo {
   --name-size: min(13.6vw, 36svh);
   margin: 0;
   font-family: var(--m-display);
@@ -26,19 +27,15 @@
   white-space: nowrap;
   font-optical-sizing: auto;
 }
-.masthead__line {
-  display: block;
-  /* mask for the rise-in; negative insets leave room for serifs and italic overhang */
-  clip-path: inset(-0.12em -0.4em -0.02em -0.4em);
-}
+.masthead__line { display: block; }
 .masthead__line--2 {
   font-style: italic;
   font-weight: 700;
   margin-left: 0.2em;
 }
-.ltr { display: inline-block; will-change: transform; transform-origin: 50% 88%; }
-/* once the entrance is over, let hovering letters travel past the line mask */
-.mag[data-motion='done'] .masthead__line { clip-path: none; }
+/* .ltr-s travels with the scroll; .ltr (and its echo) take the entrance and the hover */
+.ltr-s { display: inline-block; }
+.ltr, .ltr-e { display: inline-block; transform-origin: 50% 70%; }
 
 /* ── intro ── */
 .intro__label {
