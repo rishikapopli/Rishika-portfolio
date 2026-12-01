@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   PROJECTS — chapter 03: muted cherry × warm cream, champagne as the marker. No purple or lavender.
+   PROJECTS — chapter 02: muted cherry × warm cream, champagne as the marker. No purple or lavender.
    Follows the site theme. Light: #F6EEE7 ground, #E9D8CE surfaces, #46332F type, cherry #B66B65 / deep #8D4D55, champagne #D9B968.
    Dark: #292020 ground, #3D2B2A surfaces, #F4E9DF type, cherry #C77C75, dusty rose #A97882, champagne #D9B968.
    Cherry carries selection, italics and active states; champagne only the tiny markers.
@@ -41,6 +41,15 @@
 .pj-filter:hover { color: var(--pj-ink); }
 .pj-filter.on { color: var(--pj-ink); }
 .pj-filter.on::after { transform: scaleX(1); }
+
+/* the hand-off to About, at the foot of the chapter */
+.pj-next { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; margin-top: clamp(44px, 6vw, 84px); padding-top: 18px; border-top: 1px solid var(--pj-gold); }
+.mag .pj-next { color: var(--pj-ink); }
+.pj-next .mono { color: var(--pj-gold); }
+.pj-next__line { font: italic 400 clamp(1.5rem, 2.8vw, 2.5rem)/1.2 var(--m-display); letter-spacing: -0.015em; text-wrap: balance; }
+.pj-next__line i { display: inline-block; font-style: normal; color: var(--pj-mauve); transition: translate 0.45s var(--m-ease); }
+.pj-next:hover .pj-next__line i { translate: 0 6px; }
+@media (prefers-reduced-motion: reduce) { .pj-next__line i { transition: none; } }
 
 /* ledger */
 .pj-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--pj-gold); }

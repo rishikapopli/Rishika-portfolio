@@ -30,24 +30,27 @@
 
 # Portfolio Playlist, in playlist order, typed from screenshots of the playlist (30 Nov 2026).
 # A name ending in … was cut off in the screenshot: replace it with the full name when you can.
+# Links for songs 3, 7, 14, 15, 18 and 21 (and the full album name of song 2 and artists of song 15) were
+# matched on 1 Dec 2026 against Spotify's search by title, artists, album and length. The others
+# could not be matched there; connecting Spotify in the room reads them from the playlist itself.
 https://open.spotify.com/track/3C0nOe05EIt1390bVABLyN | On The Floor | Jennifer Lopez; Pitbull | Love? | | 4:44
-https://open.spotify.com/track/54PbBpquVfhfrwRwvjSXbI | We Don't Talk Anymore (feat. Selena Gomez) | Charlie Puth; Selena Gomez | Nine Track Mind (Special… | | 3:37
-| Lovers | Anna of the North | Lovers | | 3:35
+https://open.spotify.com/track/54PbBpquVfhfrwRwvjSXbI | We Don't Talk Anymore (feat. Selena Gomez) | Charlie Puth; Selena Gomez | Nine Track Mind (Special Edition) | | 3:37 | https://open.spotify.com/album/5J4SS8wTmXdyIEVYjmHzpZ
+https://open.spotify.com/track/6q8onrzcka32nGVrnWYGBQ | Lovers | Anna of the North | Lovers | | 3:35 | https://open.spotify.com/album/5kopWecrOCWIxpgpukVfct
 | Let Me Love You | DJ Snake; Justin Bieber | Encore | | 3:25
 | Señorita | Shawn Mendes; Camila Cabello | Señorita | | 3:10
 | Starboy | The Weeknd; Daft Punk | Starboy | | 3:50
-| Attention | Charlie Puth | Voicenotes | | 3:28
+https://open.spotify.com/track/5cF0dROlMOK5uNZtivgu50 | Attention | Charlie Puth | Voicenotes | | 3:28 | https://open.spotify.com/album/0mZIUXje90JtHxPNzWsJNR
 | One Of The Girls (with JENNIE, Lily R… | The Weeknd; JENNIE; Lily-Rose Depp | The Idol Episode 4 (Musi… | | 4:04
 | Blinding Lights | The Weeknd | After Hours | | 3:20
 | Die For You | The Weeknd | Starboy | | 4:20
 | Timeless (feat Playboi Carti) | The Weeknd; Playboi Carti | Hurry Up Tomorrow | | 4:16
 | Cry For Me | The Weeknd | Hurry Up Tomorrow | | 3:44
 | vampire | Olivia Rodrigo | GUTS | | 3:39
-| Shape of You | Ed Sheeran | ÷ (Deluxe) | | 3:53
-| Chahun Main Ya Naa | Palak Muchhal; Arijit Singh; Jeet Gannguli | Aashiqui 2 | | 5:04
+https://open.spotify.com/track/7qiZfU4dY1lWllzX7mPBI3 | Shape of You | Ed Sheeran | ÷ (Deluxe) | | 3:53 | https://open.spotify.com/album/3T4tUhGYeRNVUGevb0wThu
+https://open.spotify.com/track/6UgcN95w7vQxkR8sEFmwHG | Chahun Main Ya Naa | Palak Muchhal; Arijit Singh; Jeet Gannguli; Irshad Kamil | Aashiqui 2 | | 5:04 | https://open.spotify.com/album/0Rkv5iqjF2uenfL0OVB8hg
 | deja vu | Olivia Rodrigo | SOUR | | 3:35
 | drivers license | Olivia Rodrigo | SOUR | | 4:02
-| back to friends | sombr | back to friends | | 3:19
+https://open.spotify.com/track/0FTmksd2dxiE5e3rWyJXs6 | back to friends | sombr | back to friends | | 3:19 | https://open.spotify.com/album/0QLILSOq1IqAqx62drmv4E
 | jealousy, jealousy | Olivia Rodrigo | SOUR | | 2:53
 | Teenage Dream | Stephen Dawes | Teenage Dream | | 2:58
-| I Wanna Be Yours | Arctic Monkeys | AM | | 3:03
+https://open.spotify.com/track/5XeFesFbtLpXzIVDNQP22n | I Wanna Be Yours | Arctic Monkeys | AM | | 3:03 | https://open.spotify.com/album/78bpIziExqiI9qztvNFlQu

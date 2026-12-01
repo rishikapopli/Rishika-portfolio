@@ -3,7 +3,7 @@
  * music-library.txt (edited by hand) and, if you add one, music-library.csv (any
  * spreadsheet or playlist export). Nothing is made up: a field appears only if you
  * supplied it, or (title and cover of a Spotify link) Spotify's public oEmbed gave it.
- * No Spotify account, app, key or player is involved.
+ * Signing in to Spotify is optional and happens elsewhere (auth.ts, playlist.ts).
  */
 import typedSource from './music-library.txt?raw';
 import { AUDIO_LIBRARY, type AudioEntry } from '../audio/audio-library';
@@ -31,12 +31,16 @@ export interface Track {
   image: string;
   /** the owner's own audio file for this song; empty when there is none */
   audio?: string;
+  /** Spotify's address for playback, once the playlist has been read; see uriOf */
+  uri?: string;
+  /** other Spotify ids that mean this same song */
+  aliases?: string[];
 }
 
 const TRACK = /(?:open\.spotify\.com\/(?:intl-[a-z-]+\/)?track\/|spotify:track:)([A-Za-z0-9]{10,})/;
 const ALBUM = /(?:open\.spotify\.com\/(?:intl-[a-z-]+\/)?album\/|spotify:album:)([A-Za-z0-9]+)/;
 
-const fold = (v: string) => v.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+export const fold = (v: string) => v.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 const albumAddress = (v: string) => {
   const id = v.match(ALBUM)?.[1];
   return id ? `https://open.spotify.com/album/${id}` : '';
@@ -240,6 +244,13 @@ export const UNREAD_LINES = [...typed.unread, ...sheet.unread];
 
 /** The song itself on Spotify, or, without a link, a Spotify search for it. */
 export const openUrl = (t: Track) => t.link || `https://open.spotify.com/search/${encodeURIComponent(`${t.title} ${t.artists[0] ?? ''}`.trim())}`;
+
+/** What Spotify's player needs to play this song; empty when it isn't known. */
+export const uriOf = (t: Track) => {
+  if (t.uri !== undefined) return t.uri;
+  const id = t.link.match(TRACK)?.[1];
+  return id ? `spotify:track:${id}` : '';
+};
 
 export const clock = (seconds: number) => {
   const h = Math.floor(seconds / 3600);

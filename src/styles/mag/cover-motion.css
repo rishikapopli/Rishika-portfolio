@@ -1,6 +1,6 @@
 /* ══════════════════════════════════════════════
    MAGAZINE · COVER IN MOTION
-   Layers, annotations, discoveries and the turn into About.
+   Layers, annotations, discoveries and the turn into Projects.
    The resting composition is still layout.css + typography.css.
    ══════════════════════════════════════════════ */
 
@@ -141,15 +141,15 @@
 .cv-cursor[data-on]:not([data-kind='']) span { opacity: 1; translate: 0 0; }
 
 /* ══════════════════════════════════════════════
-   THE TURN INTO ABOUT
+   THE TURN INTO PROJECTS
    ══════════════════════════════════════════════ */
 .cv-veil,
 .cv-bridge { display: none; }
 
 .cv-track[data-cine] { height: 200vh; height: 200svh; }
 .cv-track[data-cine] > .cover { position: sticky; top: 0; overflow: clip; }
-/* About climbs over the end of the cover, like the next page */
-.mag .cv-track[data-cine] + .ap { margin-top: -35vh; margin-top: -35svh; box-shadow: 0 -26px 60px -22px rgba(var(--m-photo-shadow), 0.42); }
+/* Projects climbs over the end of the cover, like the next page */
+.mag .cv-track[data-cine] + .pj { margin-top: -35vh; margin-top: -35svh; box-shadow: 0 -26px 60px -22px rgba(var(--m-photo-shadow), 0.42); }
 
 .cv-track[data-cine] .cv-veil {
   display: block;
@@ -158,15 +158,15 @@
   z-index: 5;
   opacity: 0;
   pointer-events: none;
-  /* the photograph softens into the lavender and ivory of the next page */
+  /* the photograph softens into the warm cream of the next page */
   background:
-    radial-gradient(58% 30% at 50% 36%, rgba(247, 242, 233, 0.78), transparent 100%),
-    linear-gradient(180deg, rgba(247, 242, 233, 0.12) 0%, rgba(232, 224, 235, 0.5) 40%, rgba(247, 242, 233, 0.62) 100%);
+    radial-gradient(58% 30% at 50% 36%, rgba(246, 238, 231, 0.8), transparent 100%),
+    linear-gradient(180deg, rgba(246, 238, 231, 0.14) 0%, rgba(233, 216, 206, 0.52) 40%, rgba(246, 238, 231, 0.66) 100%);
 }
 :root[data-theme='dark'] .cv-track[data-cine] .cv-veil {
   background:
-    radial-gradient(58% 30% at 50% 36%, rgba(33, 25, 33, 0.7), transparent 100%),
-    linear-gradient(180deg, rgba(33, 25, 33, 0.25), rgba(36, 26, 39, 0.68) 45%, rgba(36, 26, 39, 0.82));
+    radial-gradient(58% 30% at 50% 36%, rgba(41, 32, 32, 0.72), transparent 100%),
+    linear-gradient(180deg, rgba(41, 32, 32, 0.26), rgba(41, 32, 32, 0.7) 45%, rgba(41, 32, 32, 0.84));
 }
 .cv-track[data-cine] .cv-bridge {
   display: block;

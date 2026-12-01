@@ -336,4 +336,4 @@
 @media (prefers-reduced-motion: reduce) { .site-header { animation: none; } }
 
 /* ── continuous scroll: chapters sit below the fixed header ── */
-#about { scroll-margin-top: calc(var(--m-frame-inset) + var(--m-header-h)); }
+#projects, #about { scroll-margin-top: calc(var(--m-frame-inset) + var(--m-header-h)); }

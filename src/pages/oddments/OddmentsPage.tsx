@@ -17,6 +17,7 @@ import { useNavigate } from 'react-router-dom'; // INTEGRATION
 import ThemeToggle from '../../components/magazine/ThemeToggle'; // INTEGRATION
 import RecordsRoom from './RecordsRoom'; // INTEGRATION: redesigned Records page
 import { LIBRARY } from './spotify/collection';
+import { returningFromSpotify, returnHandled } from './spotify/auth';
 import LetterpressRoom from './games/letterpress/LetterpressRoom'; // the Daily Word game
 import MissingPieceRoom from './games/piece/MissingPieceRoom'; // the visual puzzle collection
 
@@ -1691,7 +1692,9 @@ function ArchivalSlipModal({ serial, slipIndex, onNext, onClose }) {
 
 export default function OddmentsPage() {
   const navigate = useNavigate(); // INTEGRATION
-  const [view, setView] = useState('home'); // home | records | cinema | camera | daily | piece | notes | margins
+  // home | records | cinema | camera | daily | piece | notes | margins
+  const [view, setView] = useState(() => (returningFromSpotify() ? 'records' : 'home'));
+  useEffect(returnHandled, []);
   const [positions, setPositions] = useState(INITIAL_POSITIONS);
   const [topZ, setTopZ] = useState(30);
   const [smooth, setSmooth] = useState(false);

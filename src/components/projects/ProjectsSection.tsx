@@ -3,6 +3,8 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import ProjectPreview from './ProjectPreview';
 import { PROJECTS, PROJECT_FILTERS, PROJECTS_INTRO } from '../../data/projects';
+import { ABOUT } from '../../data/about';
+import { scrollToSection } from '../../hooks/scrollToSection';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import '../../styles/projects.css';
 
@@ -21,7 +23,7 @@ function useWide() {
   return w;
 }
 
-/** Chapter 03 of the continuous scroll. A ledger on the left, a preview that answers it on the right. */
+/** Chapter 02 of the continuous scroll. A ledger on the left, a preview that answers it on the right. */
 export default function ProjectsSection() {
   const root = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
@@ -62,10 +64,10 @@ export default function ProjectsSection() {
   return (
     <section id="projects" className="pj" ref={root} aria-label="Projects">
       <div className="pj-main">
-        <p className="mono pj-folio" aria-hidden="true"><span>Portfolio · Computer science &amp; AI</span><span>Page <b>03</b></span></p>
+        <p className="mono pj-folio" aria-hidden="true"><span>Portfolio · Computer science &amp; AI</span><span>Page <b>02</b></span></p>
         <div className="pj-grid">
           <div className="pj-left">
-            <p className="mono pj-label">Chapter 03 · Selected work</p>
+            <p className="mono pj-label">Chapter 02 · Selected work</p>
             <h2 className="pj-title"><span className="pj-ln"><span data-ln>The things <em>I’ve built</em></span></span></h2>
             <p className="pj-intro">{PROJECTS_INTRO}</p>
 
@@ -121,6 +123,11 @@ export default function ProjectsSection() {
             </aside>
           )}
         </div>
+
+        <a className="pj-next" href="#/" onClick={(e) => { e.preventDefault(); scrollToSection('about'); }}>
+          <span className="mono">{ABOUT.label}</span>
+          <span className="pj-next__line">{ABOUT.subtitle} <i aria-hidden="true">↓</i></span>
+        </a>
       </div>
     </section>
   );

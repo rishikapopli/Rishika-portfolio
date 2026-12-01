@@ -20,6 +20,9 @@ export interface Project {
   reserved?: boolean;
 }
 
+/** the cover shows these two lines on the way into this chapter */
+export const PROJECTS_BRIDGE = { label: 'Page 02 · Selected work', line: 'A short, honest ledger.' };
+
 export const PROJECTS_INTRO =
   'A short, honest ledger: what each project is, what it is made of, and where my part begins. Point at a line to read it.';
 

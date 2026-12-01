@@ -576,3 +576,21 @@ a.crate-front-sleeve { text-decoration: none; }
 .rec-bar { touch-action: none; }
 .rec-bar[aria-disabled='true'] { cursor: default; }
 .rec-times span:first-child { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; padding-right: 10px; }
+
+/* ── Spotify: a quiet strip at the foot of the player ── */
+.rec-spotify { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--r-line); text-align: left; }
+.rec-spotify__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+.rec-spotify__status { display: inline-flex; align-items: center; gap: 7px; min-width: 0; font: 400 9.5px/1.5 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--r-muted); }
+.rec-spotify__status i { width: 6px; height: 6px; flex: none; border-radius: 50%; background: var(--r-muted); opacity: 0.45; }
+.rec-spotify__status.is-ready i { background: var(--r-gold); opacity: 1; }
+.rec-spotify__status.is-playing i { background: var(--r-accent); opacity: 1; }
+.rec-spotify__connect { min-height: 32px; padding: 6px 14px; border: 1px solid var(--r-ink); border-radius: 999px; background: none; color: var(--r-ink); font: 500 9.5px var(--mono); letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer; transition: background-color 0.2s, color 0.2s; }
+.rec-spotify__connect:hover { background: var(--r-ink); color: var(--r-bg); }
+.rec-spotify__connect:disabled { opacity: 0.45; cursor: default; }
+.rec-spotify__quiet { padding: 4px 0; border: 0; border-bottom: 1px solid currentColor; background: none; color: var(--r-accent); font: 500 9px var(--mono); letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; }
+.rec-spotify__device { display: flex; align-items: center; gap: 10px; margin-top: 8px; font: 400 9.5px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--r-muted); }
+.rec-spotify__device select { flex: 1; min-width: 0; padding: 5px 2px; border: 0; border-bottom: 1px solid var(--r-line); border-radius: 0; background: transparent; color: var(--r-ink); font: 400 12.5px var(--sans); cursor: pointer; }
+.rec-spotify p { margin: 7px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--r-muted); overflow-wrap: anywhere; }
+.rec-spotify p.rec-spotify__alert { color: var(--r-accent); }
+.rec-spotify p a { color: inherit; }
+.rec-spotify p.rec-owner { margin-top: 10px; font: 400 10.5px/1.6 var(--mono); }

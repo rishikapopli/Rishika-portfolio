@@ -1,8 +1,12 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import {
   LIBRARY, PLAYLIST_NAME, PLAYLIST_URL, UNREAD_LINES,
-  albumIndex, artistsIn, clock, openUrl, search, type Track,
+  albumIndex, artistsIn, clock, openUrl, search, uriOf, type Track,
 } from './spotify/collection';
+import { useAccount } from './spotify/auth';
+import { sameSong, usePlaylist } from './spotify/playlist';
+import { usePlayback, type Playing } from './spotify/usePlayback';
+import SpotifyPanel from './spotify/SpotifyPanel';
 import { useCovers } from './spotify/useCovers';
 import { useAlbumArt } from './spotify/useAlbumArt';
 import { useAudioPlayer } from './audio/useAudioPlayer';
@@ -122,9 +126,13 @@ function SignatureLabel({ cat, accent = '#B18C55' }: { cat: string; accent?: str
   );
 }
 
+/** Is Spotify's current song this record? */
+const isOn = (t: Track, now: Playing) =>
+  now.ids.some((id) => uriOf(t) === `spotify:track:${id}` || t.aliases?.includes(id)) || sameSong(t, now);
+
 /* ───────── turntable ─────────
-   Driven by the audio element alone: the record turns and the needle comes down only
-   while sound is running, and the arm travels inward as the song really progresses. */
+   The record turns and the needle comes down only while sound is running (the audio element
+   here, or what Spotify reports), and the arm travels inward as the song really progresses. */
 
 interface Disc {
   key: string;
@@ -190,11 +198,17 @@ export default function RecordsRoom({ onBack }: { onBack: () => void }) {
   // what has been picked up on this device (nothing here knows what was listened to)
   const [picks, setPicks] = useState<{ id: string; at: number }[]>(() => read('od-library-picks', []));
 
+  // signed in to Spotify: the playlist's own details are laid over the catalogue
+  const account = useAccount();
+  const playlist = usePlaylist(account.connected, LIBRARY);
+  const deck = usePlayback(account.connected);
+  const catalogue = playlist.result?.tracks ?? LIBRARY;
+
   // Spotify's public cover (and title) for any linked song that lacks its own
-  const wanted = LIBRARY.filter((t) => t.link && (!t.title || !t.image)).map((t) => t.link);
-  const { coverOf, pending } = useCovers(LIBRARY.length ? wanted : [PLAYLIST_URL]);
+  const wanted = catalogue.filter((t) => t.link && (!t.title || !t.image)).map((t) => t.link);
+  const { coverOf, pending } = useCovers(catalogue.length ? wanted : [PLAYLIST_URL]);
   // recalculated on every render, as titles and covers arrive
-  const linked: Track[] = LIBRARY.map((t) => {
+  const linked: Track[] = catalogue.map((t) => {
     const cover = coverOf(t.link);
     return { ...t, title: t.title || cover?.title || '', image: t.image || cover?.image || '' };
   });
@@ -230,21 +244,58 @@ export default function RecordsRoom({ onBack }: { onBack: () => void }) {
   const player = useAudioPlayer(() => onEnded.current());
   const source = track?.audio ?? '';
   const mine = Boolean(source) && player.src === source;
-  const playing = mine && player.status === 'playing';
+  /** your own file is playing, or about to */
+  const fileOn = mine && (player.status === 'playing' || player.status === 'loading');
+
+  /* A record plays from its own file if it has one, otherwise on Spotify when that is connected. */
+  const onSpotify = (t: Track) => !t.audio && deck.canControl && Boolean(uriOf(t));
+  const playable = (t: Track) => Boolean(t.audio) || onSpotify(t);
+  const viaSpotify = Boolean(track) && onSpotify(track);
+  /** the record Spotify has on, if it is one of these */
+  const spun = deck.now ? (track && isOn(track, deck.now) ? track : tracks.find((t) => isOn(t, deck.now!))) : undefined;
+  const mineThere = viaSpotify && spun?.id === track.id;
+  const spotifyOn = Boolean(spun) && deck.playing;
+
+  const playing = (mine && player.status === 'playing') || (mineThere && deck.playing);
   /** playing, or about to: what the play button offers to pause */
-  const engaged = mine && (player.status === 'playing' || player.status === 'loading');
+  const engaged = fileOn || (mineThere && deck.playing);
+  /** music is on, whichever record is selected */
+  const sounding = fileOn || spotifyOn;
   // the selected record is on the deck, ready; nothing starts without a visitor's action
   useEffect(() => {
     player.load(source);
   }, [source, player.load]);
+  // when Spotify moves on, or is already playing one of these, that record comes to the deck
+  useEffect(() => {
+    if (spun && !fileOn) setSelectedId(spun.id);
+    // only a change of song moves the selection, so browsing stays free
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [spun?.id]);
 
-  /** Selects a record. Music already playing carries on with it, if it has a file. */
-  const select = (id: string, start = engaged) => {
+  /** Puts a record on, from wherever it can be played; only one of the two ever sounds. */
+  const start = (t: Track) => {
+    if (t.audio) {
+      if (spotifyOn) void deck.pause();
+      player.play(t.audio);
+      return;
+    }
+    player.pause();
+    // Spotify is given the list on screen, so it carries on through it in this order
+    const list = (queue.some((q) => q.id === t.id) ? queue : tracks).filter(onSpotify);
+    void deck.play(list.map(uriOf), list.findIndex((q) => q.id === t.id));
+  };
+
+  /** Selects a record. Music already playing carries on with it, if it can be played. */
+  const select = (id: string, play = sounding) => {
     const next = tracks.find((t) => t.id === id);
+    if (!next) return;
     setSelectedId(id);
-    if (start && next?.audio) {
-      if (id !== track?.id || !engaged) player.play(next.audio);
-    } else if (id !== track?.id) player.pause();
+    if (play && playable(next)) {
+      if (id !== track?.id || !engaged) start(next);
+    } else if (id !== track?.id) {
+      player.pause();
+      if (spotifyOn) void deck.pause();
+    }
     setPicks((p) => {
       const list = [{ id, at: Date.now() }, ...p.filter((x) => x.id !== id)].slice(0, 8);
       keep('od-library-picks', list);
@@ -252,9 +303,17 @@ export default function RecordsRoom({ onBack }: { onBack: () => void }) {
     });
   };
   const toggle = () => {
-    if (!source) return;
-    if (engaged) player.pause();
-    else player.play(source);
+    if (!track) return;
+    if (viaSpotify) {
+      if (!mineThere || !deck.now) start(track);
+      else if (deck.playing) void deck.pause();
+      // a list that has run out starts the record again
+      else if (deck.now.position >= deck.now.duration - 500) start(track);
+      else void deck.resume();
+    } else if (source) {
+      if (fileOn) player.pause();
+      else start(track);
+    }
   };
   /** Taking an album out of the crate shows its songs and puts the first on the deck. */
   const showAlbum = (key: string) => {
@@ -264,47 +323,66 @@ export default function RecordsRoom({ onBack }: { onBack: () => void }) {
     setQuery('');
     setTab('songs');
     // browsing never interrupts a song that is playing
-    if (!engaged && keyOf(track) !== key) select(album.songs[0].id);
+    if (!sounding && keyOf(track) !== key) select(album.songs[0].id);
   };
   /** The next record in the list; while music is playing, the next one that can be heard. */
   const neighbour = (by: number, audible: boolean) => {
     const here = queue.findIndex((t) => t.id === track.id);
     for (let n = 1; n <= queue.length; n++) {
       const t = queue[(((here < 0 ? (by > 0 ? -1 : 0) : here) + by * n) % queue.length + queue.length) % queue.length];
-      if (t.id !== track.id && (!audible || t.audio)) return t;
+      if (t.id !== track.id && (!audible || playable(t))) return t;
     }
     return undefined;
   };
+
+  const duration = viaSpotify ? (mineThere ? (deck.now?.duration ?? 0) / 1000 : 0) : mine ? player.duration : 0;
+  const time = viaSpotify ? (mineThere ? deck.position / 1000 : 0) : mine ? player.time : 0;
+  const seekTo = (seconds: number) => (viaSpotify ? deck.seek(seconds * 1000) : player.seek(seconds));
+
   const step = (by: number) => {
-    if (by < 0 && mine && player.time > 3) return player.seek(0);
-    const t = neighbour(by, engaged);
+    if (by < 0 && duration && time > 3) return seekTo(0);
+    // while Spotify plays this record, its own next and previous are used
+    if (mineThere && deck.playing) return void (by > 0 ? deck.next() : deck.previous());
+    const t = neighbour(by, sounding);
     if (t) select(t.id);
   };
   const random = () => {
-    const pool = queue.filter((t) => t.id !== track.id && (!engaged || t.audio));
+    const pool = queue.filter((t) => t.id !== track.id && (!sounding || playable(t)));
     if (pool.length) select(pool[Math.floor(Math.random() * pool.length)].id);
   };
-  // a song that finishes leads on to the next one with a file, and the list stops at its end
+  // a file that finishes leads on to the next record that can play, and the list stops at its end
   onEnded.current = () => {
-    const after = queue.slice(queue.findIndex((t) => t.id === track.id) + 1).find((t) => t.audio);
+    const after = queue.slice(queue.findIndex((t) => t.id === track.id) + 1).find(playable);
     if (after) select(after.id, true);
   };
 
-  const duration = mine ? player.duration : 0;
-  const progress = duration ? Math.min(1, player.time / duration) : 0;
-  const seekAt = (e: React.PointerEvent<HTMLDivElement>) => {
+  // while a Spotify seek is being dragged the bar follows the finger; the song moves on release
+  const [scrub, setScrub] = useState<number | null>(null);
+  const shown = scrub ?? time;
+  const progress = duration ? Math.min(1, shown / duration) : 0;
+  const pointAt = (e: React.PointerEvent<HTMLDivElement>) => {
     const box = e.currentTarget.getBoundingClientRect();
-    player.seek(((e.clientX - box.left) / box.width) * duration);
+    return Math.max(0, Math.min(1, (e.clientX - box.left) / box.width)) * duration;
   };
+  const drag = (e: React.PointerEvent<HTMLDivElement>) => (viaSpotify ? setScrub(pointAt(e)) : player.seek(pointAt(e)));
   /** the line under the bar: the time reached, or why there is none */
-  const status = !source
-    ? 'No audio file yet'
-    : mine && player.status === 'error'
-      ? player.error
-      : mine && player.status === 'loading'
-        ? 'Loading…'
-        : clock(Math.floor(mine ? player.time : 0));
+  const status = viaSpotify
+    ? deck.busy
+      ? 'Asking Spotify…'
+      : clock(Math.floor(shown))
+    : !source
+      ? account.connected
+        ? 'Not playable here'
+        : 'No audio file yet'
+      : mine && player.status === 'error'
+        ? player.error
+        : mine && player.status === 'loading'
+          ? 'Loading…'
+          : clock(Math.floor(shown));
   const audible = tracks.some((t) => t.audio);
+  const ready = Boolean(source) || viaSpotify;
+  /** Spotify is playing something that isn't one of these records */
+  const outside = deck.now && deck.playing && !spun ? deck.now.title : '';
 
   const toggleFav = (id: string) =>
     setFavs((f) => {
@@ -380,7 +458,11 @@ export default function RecordsRoom({ onBack }: { onBack: () => void }) {
               </span>
             </div>
             <p className="rec-now__note">
-              {audible ? 'Records with an audio file play right here, on the turntable.' : 'No audio has been added to these records yet. Each one links to Spotify.'}
+              {deck.canControl
+                ? 'Connected to Spotify: these records play on the device you choose.'
+                : audible
+                  ? 'Records with an audio file play right here, on the turntable.'
+                  : 'No audio plays here yet. Each record links to Spotify.'}
             </p>
           </div>
         </header>
@@ -446,7 +528,7 @@ export default function RecordsRoom({ onBack }: { onBack: () => void }) {
           {/* ── the turntable ── */}
           <section className="rec-deck-col" aria-label="Turntable">
             <div className="rec-mat">
-              <Turntable disc={disc} playing={playing} progress={progress} ready={Boolean(source)} onKnob={toggle} />
+              <Turntable disc={disc} playing={playing} progress={progress} ready={ready} onKnob={toggle} />
 
               <div className="rec-player">
                 <div className="rec-player__now">
@@ -468,30 +550,37 @@ export default function RecordsRoom({ onBack }: { onBack: () => void }) {
                   aria-label="Track progress"
                   aria-valuemin={0}
                   aria-valuemax={Math.round(duration)}
-                  aria-valuenow={Math.round(mine ? player.time : 0)}
-                  aria-valuetext={duration ? `${clock(Math.floor(player.time))} of ${clock(Math.round(duration))}` : status}
+                  aria-valuenow={Math.round(shown)}
+                  aria-valuetext={duration ? `${clock(Math.floor(shown))} of ${clock(Math.round(duration))}` : status}
                   aria-disabled={!duration}
                   tabIndex={duration ? 0 : -1}
                   onPointerDown={(e) => {
                     if (!duration) return;
                     e.currentTarget.setPointerCapture(e.pointerId);
-                    seekAt(e);
+                    drag(e);
                   }}
                   onPointerMove={(e) => {
-                    if (duration && e.currentTarget.hasPointerCapture(e.pointerId)) seekAt(e);
+                    if (duration && e.currentTarget.hasPointerCapture(e.pointerId)) drag(e);
                   }}
+                  onPointerUp={() => {
+                    if (scrub === null) return;
+                    deck.seek(scrub * 1000);
+                    setScrub(null);
+                  }}
+                  onPointerCancel={() => setScrub(null)}
                   onKeyDown={(e) => {
-                    const to = { ArrowRight: player.time + 5, ArrowLeft: player.time - 5, Home: 0, End: duration }[e.key];
+                    const to = { ArrowRight: time + 5, ArrowLeft: time - 5, Home: 0, End: duration }[e.key];
                     if (to === undefined || !duration) return;
                     e.preventDefault();
-                    player.seek(to);
+                    seekTo(to);
                   }}
                 >
                   {duration > 0 && <span style={{ width: `${progress * 100}%` }} />}
                 </div>
                 <div className="rec-times">
                   <span role="status">{status}</span>
-                  <span>{duration ? clock(Math.round(duration)) : track?.seconds ? clock(track.seconds) : ''}</span>
+                  {/* Spotify's own lengths are cut to whole seconds, as Spotify shows them */}
+                  <span>{duration ? clock(viaSpotify ? Math.floor(duration) : Math.round(duration)) : track?.seconds ? clock(track.seconds) : ''}</span>
                 </div>
 
                 <div className="rec-controls">
@@ -505,7 +594,7 @@ export default function RecordsRoom({ onBack }: { onBack: () => void }) {
                       </button>
                     </>
                   )}
-                  <button type="button" className="rec-play" onClick={toggle} disabled={!source} aria-label={engaged ? 'Pause' : 'Play'} title={source ? undefined : 'No audio file for this record yet'}>
+                  <button type="button" className="rec-play" onClick={toggle} disabled={!ready} aria-label={engaged ? 'Pause' : 'Play'} title={ready ? undefined : 'This record can’t be played here'}>
                     {engaged ? (
                       <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /></svg>
                     ) : (
@@ -522,6 +611,8 @@ export default function RecordsRoom({ onBack }: { onBack: () => void }) {
                 <a className="rec-link" href={spotify} target="_blank" rel="noreferrer">
                   {openLabel} ↗
                 </a>
+
+                <SpotifyPanel account={account} playlist={playlist} deck={deck} outside={outside} />
               </div>
             </div>
           </section>

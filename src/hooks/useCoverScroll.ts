@@ -271,7 +271,7 @@ function compact(track: HTMLElement, stacked: boolean) {
 }
 
 /**
- * The turn from the cover into About. Scrolling stays native throughout: nothing is
+ * The turn from the cover into Projects. Scrolling stays native throughout: nothing is
  * captured or snapped, the animation simply follows the scroll position both ways.
  */
 export function useCoverScroll(track: RefObject<HTMLElement | null>) {

@@ -15,8 +15,8 @@ import { ABOUT } from './about';
 
 export const NAV = [
   { label: 'Home', to: '#home' }, // the cover
-  { label: 'About', to: '#about' },
   { label: 'Projects', to: '#projects' },
+  { label: 'About', to: '#about' },
   { label: 'Beyond', to: '#beyond' },
   { label: 'Oddments', to: '/oddments' }, // a separate experience, not a chapter of the scroll
   { label: 'Resume', to: '#resume' },
