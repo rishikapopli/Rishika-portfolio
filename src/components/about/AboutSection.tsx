@@ -5,7 +5,7 @@ import { useAboutMotion } from './useAboutMotion';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import '../../styles/about.css';
 
-/** Chapter 03: one clean scrapbook spread — the collage on the left, the introduction on the right. */
+/** Chapter 03: an editorial spread about the person — the photograph on the left, the words on the right. */
 export default function AboutSection() {
   const root = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();

@@ -32,6 +32,10 @@ export const OPENING = {
 export interface Hackathon {
   id: string; event: string; organiser: string; year: string; project: string; role: string; team: string;
   contribution: string; moment: string; outcome: string; link: string; photos: Photo[];
+  /** the award certificate for this event, if there is one */
+  certificate?: { src: string; alt: string };
+  /** the award and its prizes, set out as a highlight; separate prizes stay separate */
+  recognition?: { title: string; prizes: { sum: string; of: string }[]; also?: string };
 }
 const hack = (i: number): Hackathon => ({
   id: `hack-${i}`,
@@ -47,7 +51,15 @@ const hack = (i: number): Hackathon => ({
   link: '[Project link, if any]',
   photos: [shot(`Hackathon ${i}: team`), shot(`Hackathon ${i}: build`)],
 });
-export const HACKATHONS: Hackathon[] = [hack(1), hack(2), hack(3)];
+const certificate = (file: string, alt: string) => ({ src: `/images/certificates/${file}.webp`, alt });
+
+/* The events, organisers, years, teams and results below are as printed on my certificates.
+   What I built, my role and what I remember are still mine to write. */
+export const HACKATHONS: Hackathon[] = [
+  { ...hack(1), event: 'Agentic AI Hackathon 2026', organiser: 'Ulster University, UK', year: 'November 2026', team: 'Team Human-made, two members', outcome: 'Runner-Up', moment: 'A ₹5,000 cash prize and 2 months of ChatGPT Plus for finishing runner-up.', recognition: { title: 'Runner-up', prizes: [{ sum: '₹5,000', of: 'cash prize' }], also: '2 months of ChatGPT Plus' }, certificate: certificate('agentic-ai-2026-runner-up', 'Runner-Up certificate, Agentic AI Hackathon 2026') },
+  { ...hack(2), event: 'Cyber AI Hackathon 2026', organiser: 'University of Derby, UK', year: 'October 2026', team: 'Team Human-made, four members', outcome: 'Innovation Award', moment: 'A ₹3,000 cash prize.', recognition: { title: 'Innovation Award', prizes: [{ sum: '₹3,000', of: 'cash prize' }] }, certificate: certificate('cyber-ai-2026-innovation-award', 'Innovation Award certificate, Cyber AI Hackathon 2026') },
+  { ...hack(3), event: 'Sandbox 4.0', organiser: 'Chitkara Design School', year: 'April 2026', outcome: 'Runner Up and Social Media Star award', moment: 'A ₹15,000 runner-up prize, and a separate ₹2,000 social media prize.', recognition: { title: 'Runner-up and Social Media Star', prizes: [{ sum: '₹15,000', of: 'runner-up prize' }, { sum: '₹2,000', of: 'social media prize' }] }, certificate: certificate('sandbox-4-runner-up', 'Runner Up and Social Media Star certificate, Sandbox 4.0') },
+];
 
 /* ── 03 ─────────────────────────────────────────────── */
 export interface Community {
@@ -67,11 +79,23 @@ const community = (i: number, tone: Tone, emblem: Community['emblem']): Communit
   reflection: '[What it gave you, in your own words]',
   photos: [shot(`Community ${i} photograph`), shot(`Community ${i} event`)],
 });
+/** a community by name; what I did there is still to be written unless given below */
+const named = (i: number, name: string, tone: Tone, emblem: Community['emblem']): Community => ({
+  ...community(i, tone, emblem), name, photos: [shot(`${name} photograph`), shot(`${name} event`)],
+});
 export const COMMUNITIES: Community[] = [
-  community(1, 'coral', 'sun'),
-  community(2, 'sage', 'arch'),
-  community(3, 'lilac', 'half'),
-  community(4, 'marigold', 'fold'),
+  named(1, 'EvolveAI', 'coral', 'sun'),
+  /* from my DebSoc core team contributions report */
+  {
+    ...named(2, 'DebSoc', 'sage', 'arch'),
+    domain: 'The Debating Society, Chitkara University',
+    role: 'Core team, public relations',
+    contributions: 'Promotions and event support for Dastak, and calls and follow-ups for jerseys.',
+    activities: 'Brainstorming and coordination with the core team, and encouraging members to take part in IIT Ropar MUN.',
+    events: 'Dastak, the LOGOS workshop and Muntazaar 2.0 (sponsor search).',
+  },
+  named(3, 'IEEE', 'lilac', 'half'),
+  named(4, 'iOS Club', 'marigold', 'fold'),
 ];
 
 /* ── 04 ─────────────────────────────────────────────── */
@@ -94,7 +118,13 @@ const voice = (id: Voice['id'], kind: string, headLabel: string, headline: strin
 export const VOICES: Voice[] = [
   voice('mun', 'Model United Nations', 'Portfolio', '[Country or portfolio]', 'Committee', '[Committee and agenda]'),
   voice('debating', 'Debating', 'Motion', '[A motion you argued]', 'Format and side', '[Format · side]'),
-  voice('speaking', 'Public speaking', 'In your words', '[A real line from one of your speeches]', 'Occasion', '[Topic or occasion]'),
+  /* from the DebSoc certificate of 29 April 2026 */
+  {
+    ...voice('speaking', 'Public speaking', 'In your words', '[A real line from one of your speeches]', 'Occasion', 'Finding Common Ground'),
+    event: 'Group discussion competition, DebSoc, Chitkara University',
+    year: '2026',
+    role: 'Participant',
+  },
 ];
 
 /* ── 05 ─────────────────────────────────────────────── */

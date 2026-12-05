@@ -56,15 +56,32 @@ export default function Diaries({ open }: { open: OpenPanel }) {
             <dl className="bd-notes">
               <div><dt className="mono">My role</dt><dd><T>{h.role}</T></dd></div>
               <div><dt className="mono">Team</dt><dd><T>{h.team}</T></dd></div>
-              <div><dt className="mono">Remember</dt><dd><T>{h.moment}</T></dd></div>
+              {!h.recognition && <div><dt className="mono">Remember</dt><dd><T>{h.moment}</T></dd></div>}
             </dl>
+            {h.recognition && (
+              <div className="bd-honour">
+                <p className="mono">Remember</p>
+                <p className="bd-honour__title">{h.recognition.title}</p>
+                <ul>
+                  {h.recognition.prizes.map((z) => <li key={z.of}><strong>{z.sum}</strong> <span className="mono">{z.of}</span></li>)}
+                </ul>
+                {h.recognition.also && <p className="bd-honour__also"><i>and</i> {h.recognition.also}</p>}
+              </div>
+            )}
             <button type="button" className="bd-go mono" onClick={() => open('hack', h.id)}>Read the full entry <i aria-hidden="true">→</i></button>
           </div>
 
           <div className="bd-diary__side" key={`p-${h.id}`}>
-            {h.outcome && <p className="bd-outcome bd-t-cherry"><span className="mono">Outcome</span><strong><T>{h.outcome}</T></strong></p>}
-            <Shot photo={h.photos[0]} tone="marigold" form="half" className="bd-diary__p1" />
-            <Shot photo={h.photos[1]} tone="petal" form="sun" className="bd-diary__p2" />
+            {h.outcome && !h.recognition && <p className="bd-outcome bd-t-cherry"><span className="mono">Outcome</span><strong><T>{h.outcome}</T></strong></p>}
+            {h.certificate && (
+              <button type="button" className="bd-cert" onClick={() => open('hack', h.id)} aria-label={`View the ${h.certificate.alt}`}>
+                <img src={h.certificate.src} alt={h.certificate.alt} width={1600} height={1131} loading="lazy" decoding="async" />
+                <span className="mono" aria-hidden="true">Certificate · view larger</span>
+              </button>
+            )}
+            {/* with a certificate on show, only real photographs join it */}
+            {(!h.certificate || h.photos[0].src) && <Shot photo={h.photos[0]} tone="marigold" form="half" className="bd-diary__p1" />}
+            {(!h.certificate || h.photos[1].src) && <Shot photo={h.photos[1]} tone="petal" form="sun" className="bd-diary__p2" />}
           </div>
         </div>
 

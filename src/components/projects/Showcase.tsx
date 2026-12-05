@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Plate from './Plate';
+import { travelOn } from '../casestudy/journey';
 import { lookOf } from './looks';
 import { PROJECTS, numberOf, two, type Project } from '../../data/projects';
 
@@ -57,7 +58,7 @@ export default function Showcase({ project: p, onRead, onBack }: { project: Proj
         <p className="ps-what">{p.blurb}</p>
         <ul className="ps-tags" aria-label="Built with">{p.tags.map((t) => <li key={t} className="mono">{t}</li>)}</ul>
         <div className="ps-links">
-          <Link className="ps-read" to={`/projects/${p.slug}`} onClick={onRead}>Read the case study <i aria-hidden="true">→</i></Link>
+          <Link className="ps-read" to={`/projects/${p.slug}`} onClick={(e) => { onRead(); travelOn(e, { to: `/projects/${p.slug}`, project: p }); }}>Read the case study <i aria-hidden="true">→</i></Link>
           {p.live && <a href={p.live} target="_blank" rel="noreferrer">Live site ↗</a>}
           {p.repos.map((r, i) => <a key={r.url} href={r.url} target="_blank" rel="noreferrer" title={r.label}>{i === 0 ? 'GitHub ↗' : `${r.label} ↗`}</a>)}
         </div>

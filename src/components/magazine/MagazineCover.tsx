@@ -9,7 +9,7 @@ import MagazineFooter from './MagazineFooter';
 import CoverCursor from './CoverCursor';
 import CoverDiscovery, { type Found, type OpenNote } from './CoverDiscovery';
 import { BOTANICALS } from '../../data/magazine';
-import { PROJECTS_BRIDGE } from '../../data/projects';
+import { ABOUT } from '../../data/about';
 import { useCoverScroll } from '../../hooks/useCoverScroll';
 import { useCoverParallax } from '../../hooks/useCoverParallax';
 
@@ -48,11 +48,11 @@ export default function MagazineCover() {
           </div>
           <MagazineFooter />
         </div>
-        {/* shown only while the chosen photograph fills the page, on the way into Projects */}
+        {/* shown only while the chosen photograph fills the page, on the way into About */}
         <div className="cv-veil" aria-hidden="true" />
         <div className="cv-bridge" aria-hidden="true">
-          <p className="mono">{PROJECTS_BRIDGE.label}</p>
-          <p className="cv-bridge__line">{PROJECTS_BRIDGE.line}</p>
+          <p className="mono">{ABOUT.bridge.label}</p>
+          <p className="cv-bridge__line">{ABOUT.bridge.line}</p>
         </div>
       </section>
       <CoverCursor host={track} />

@@ -87,7 +87,13 @@ export default function BeyondSection() {
       <p className="bd-panel__lede"><T>{h.project}</T></p>
       <Facts items={[['Organiser', h.organiser], ['Year', h.year], ['My role', h.role], ['Team', h.team], ['My contribution', h.contribution], ...(h.outcome ? [['Outcome', h.outcome] as [string, string]] : []), ['Link', h.link]]} />
       <blockquote className="bd-panel__quote"><T>{h.moment}</T></blockquote>
-      <div className="bd-panel__photos">{h.photos.map((p, i) => <Shot key={i} photo={p} tone={i ? 'marigold' : 'cobalt'} form={i ? 'sun' : 'half'} className="bd-panel__shot" />)}</div>
+      {h.certificate && (
+        <figure className="bd-panel__cert">
+          <img src={h.certificate.src} alt={h.certificate.alt} width={1600} height={1131} />
+          <a className="mono" href={h.certificate.src} target="_blank" rel="noreferrer">Open full size ↗</a>
+        </figure>
+      )}
+      <div className="bd-panel__photos">{h.photos.filter((p) => !h.certificate || p.src).map((p, i) => <Shot key={i} photo={p} tone={i ? 'marigold' : 'cobalt'} form={i ? 'sun' : 'half'} className="bd-panel__shot" />)}</div>
     </>);
   } else if (panel?.kind === 'community') {
     const c = paging(COMMUNITIES, 'community');

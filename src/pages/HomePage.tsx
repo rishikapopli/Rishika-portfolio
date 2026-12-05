@@ -56,8 +56,8 @@ export default function HomePage() {
     <div className="mag" ref={root} data-motion="pending">
       <PaperBackground />
       <MagazineCover />
-      <ProjectsSection />
       <AboutSection />
+      <ProjectsSection />
       <BeyondSection />
       <ResumeSection />
       <ContactSection />

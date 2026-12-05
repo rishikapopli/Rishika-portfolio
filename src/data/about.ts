@@ -1,39 +1,45 @@
 /*
- * ABOUT — chapter 03, one scrapbook spread. All of its copy lives here.
- * The heading and paragraphs are your own words; the portrait caption and cut-outs are
- * drafted, so change them to sound the way you would say them.
+ * ABOUT — chapter 03, an introduction to the person. All of its copy lives here.
+ * The heading, paragraphs, caption and note are your own words.
+ * Projects, achievements and skills belong to their own sections, not this one.
  */
 export const ABOUT = {
-  /** the hand-off at the foot of Projects, leading into this page */
-  label: 'From the editor · Page 03',
-  subtitle: 'A student, builder and curious mind.',
-
+  kicker: 'Chapter 02 · About',
+  folio: 'Page 02',
+  /** shown over the cover as the page turns into About */
+  bridge: { label: 'Chapter 02 · About', line: 'The person behind the pixels.' },
   /** what the hand-lettered heading says, for anyone who cannot see it */
-  heading: 'Hey, me!',
+  heading: 'Hey, it’s Rishika!',
+  aside: 'the person behind the pixels',
 
-  /** paragraphs; each mark must appear word for word in one of them */
-  paragraphs: [
+  /** the introduction: its small title, then two passages */
+  about: 'A little about me',
+  passages: [
     [
-      'Hi, I’m Rishika Popli — a Computer Science student at UPES, exploring the world of artificial intelligence, technology and product building.',
-      'I love experimenting with ideas, participating in hackathons and creating products that solve interesting problems. I’m especially interested in the intersection of AI, creativity and thoughtful product experiences.',
+      'I’m Rishika Popli, an AIFT student at Chitkara University, interested in artificial intelligence, technology, business and the ideas shaping our world.',
+      'I enjoy understanding how things work, experimenting with unfamiliar technologies and exploring how an idea can turn into something tangible. I’m particularly interested in the intersection of technology and business — how products are conceived, how businesses grow, and how seemingly small ideas can create meaningful impact.',
     ],
-    ['I enjoy learning by building, exploring unfamiliar technologies and constantly challenging myself to think beyond the obvious.'],
-  ],
-  marks: [
-    { words: 'UPES', pen: 'ring' },
-    { words: 'product building', pen: 'line' },
-    { words: 'hackathons', pen: 'ring' },
-    { words: 'learning by building', pen: 'line' },
+    [
+      'Outside technology, I’m curious about world affairs, psychology, human behaviour and the many ways people see the world. I love learning about different cultures, discovering unfamiliar places and understanding perspectives shaped by experiences different from my own.',
+      'I’m still discovering where my interests will take me. I enjoy exploring different fields, asking questions, understanding new perspectives and staying open to experiences that challenge the way I think.',
+    ],
   ],
 
-  /** handwritten under the portrait */
-  caption: ['Rishika Popli', 'curious builder'],
-  /** the paper cut-outs round it */
+  /** the round seal, after the stamp you sent */
+  seal: 'Rishika Popli · Computer Science · Building Things · ',
+
+  /** the handwritten caption under the portrait, and the note it tucks away or pulls out */
+  caption: { words: 'curious builder', hint: 'tap for a note' },
+  note: {
+    title: 'A little more about me…',
+    lines: ['Always curious about what’s next.', 'Usually building something.', 'Never short of ideas to experiment with.'],
+  },
+  /** the paper cut-outs round the portrait */
   cutouts: { before: 'It’s', me: 'ME' },
 
   /* your own addresses: LinkedIn as listed on your GitHub profile, and the email your earlier portfolio publishes */
   contacts: [
-    { id: 'linkedin', name: 'LinkedIn', handle: 'linkedin.com/in/rishikapopli', url: 'https://www.linkedin.com/in/rishikapopli' },
+    { id: 'linkedin', name: 'LinkedIn', handle: 'in/rishikapopli', url: 'https://www.linkedin.com/in/rishikapopli' },
     { id: 'email', name: 'Email', handle: 'rishikapopli07@gmail.com', url: 'mailto:rishikapopli07@gmail.com' },
   ],
 

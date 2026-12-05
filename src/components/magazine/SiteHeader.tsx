@@ -2,8 +2,9 @@ import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import MagazineHeader from './MagazineHeader';
 
-/** Routes that bring their own independent navigation and must NOT get the site header. */
-const ROUTES_WITHOUT_SITE_HEADER = ['/oddments'];
+/** Routes that bring their own independent navigation and must NOT get the site header:
+ *  Oddments, and the full-screen case studies with their own close control. */
+const ROUTES_WITHOUT_SITE_HEADER = ['/oddments', '/projects/'];
 
 /**
  * The one persistent site header: the homepage's wordmark, links and theme switch,

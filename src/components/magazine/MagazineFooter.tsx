@@ -5,7 +5,7 @@ import { toChapter } from './coverLinks';
 export default function MagazineFooter() {
   return (
     <footer className="mf">
-      <Link to="/projects" className="mono mf__cue" data-intro="footer" onClick={toChapter('/projects')}>
+      <Link to="/about" className="mono mf__cue" data-intro="footer" onClick={toChapter('/about')}>
         {COVER_COPY.footerCue} <i aria-hidden="true">↓</i>
       </Link>
       <span className="mono mf__right" data-intro="footer">{COVER_COPY.footerRight}</span>

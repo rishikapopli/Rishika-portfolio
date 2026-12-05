@@ -5,9 +5,7 @@ import Showcase from './Showcase';
 import Folio from '../magazine/Folio';
 import { useProjectsMotion } from './useProjectsMotion';
 import { CATEGORIES, GITHUB, PROJECTS, PROJECTS_INTRO, type Category } from '../../data/projects';
-import { ABOUT } from '../../data/about';
 import { homeReturn } from '../../hooks/homeReturn';
-import { scrollToSection } from '../../hooks/scrollToSection';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
 import '../../styles/publication.css';
 import '../../styles/projects.css';
@@ -18,8 +16,8 @@ const FILTERS: Sift[] = ['All', ...CATEGORIES.filter((c) => inCategory(c).length
 const stacked = () => window.matchMedia('(max-width: 900px)').matches;
 
 /**
- * Chapter 02 of the continuous scroll: a mosaic of the work beside the one being shown.
- * Pressing a piece puts it on the showcase; the showcase holds the ways further in.
+ * Chapter 03 of the continuous scroll: a mosaic of the work beside the one being shown.
+ * Resting on a piece (or pressing it) puts it on the showcase, which holds the ways further in.
  */
 export default function ProjectsSection() {
   const root = useRef<HTMLElement>(null);
@@ -57,7 +55,7 @@ export default function ProjectsSection() {
     <section id="projects" className="pj pub" ref={root} aria-labelledby="pj-title">
       <div className="pj-main">
         <header className="pj-open">
-          <Folio className="pj-chapter" label="Chapter 02 · Selected work" page="Page 02" data-hang />
+          <Folio className="pj-chapter" label="Chapter 03 · Selected work" page="Page 03" data-hang />
           <h2 id="pj-title" className="pj-title" tabIndex={-1} data-focus data-hang>
             <b>Ideas</b> <span>into</span> <em>things.</em>
           </h2>
@@ -77,7 +75,7 @@ export default function ProjectsSection() {
         <div className="pm-spread">
           <div className="pm-wall" ref={wall}>
             <ul className="pm-mosaic" data-count={list.length <= 4 || list.length === 7 ? list.length : 'many'} key={filter}>
-              {list.map((p, i) => <Tile key={p.slug} project={p} place={i} on={p.slug === shown.slug} onChoose={() => choose(p.slug)} />)}
+              {list.map((p, i) => <Tile key={p.slug} project={p} place={i} on={p.slug === shown.slug} onShow={() => setChosen(p.slug)} onChoose={() => choose(p.slug)} />)}
             </ul>
           </div>
           <div id="pm-showcase" className="pm-show" ref={show}>
@@ -92,11 +90,6 @@ export default function ProjectsSection() {
             />
           </div>
         </div>
-
-        <a className="pj-next" href="#/" onClick={(e) => { e.preventDefault(); scrollToSection('about'); }}>
-          <span className="mono">{ABOUT.label}</span>
-          <span className="pj-next__line">{ABOUT.subtitle} <i aria-hidden="true">↓</i></span>
-        </a>
       </div>
     </section>
   );

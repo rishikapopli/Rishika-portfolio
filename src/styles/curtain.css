@@ -1,0 +1,24 @@
+/* the passage between the homepage and a chapter: two colours close like covers, meeting
+   where the chapter's own colours meet */
+.curtain { position: fixed; inset: 0; z-index: 2000; overflow: hidden; --top: color-mix(in srgb, var(--cv) 58%, #FFFCF8); --low: var(--cd); --top-ink: var(--cd); --low-ink: var(--cv); }
+:root[data-theme='dark'] .curtain { --top: color-mix(in srgb, var(--cd) 44%, #151017); --low: var(--cv); --top-ink: var(--cv); --low-ink: var(--cd); }
+.curtain__half { position: absolute; inset: 0 0 38%; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 22px; background: var(--top); color: var(--top-ink); }
+.curtain__half--low { inset: 62% 0 0; align-items: flex-start; padding: 22px 0 0; background: var(--low); color: var(--low-ink); }
+.curtain__half p { margin: 0; font: 400 10.5px/1.4 var(--m-mono); letter-spacing: 0.26em; text-transform: uppercase; }
+.curtain--close .curtain__half { animation: curtain-down 0.68s cubic-bezier(0.72, 0, 0.2, 1) both; }
+.curtain--close .curtain__half--low { animation-name: curtain-up; }
+.curtain--close p { animation: curtain-word 0.4s ease 0.4s both; }
+.curtain--still .curtain__half, .curtain--still p { animation: none; }
+/* into a chapter: the covers simply dissolve into the identical colours beneath them */
+.curtain--open { pointer-events: none; }
+.curtain--open.curtain--enter { animation: curtain-fade 0.62s ease both; }
+/* back to the homepage: they part */
+.curtain--open.curtain--leave .curtain__half { animation: curtain-part-up 0.8s cubic-bezier(0.74, 0, 0.18, 1) both; }
+.curtain--open.curtain--leave .curtain__half--low { animation-name: curtain-part-down; }
+.curtain--open p { animation: curtain-fade 0.25s ease both; }
+@keyframes curtain-down { from { translate: 0 -101%; } }
+@keyframes curtain-up { from { translate: 0 101%; } }
+@keyframes curtain-part-up { to { translate: 0 -101%; } }
+@keyframes curtain-part-down { to { translate: 0 101%; } }
+@keyframes curtain-word { from { opacity: 0; } }
+@keyframes curtain-fade { to { opacity: 0; } }

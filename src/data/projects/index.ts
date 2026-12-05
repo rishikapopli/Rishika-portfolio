@@ -24,7 +24,6 @@ export const PROJECTS: Project[] = [oraya, jurisai, hireflow, campusride, career
 export const GITHUB = 'https://github.com/rishikapopli';
 
 /** the cover shows these two lines on the way into this chapter */
-export const PROJECTS_BRIDGE = { label: 'Chapter 02 · Selected work', line: 'Seven projects.' };
 
 export const PROJECTS_INTRO =
   'A collection of experiments, products and ideas brought to life through code, curiosity and collaboration.';
