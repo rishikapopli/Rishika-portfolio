@@ -29,9 +29,9 @@
   opacity: var(--m-light-layer);
   transition: opacity var(--m-theme-t) ease;
   background:
-    radial-gradient(62% 58% at 90% 10%, rgba(241, 229, 230, 0.85), transparent 72%),
-    radial-gradient(55% 52% at 4% 94%, rgba(232, 224, 235, 0.6), transparent 74%),
-    radial-gradient(70% 40% at 46% 100%, rgba(242, 235, 225, 0.9), transparent 80%);
+    radial-gradient(62% 58% at 90% 10%, rgba(241, 223, 226, 0.75), transparent 72%),
+    radial-gradient(55% 52% at 4% 94%, rgba(228, 218, 236, 0.55), transparent 74%),
+    radial-gradient(70% 40% at 46% 100%, rgba(239, 232, 223, 0.9), transparent 80%);
 }
 .mag-bg__layer--dark {
   /* outer margin: solid charcoal-plum, no pattern */

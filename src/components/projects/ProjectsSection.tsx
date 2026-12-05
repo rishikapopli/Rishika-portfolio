@@ -1,97 +1,96 @@
-import { useRef, useState, type KeyboardEvent } from 'react';
-import Index from './Index';
-import Stage from './Stage';
+import { useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
+import Tile from './Tile';
+import Showcase from './Showcase';
+import Folio from '../magazine/Folio';
 import { useProjectsMotion } from './useProjectsMotion';
-import { GITHUB, PROJECTS, PROJECTS_INTRO, type Field, type Project } from '../../data/projects';
+import { CATEGORIES, GITHUB, PROJECTS, PROJECTS_INTRO, type Category } from '../../data/projects';
 import { ABOUT } from '../../data/about';
+import { homeReturn } from '../../hooks/homeReturn';
 import { scrollToSection } from '../../hooks/scrollToSection';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
+import '../../styles/publication.css';
 import '../../styles/projects.css';
 
-type Sift = Field | 'All';
-const FIELDS: Sift[] = ['All', ...new Set(PROJECTS.flatMap((p) => p.fields))];
-const inField = (f: Sift) => PROJECTS.filter((p) => f === 'All' || p.fields.includes(f));
-const numberOf = (p: Project) => PROJECTS.indexOf(p) + 1;
+type Sift = Category | 'All';
+const inCategory = (c: Sift) => PROJECTS.filter((p) => c === 'All' || p.categories.includes(c));
+const FILTERS: Sift[] = ['All', ...CATEGORIES.filter((c) => inCategory(c).length)];
+const stacked = () => window.matchMedia('(max-width: 900px)').matches;
 
-/** Chapter 02 of the continuous scroll: every project, shown on one stage. */
+/**
+ * Chapter 02 of the continuous scroll: a mosaic of the work beside the one being shown.
+ * Pressing a piece puts it on the showcase; the showcase holds the ways further in.
+ */
 export default function ProjectsSection() {
   const root = useRef<HTMLElement>(null);
-  const theatre = useRef<HTMLDivElement>(null);
+  const wall = useRef<HTMLDivElement>(null);
+  const show = useRef<HTMLDivElement>(null);
   const reduced = useReducedMotion();
-  const [field, setField] = useState<Sift>('All');
-  const [chosen, setChosen] = useState(PROJECTS[0].slug);
-  const [tab, setTab] = useState(0);
+  const { state } = useLocation();
+  const [filter, setFilter] = useState<Sift>(() => (FILTERS.includes(homeReturn.filter as Sift) ? (homeReturn.filter as Sift) : 'All'));
+  const [chosen, setChosen] = useState(() => (state as { returnTo?: string } | null)?.returnTo ?? homeReturn.slug);
   useProjectsMotion(root, reduced);
 
-  const list = inField(field);
-  const project = list.find((p) => p.slug === chosen) ?? list[0];
-  const at = list.indexOf(project);
-  const neighbour = (by: number) => list[(at + by + list.length) % list.length];
+  const list = inCategory(filter);
+  const shown = list.find((p) => p.slug === chosen) ?? list[0];
+  const sift = (f: Sift) => {
+    homeReturn.filter = f;
+    setFilter(f);
+  };
 
-  /** puts a project on the stage and, if the stage is out of sight, walks down to it */
-  const choose = (slug: string, bring: boolean) => {
+  /** scrolls so that an element sits just under the header */
+  const bring = (el: HTMLElement | null) => {
+    if (!el) return;
+    const header = document.querySelector('.site-header')?.getBoundingClientRect().bottom ?? 0;
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - header - 8, behavior: reduced ? 'instant' : 'smooth' });
+  };
+  const choose = (slug: string) => {
     setChosen(slug);
-    if (!bring) return;
-    requestAnimationFrame(() => {
-      const el = theatre.current;
-      if (!el) return;
-      const header = document.querySelector('.site-header')?.getBoundingClientRect().bottom ?? 0;
-      const top = el.getBoundingClientRect().top;
-      if (top > window.innerHeight * 0.45 || top < header - 4) {
-        window.scrollTo({ top: top + window.scrollY - header, behavior: reduced ? 'instant' : 'smooth' });
-      }
+    // on a narrow page the showcase sits below the mosaic, so walk down to it
+    if (stacked()) requestAnimationFrame(() => {
+      show.current?.querySelector<HTMLElement>('#ps-name')?.focus({ preventScroll: true });
+      bring(show.current);
     });
   };
 
-  const sift = (f: Sift) => {
-    setField(f);
-    const next = inField(f);
-    if (!next.some((p) => p.slug === chosen)) setChosen(next[0].slug);
-  };
-
-  const keys = (e: KeyboardEvent) => {
-    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-    e.preventDefault();
-    choose(neighbour(e.key === 'ArrowRight' ? 1 : -1).slug, false);
-  };
-
   return (
-    <section id="projects" className="pj" ref={root} aria-labelledby="pj-title">
+    <section id="projects" className="pj pub" ref={root} aria-labelledby="pj-title">
       <div className="pj-main">
-        <p className="mono pj-folio" aria-hidden="true"><span>Portfolio · Computer science &amp; AI</span><span>Page <b>02</b></span></p>
-
-        <header className="pj-opening">
-          <p className="mono pj-label" data-hang>Chapter 02 · Selected work · {PROJECTS.length} projects</p>
-          <h2 id="pj-title" className="pj-title" tabIndex={-1} data-focus>
-            <span><span data-title>The things</span></span>{' '}
-            <span><span data-title><em>I’ve built</em></span></span>
+        <header className="pj-open">
+          <Folio className="pj-chapter" label="Chapter 02 · Selected work" page="Page 02" data-hang />
+          <h2 id="pj-title" className="pj-title" tabIndex={-1} data-focus data-hang>
+            <b>Ideas</b> <span>into</span> <em>things.</em>
           </h2>
           <p className="pj-intro" data-hang>{PROJECTS_INTRO}</p>
         </header>
 
-        <div className="pj-sift" role="group" aria-label="Show projects by field" data-hang>
-          {FIELDS.map((f) => (
-            <button key={f} type="button" className="mono" aria-pressed={field === f} onClick={() => sift(f)}>
-              {f} <sup>{inField(f).length}</sup>
+        <div className="pj-sift" role="group" aria-label="Show projects by category" data-hang>
+          {FILTERS.map((f) => (
+            <button key={f} type="button" aria-pressed={filter === f} onClick={() => sift(f)}>
+              <span>{f}</span><sup className="mono">{inCategory(f).length}</sup>
             </button>
           ))}
-          <a className="mono" href={GITHUB} target="_blank" rel="noreferrer">All on GitHub ↗</a>
+          <a className="mono" href={GITHUB} target="_blank" rel="noreferrer">GitHub ↗</a>
         </div>
+        <p className="pj-sr" aria-live="polite">{list.length} projects in the mosaic. Showing {shown.name}.</p>
 
-        <div data-hang>
-          <Index key={field} list={list} numberOf={numberOf} chosen={project.slug} onChoose={(slug) => choose(slug, true)} />
-        </div>
-
-        {/* arrow keys walk the stage while focus is anywhere on it */}
-        <div id="pj-theatre" className="pj-theatre" ref={theatre} onKeyDown={keys}>
-          <Stage key={project.slug} project={project} number={numberOf(project)} total={PROJECTS.length} tab={tab} onTab={setTab} />
-
-          {list.length > 1 && (
-            <nav className="pj-turn" aria-label="Other projects">
-              <button type="button" onClick={() => choose(neighbour(-1).slug, true)}><span className="mono">← Previous</span>{neighbour(-1).name}</button>
-              <button type="button" onClick={() => choose(neighbour(1).slug, true)}><span className="mono">Next →</span>{neighbour(1).name}</button>
-            </nav>
-          )}
+        <div className="pm-spread">
+          <div className="pm-wall" ref={wall}>
+            <ul className="pm-mosaic" data-count={list.length <= 4 || list.length === 7 ? list.length : 'many'} key={filter}>
+              {list.map((p, i) => <Tile key={p.slug} project={p} place={i} on={p.slug === shown.slug} onChoose={() => choose(p.slug)} />)}
+            </ul>
+          </div>
+          <div id="pm-showcase" className="pm-show" ref={show}>
+            <Showcase
+              key={shown.slug}
+              project={shown}
+              onRead={() => { homeReturn.y = window.scrollY; homeReturn.slug = shown.slug; }}
+              onBack={() => {
+                wall.current?.querySelector<HTMLElement>(`[data-project="${shown.slug}"]`)?.focus({ preventScroll: true });
+                bring(wall.current);
+              }}
+            />
+          </div>
         </div>
 
         <a className="pj-next" href="#/" onClick={(e) => { e.preventDefault(); scrollToSection('about'); }}>

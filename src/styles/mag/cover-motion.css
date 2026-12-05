@@ -158,15 +158,15 @@
   z-index: 5;
   opacity: 0;
   pointer-events: none;
-  /* the photograph softens into the warm cream of the next page */
+  /* the photograph softens into the ivory of the next page */
   background:
-    radial-gradient(58% 30% at 50% 36%, rgba(246, 238, 231, 0.8), transparent 100%),
-    linear-gradient(180deg, rgba(246, 238, 231, 0.14) 0%, rgba(233, 216, 206, 0.52) 40%, rgba(246, 238, 231, 0.66) 100%);
+    radial-gradient(58% 30% at 50% 36%, rgba(245, 240, 233, 0.82), transparent 100%),
+    linear-gradient(180deg, rgba(245, 240, 233, 0.16) 0%, rgba(228, 218, 236, 0.55) 40%, rgba(245, 240, 233, 0.7) 100%);
 }
 :root[data-theme='dark'] .cv-track[data-cine] .cv-veil {
   background:
-    radial-gradient(58% 30% at 50% 36%, rgba(41, 32, 32, 0.72), transparent 100%),
-    linear-gradient(180deg, rgba(41, 32, 32, 0.26), rgba(41, 32, 32, 0.7) 45%, rgba(41, 32, 32, 0.84));
+    radial-gradient(58% 30% at 50% 36%, rgba(33, 25, 33, 0.72), transparent 100%),
+    linear-gradient(180deg, rgba(33, 25, 33, 0.26), rgba(33, 25, 33, 0.7) 45%, rgba(33, 25, 33, 0.84));
 }
 .cv-track[data-cine] .cv-bridge {
   display: block;

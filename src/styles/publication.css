@@ -1,0 +1,29 @@
+/* ═══════════════════════════════════════════════════════════════
+   PROJECTS AND CASE STUDIES — the names these pages use for the
+   shared system's colours (styles/mag/system.css), and each
+   project's treatment drawn from them.
+   ═══════════════════════════════════════════════════════════════ */
+.pub {
+  --e-ground: var(--ds-ground); --e-surface: var(--ds-paper); --e-ink: var(--ds-ink); --e-soft: var(--ds-soft); --e-wash: var(--ds-deep);
+  --e-lilac: var(--ds-lavender); --e-blush: var(--ds-blush); --e-butter: var(--ds-butter);
+  --e-blue: var(--ds-accent); --e-blue-deep: #4C3560; --e-accent: var(--ds-accent);
+  --e-mint: var(--ds-lavender-tint); --e-coral: var(--ds-blush-tint); --e-ice: var(--ds-deep);
+  --e-rule: var(--ds-rule); --e-strong: var(--ds-rule-strong); --e-band-ink: var(--ds-ink);
+  color: var(--e-ink); background: var(--e-ground); font-family: var(--m-sans);
+}
+/* each project's treatment: a ground, the type on it, and a small accent */
+.pub .tone-blue, .pub .tone-mint, .pub .tone-coral, .pub .tone-ice, .pub .tone-butter, .pub .tone-paper { --t-ink: var(--ds-ink); --t-soft: var(--ds-ink); --t-mark: var(--ds-accent); --t-line: var(--ds-rule); }
+.pub .tone-blue { --t-bg: var(--ds-lavender-tint); }
+.pub .tone-mint { --t-bg: var(--ds-blush-tint); }
+.pub .tone-coral { --t-bg: var(--ds-blush); }
+.pub .tone-butter { --t-bg: var(--ds-butter-tint); }
+.pub .tone-ice { --t-bg: var(--ds-deep); }
+.pub .tone-paper { --t-bg: var(--ds-paper); }
+.pub .tone-navy { --t-bg: #261B2B; --t-ink: #F5F0E9; --t-soft: rgba(245, 240, 233, 0.84); --t-mark: #EBD77D; --t-line: rgba(245, 240, 233, 0.24); }
+
+.pub h1, .pub h2, .pub h3, .pub h4, .pub p, .pub figure, .pub dl, .pub dd, .pub pre { margin: 0; }
+.pub ol, .pub ul { margin: 0; padding: 0; list-style: none; }
+.pub button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.pub em { font-family: var(--m-display); font-style: italic; font-weight: 400; }
+.pub *:focus-visible { outline: 2px solid var(--e-blue); outline-offset: 3px; }
+.pj-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

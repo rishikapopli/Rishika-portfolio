@@ -1,0 +1,58 @@
+/* ══════════════════════════════════════════════
+   MAGAZINE · THE SHARED SYSTEM
+   One publication: warm ivory, deep plum, soft lavender, dusty
+   blush and butter. Chapters take their colours, heading scale,
+   rules and running heads from here. Ground and ink follow the
+   theme, so the evening edition stays in step.
+   ══════════════════════════════════════════════ */
+:root {
+  --ds-ground: var(--m-bg);
+  --ds-ink: var(--m-ink);
+  --ds-soft: #695A6E;
+  --ds-accent: #6C4B88;            /* the lavender, deepened enough to read as small type */
+  --ds-paper: #FCF9F4;
+  --ds-deep: #EBE3D9;              /* a shade under the ivory, for recesses */
+  --ds-lavender: #B9A1D8;
+  --ds-lavender-tint: #E4DAEC;
+  --ds-blush: #E9C9D2;
+  --ds-blush-tint: #F1DFE2;
+  --ds-butter: #EBD77D;
+  --ds-butter-tint: #F3EABC;
+  --ds-rule: rgba(38, 27, 43, 0.18);
+  --ds-rule-strong: rgba(38, 27, 43, 0.68);
+  --ds-title: clamp(2.8rem, min(5.9vw, 10.8svh), 5.6rem);   /* one size for every chapter title */
+  --ds-pad: calc(var(--m-frame-inset) + var(--m-gutter));
+  --ds-chapter-top: clamp(28px, 3.8vw, 56px);
+  --ds-hover: 0.45s var(--m-ease);
+}
+:root[data-theme='dark'] {
+  --ds-soft: #BFAEC4;
+  --ds-accent: #D5BFEC;
+  --ds-paper: #2F232F;
+  --ds-deep: #2A1F2B;
+  --ds-lavender: #6F5791;
+  --ds-lavender-tint: #3A2D48;
+  --ds-blush: #714858;
+  --ds-blush-tint: #432F39;
+  --ds-butter: #8D7B35;
+  --ds-butter-tint: #4B4129;
+  --ds-rule: rgba(233, 220, 203, 0.2);
+  --ds-rule-strong: rgba(233, 220, 203, 0.66);
+}
+
+@media (max-width: 900px) {
+  :root { --ds-title: clamp(2.8rem, 12.4vw, 5.2rem); }
+}
+
+/* the running head at the top of a chapter: label, rule, page number */
+.ds-folio { display: flex; align-items: center; gap: 18px; margin: 0; color: var(--ds-soft); }
+.ds-folio span { white-space: nowrap; }
+.ds-folio i { flex: 1; min-width: 12px; height: 1px; background: var(--ds-rule); }
+@media (max-width: 480px) { .ds-folio.mono { gap: 10px; font-size: 9.5px; letter-spacing: 0.12em; } }
+
+/* a chapter's title: high-contrast serif, one phrase in italic over a butter stroke */
+.ds-title { margin: 0; font-family: var(--m-display); font-size: var(--ds-title); font-weight: 500; line-height: 0.98; letter-spacing: -0.04em; color: var(--ds-ink); }
+.ds-title em, .ds-title mark {
+  padding: 0 0.04em; font-style: italic; font-weight: 400; color: var(--ds-accent);
+  background: linear-gradient(var(--ds-butter), var(--ds-butter)) 0 80% / 100% 0.17em no-repeat;
+}

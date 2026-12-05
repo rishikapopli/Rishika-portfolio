@@ -7,7 +7,6 @@ export default function AboutPolaroid() {
     <figure className="ap-polaroid">
       <div className="ap-polaroid__paper">
         <span className="tape ap-polaroid__tape" aria-hidden="true" />
-        <span className="tape tape--butter ap-polaroid__tape ap-polaroid__tape--corner" aria-hidden="true" />
         <div className="ap-polaroid__img">
           <div className="ap-polaroid__mask" data-mask>
             <img src={p.src} srcSet={p.srcSet} sizes="(min-width:900px) 34vw, 78vw" alt={p.alt} width={749} height={800} />

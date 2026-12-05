@@ -1,0 +1,76 @@
+import { file, repo, shot, type Project } from './types';
+
+export const careermate: Project = {
+  slug: 'careermate',
+  name: 'CareerMate',
+  kind: 'Interview preparation',
+  year: '2026',
+  categories: ['Frontend', 'Team Builds'],
+  projectType: 'Collaborative front-end application',
+  tagline: 'Prepare smarter. Interview better.',
+  summary: 'An interview preparation web app that gathers practice areas, mock interview setup and progress into one dashboard.',
+  blurb: 'Practice areas, mock interview setup and progress, gathered into one dashboard.',
+  tags: ['React', 'Framer Motion', 'Chart.js'],
+  tone: 'ice',
+  status: 'A deployed front-end build: practice data ships with the app, and live résumé analysis is not yet connected.',
+  repos: [{ label: 'CareerMate', url: repo('CareerMate') }],
+  live: 'https://career-mate-lovat.vercel.app',
+  docs: [],
+  problem: {
+    lead: 'Interview preparation is scattered across too many places.',
+    body: ['The product describes itself as helping you practise, evaluate, improve and track interview readiness in one platform.'],
+    who: '[Name who you built this for, for example students preparing for placements]',
+    gaps: '[Describe what existing preparation resources miss]',
+  },
+  why: '[Say why your team started CareerMate]',
+  research: { known: [], supply: '[Describe how the team chose the practice areas and the dashboard layout]' },
+  solution: {
+    vision: 'One dashboard for technical practice, HR rounds, mock interviews and progress.',
+    how: [
+      'A visitor signs up or logs in, which opens a protected dashboard.',
+      'Practice areas cover data structures and algorithms, Java, React and HR questions.',
+      'A mock interview is set up by role, difficulty, type and duration.',
+      'Progress, quizzes and a leaderboard are shown from data bundled with the app.',
+    ],
+    distinct: [{ title: 'Built to be connected', text: 'Screens read through service modules, so bundled data can later be swapped for a real API.' }],
+  },
+  features: [
+    { title: 'Practice areas', text: 'DSA, Java, React and HR pages.' },
+    { title: 'Mock interview setup', text: 'Role, difficulty, type and duration.' },
+    { title: 'Quizzes and progress', text: 'Quiz cards, skill breakdowns, strong and weak areas, and a timeline.' },
+    { title: 'Accounts', text: 'Sign-up and login with protected routes, kept in the browser.' },
+    { title: 'Light and dark themes', text: 'Remembered per visitor.' },
+    { title: 'Demonstration subscription', text: 'A pro-feature gate and upgrade screen in demo mode.' },
+  ],
+  architecture: {
+    intro: 'A single-page React application with no backend of its own. Pages ask service modules for data; the services read bundled files and browser storage.',
+    tiers: [
+      { label: 'Pages', nodes: [{ name: 'Public pages', detail: 'Landing, login, sign-up' }, { name: 'Protected dashboard', detail: 'Practice, interview, quizzes, résumé, progress, leaderboard, settings' }], via: 'Auth context and route guard' },
+      { label: 'Services', nodes: [{ name: 'Content services', detail: 'DSA, Java, React, HR, interview, quiz, progress' }, { name: 'Auth and subscription' }, { name: 'Résumé service', detail: 'Placeholder, not connected' }], via: 'Reads' },
+      { label: 'Data', nodes: [{ name: 'Bundled data files' }, { name: 'Browser localStorage', detail: 'Users, session, theme, plan' }] },
+    ],
+    flows: [{ title: 'Opening the dashboard', steps: ['Sign up or log in', 'Auth context holds the user', 'Route guard admits or redirects', 'Page calls its service', 'Render bundled data'] }],
+  },
+  stack: [
+    { role: 'Frontend', items: 'React 19, Vite, React Router 7, Framer Motion, Chart.js, Phosphor Icons' },
+    { role: 'Backend', items: 'None in this build' },
+    { role: 'Data', items: 'Bundled JavaScript data and browser localStorage' },
+    { role: 'Deployment', items: 'Vercel' },
+    { role: 'Development', items: 'ESLint' },
+  ],
+  role: {
+    summary: 'A shared repository with other contributors. I made the initial commit of the application, and later added the interview and HR-interview data services.',
+    points: ['I also committed later fixes.'],
+    supply: '[Add which screens and features were yours, and what teammates built]',
+  },
+  challenges: {
+    items: [{ title: 'Screens before a server', challenge: 'The interface was built while the data and AI services were not there.', approach: 'A service layer stands between pages and data, and the résumé service returns an explicit “not connected” result.' }],
+    supply: '[In your words: what was hard about building this together]',
+  },
+  outcomes: {
+    verified: ['Deployed on Vercel; the address responded when checked in December 2026.'],
+    supply: ['[Add any hackathon, award or feedback, if any]'],
+  },
+  learnings: '[What building CareerMate together taught you]',
+  shots: [shot('careermate-home', 1600, 1000, 'Landing', 'CareerMate landing page: “Prepare smarter. Interview better.”')],
+};

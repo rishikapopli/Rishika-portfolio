@@ -6,14 +6,14 @@
 
 :root {
   /* light palette */
-  --m-ivory: #f7f2e9;
-  --m-lavender-pale: #e8e0eb;
-  --m-blush-soft: #f1e5e6;
-  --m-ivory-2: #f2ebe1;
-  --m-cream: #f8f4ec;
+  --m-ivory: #f5f0e9;
+  --m-lavender-pale: #e4daec;
+  --m-blush-soft: #f1dfe2;
+  --m-ivory-2: #efe8df;
+  --m-cream: #f8f4ee;
   --m-gold-antique: #b99b69;
-  --m-plum: #291d29;
-  --m-butter: #f1d77b;
+  --m-plum: #261b2b;
+  --m-butter: #ebd77d;
 
   /* dark palette */
   --m-charcoal: #211921;

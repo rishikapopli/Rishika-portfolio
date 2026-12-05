@@ -5,8 +5,8 @@ import { ABOUT } from '../../data/about';
 const flower = (name: string) => `/images/collage/flower-${name}.webp`;
 
 /**
- * The left page: the signed portrait on lavender paper, a postcard behind it, two pressed
- * flowers and a greeting.
+ * The left page: the signed portrait on lavender paper, a postcard behind it, one pressed
+ * flower and a greeting.
  * The jobs of each layer are on separate elements so they never fight: [data-depth] follows
  * the pointer, [data-pop] and [data-layer] arrive, [data-parallax] drifts as the page scrolls.
  */
@@ -26,10 +26,6 @@ export default function AboutVisual({ reduced }: { reduced: boolean }) {
             <AboutPostcard reduced={reduced} />
           </div>
         </div>
-
-        <span className="ap-bloom ap-bloom--hydrangea" data-depth="14" aria-hidden="true">
-          <span data-pop="0.7"><img data-parallax="18" data-turn="16" src={flower('hydrangea')} alt="" width={220} height={207} /></span>
-        </span>
 
         <div className="ap-portrait" data-depth="4">
           <div data-photo>

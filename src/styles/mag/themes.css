@@ -9,18 +9,18 @@
 :root[data-theme='light'] {
   --m-bg: var(--m-ivory);
   --m-ink: var(--m-plum);
-  --m-ink-soft: rgba(41, 29, 41, 0.68);
-  --m-rule: rgba(41, 29, 41, 0.32);
-  --m-rule-faint: rgba(41, 29, 41, 0.13);
+  --m-ink-soft: rgba(38, 27, 43, 0.7);
+  --m-rule: rgba(38, 27, 43, 0.3);
+  --m-rule-faint: rgba(38, 27, 43, 0.14);
   --m-accent: var(--m-gold-antique);
-  --m-paper: #fbf6ea;
+  --m-paper: #fcf9f4;
   --m-paper-edge: #e9dfcb;
   --m-photo-shadow: 36, 22, 40;
   --m-shadow-a: 0.22;
   --m-grain-opacity: 0.09;
   --m-grain-blend: multiply;
-  --m-tape: 197, 178, 222;
-  --m-tape-2: 226, 205, 160;
+  --m-tape: 185, 161, 216;
+  --m-tape-2: 228, 208, 150;
   --m-photo-filter: none;
   --m-light-layer: 1;
   --m-dark-layer: 0;

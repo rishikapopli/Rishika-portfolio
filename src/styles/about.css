@@ -7,21 +7,14 @@
    GSAP never touches (it moves wrappers above them).
    ═══════════════════════════════════════════════════════════════ */
 .ap {
-  --ap-ivory: #F8F3ED; --ap-ink: #291D2B; --ap-soft: #6F5B72; --ap-accent: #6F4F76;
-  --ap-butter: #F2DE91; --ap-butter-soft: #F8EDBE; --ap-rule: rgba(41, 29, 43, 0.28); --ap-faint: rgba(41, 29, 43, 0.12);
-  --ap-paper: #FCF8F0; --ap-blush: #F1DDE5; --ap-blush-deep: #E9C6D3; --ap-lav: #DCCDE8; --ap-lav-deep: #A995C8;
+  /* this page's names for the shared system's colours (styles/mag/system.css) */
+  --ap-ivory: var(--ds-ground); --ap-ink: var(--ds-ink); --ap-soft: var(--ds-soft); --ap-accent: var(--ds-accent);
+  --ap-butter: var(--ds-butter); --ap-butter-soft: var(--ds-butter-tint); --ap-rule: var(--ds-rule); --ap-faint: var(--ds-rule);
+  --ap-paper: var(--ds-paper); --ap-blush: var(--ds-blush-tint); --ap-blush-deep: var(--ds-blush); --ap-lav: var(--ds-lavender-tint); --ap-lav-deep: var(--ds-lavender);
   /* paper fibre, drawn once and tiled */
   --ap-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .4 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
-  --m-tape: 202, 181, 222;
   position: relative; z-index: 4; overflow: hidden; color: var(--ap-ink);
   border-top: 1px solid var(--ap-rule); background: var(--ap-grain), var(--ap-ivory);
-}
-/* the site's existing evening theme */
-:root[data-theme='dark'] .ap {
-  --ap-ivory: #241A27; --ap-ink: #F0E4D6; --ap-soft: #BCA9C6; --ap-accent: #E4B8C4;
-  --ap-butter: #9A8340; --ap-butter-soft: #5C5034; --ap-rule: rgba(233, 220, 203, 0.26); --ap-faint: rgba(233, 220, 203, 0.12);
-  --ap-paper: #312433; --ap-blush: #35222F; --ap-blush-deep: #5A3949; --ap-lav: #43355A; --ap-lav-deep: #A995C8;
-  --m-tape: 169, 149, 200;
 }
 
 .ap-page {
@@ -36,7 +29,7 @@
 .ap-stage { position: absolute; inset: 0; --w: min(74cqw, 61cqh); --x: calc(50cqw - var(--w) / 2 + 1cqw); --y: max(13cqh, calc((100cqh - var(--w) * 1.38) * 0.54)); }
 .ap-stage > * { position: absolute; }
 
-.ap-sheet { position: absolute; top: 0; bottom: 0; left: -50vw; right: 4cqw; background: var(--ap-grain), var(--ap-blush);
+.ap-sheet { position: absolute; top: 0; bottom: 0; left: -50vw; right: 4cqw; background: var(--ap-grain), var(--ds-deep);
   clip-path: polygon(0 0, 99% 0, 97.9% 7%, 99.4% 13%, 98.2% 22%, 99.7% 31%, 98.4% 39%, 99.2% 48%, 97.8% 56%, 99.5% 65%, 98.3% 73%, 99.6% 82%, 98% 90%, 99.1% 100%, 0 100%); }
 .ap-layer > span, .ap-layer i { display: block; width: 100%; height: 100%; }
 .ap-layer--lav { left: calc(var(--x) + var(--w) * 0.08); top: calc(var(--y) + var(--w) * 0.06); width: var(--w); height: calc(var(--w) * 1.22); }
@@ -45,8 +38,6 @@
 .ap-bloom { pointer-events: none; }
 .ap-bloom > span, .ap-bloom img { display: block; width: 100%; height: auto; }
 .ap-bloom img { filter: drop-shadow(3px 8px 7px rgba(var(--m-photo-shadow), 0.26)); }
-.ap-bloom--hydrangea { left: calc(var(--x) - var(--w) * 0.17); top: calc(var(--y) - var(--w) * 0.04); width: calc(var(--w) * 0.33); }
-.ap-bloom--hydrangea > span { rotate: -18deg; }
 .ap-bloom--lavender { z-index: 4; left: calc(var(--x) - var(--w) * 0.08); top: calc(var(--y) + var(--w) * 1.1); width: calc(var(--w) * 0.27); }
 .ap-bloom--lavender > span { rotate: -14deg; }
 
@@ -87,19 +78,17 @@
 .ap-profile { position: relative; z-index: 2; isolation: isolate; container: profile / inline-size; display: flex; flex-direction: column; justify-content: center; min-width: 0;
   padding: clamp(16px, 2.2svh, 32px) calc(var(--m-frame-inset) + var(--m-gutter)) clamp(16px, 2.2svh, 32px) clamp(18px, 2.6vw, 48px); }
 
-.ap-folio { display: flex; align-items: center; gap: 18px; margin: 0; color: var(--ap-soft); }
-.ap-folio i { flex: 1; height: 1px; background: var(--ap-rule); }
 
 /* ── the heading ── */
 .ap .ap-title:focus-visible { outline: none; }
-.ap-title { margin: clamp(8px, 1.8svh, 24px) 0 0; font: 500 clamp(2.8rem, min(11.3cqw, 12.4svh), 6.8rem)/0.98 var(--m-display); letter-spacing: -0.04em; }
+/* the shared title size, held to what this narrower page can set in two lines */
+.ap .ap-title { margin: clamp(12px, 2svh, 24px) 0 0; font-size: min(var(--ds-title), 11.3cqw); }
 .ap-line { display: block; white-space: nowrap; }
 .ap-line--second { padding-left: 0.9em; }
 /* each word rises out of its own mask; the padding keeps descenders and italics whole */
 .ap-word { display: inline-block; overflow: hidden; padding: 0.06em 0.07em 0.18em 0.02em; margin: -0.02em -0.05em -0.15em 0; vertical-align: top; }
 .ap-word > span { display: inline-block; }
 .ap-word--marked { padding-right: 0.14em; }
-.ap-title mark { padding: 0 0.04em; font-style: italic; font-weight: 400; color: var(--ap-accent); background: linear-gradient(var(--ap-butter), var(--ap-butter)) 0 80% / 100% 0.17em no-repeat; }
 .ap-intro { margin: clamp(12px, 2.4svh, 30px) 0 0; max-width: 58ch; font-size: clamp(0.98rem, 2.2cqw, 1.18rem); line-height: 1.72; text-wrap: pretty; }
 
 /* ── the little things ── */
@@ -120,18 +109,12 @@
 .ap-art .f-butter { fill: var(--ap-butter); }
 .ap-art .f-paper { fill: var(--ap-paper); }
 .ap-art .a-move { transform-box: fill-box; transform-origin: center; transition: transform 0.6s var(--m-ease); }
-/* six different scraps: a postage stamp, a sticker, an index card, a ticket, a print, a torn leaf */
-.ap-thing--tech .ap-thing__object > span { padding: 13%;
-  -webkit-mask: linear-gradient(#000 0 0) center / calc(100% - 9px) calc(100% - 9px) no-repeat, radial-gradient(circle, #000 4px, transparent 4.6px) center / 12px 12px round;
-  mask: linear-gradient(#000 0 0) center / calc(100% - 9px) calc(100% - 9px) no-repeat, radial-gradient(circle, #000 4px, transparent 4.6px) center / 12px 12px round; }
-.ap-thing--world .ap-thing__object > span { border-radius: 50%; background: var(--ap-grain), var(--ap-blush); }
-.ap-thing--ideas .ap-thing__object > span { background: repeating-linear-gradient(180deg, transparent 0 12px, var(--ap-faint) 12px 13px), var(--ap-paper); }
-.ap-thing--ideas .ap-thing__object::after { content: ''; position: absolute; top: -6%; left: 28%; width: 44%; height: 14%; rotate: -5deg; background: rgba(var(--m-tape), 0.8); }
-.ap-thing--ventures .ap-thing__object > span { background: var(--ap-grain), var(--ap-butter-soft); clip-path: polygon(0 0, 100% 0, 100% 40%, 93% 45%, 91% 50%, 93% 55%, 100% 60%, 100% 100%, 0 100%, 0 60%, 7% 55%, 9% 50%, 7% 45%, 0 40%); }
-.ap-thing--design .ap-thing__object > span { padding: 9% 9% 19%; }
-.ap-thing--culture .ap-thing__object > span { background: var(--ap-grain), var(--ap-lav); clip-path: polygon(0 5%, 14% 0, 30% 4%, 47% 1%, 66% 5%, 82% 1%, 100% 4%, 98% 96%, 84% 100%, 66% 96%, 49% 99%, 31% 95%, 15% 100%, 2% 96%); }
-.ap-things li:nth-child(odd) .ap-thing__object { rotate: -4deg; }
-.ap-things li:nth-child(even) .ap-thing__object { rotate: 3.5deg; translate: 0 5px; }
+/* one kind of card for all six: ruled paper, a coloured foot in turn */
+.ap-thing__object > span { border-radius: 2px; box-shadow: inset 0 0 0 1px var(--ds-rule), inset 0 -5px 0 var(--foot, var(--ds-lavender)); }
+.ap-things li:nth-child(3n + 2) { --foot: var(--ds-blush); }
+.ap-things li:nth-child(3n) { --foot: var(--ds-butter); }
+.ap-things li:nth-child(odd) .ap-thing__object { rotate: -1.6deg; }
+.ap-things li:nth-child(even) .ap-thing__object { rotate: 1.4deg; }
 .ap-things li .ap-thing:hover .ap-thing__object, .ap-things li .ap-thing:focus-visible .ap-thing__object { rotate: 0deg; translate: 0 -7px; filter: drop-shadow(0 16px 12px rgba(var(--m-photo-shadow), 0.26)); }
 .ap-thing:active .ap-thing__object { scale: 0.95; }
 .ap-thing--tech:hover .a-move, .ap-thing--tech:focus-visible .a-move { transform: rotate(90deg) scale(1.25); }
@@ -182,12 +165,12 @@
 .ap-card__flip:hover { translate: 0 -3px; }
 .ap-card__inner { display: grid; transform-style: preserve-3d; transition: transform 0.85s var(--m-ease); }
 .ap-card__flip[aria-pressed='true'] .ap-card__inner { transform: rotateX(180deg); }
-.ap-card__face { grid-area: 1 / 1; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr; align-items: center; gap: 5px 16px; padding: 13px 20px 17px; border-radius: 9px; background: var(--ap-grain), var(--ap-paper); box-shadow: 0 0 0 1px var(--ap-faint), 0 16px 24px -18px rgba(var(--m-photo-shadow), 0.55); transform: rotateX(0deg); backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: visibility 0s linear 0.22s; }
+.ap-card__face { grid-area: 1 / 1; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto 1fr; align-items: center; gap: 5px 16px; padding: 13px 20px 17px; border-radius: 2px; background: var(--ap-grain), var(--ap-paper); box-shadow: 0 0 0 1px var(--ap-faint), 0 16px 24px -18px rgba(var(--m-photo-shadow), 0.55); transform: rotateX(0deg); backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: visibility 0s linear 0.22s; }
 /* the side turned away is also hidden outright, half-way through the turn */
 .ap-card__face[aria-hidden='true'] { visibility: hidden; }
 .ap-card__face--back { background: var(--ap-grain), var(--ap-butter-soft); transform: rotateX(180deg); }
 /* a band along the foot */
-.ap-card__face::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; border-radius: 0 0 9px 9px; background: linear-gradient(90deg, var(--ap-lav) 0 55%, var(--ap-blush-deep) 55% 82%, var(--ap-butter) 82%); }
+.ap-card__face::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--ap-lav-deep); }
 .ap .ap-card .mono { font-size: 8.5px; color: var(--ap-soft); }
 .ap-card__turn i { display: inline-block; margin-left: 3px; font-style: normal; font-size: 13px; vertical-align: -1px; transition: rotate 0.5s var(--m-ease); }
 .ap-card__flip:hover .ap-card__turn i { rotate: 180deg; }
@@ -200,7 +183,6 @@
 /* narrow desktops */
 @media (min-width: 901px) and (max-width: 1120px) {
   .ap-page { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
-  .ap-title { font-size: clamp(2.8rem, min(11cqw, 9.4svh), 5rem); }
   .ap-intro { line-height: 1.6; }
   .ap-hello { left: calc(var(--x) - var(--w) * 0.06); }
   .ap-thing__name { font-size: 0.82rem; }
@@ -211,7 +193,7 @@
   .ap-profile { padding-block: 10px; }
   /* the print sits a little lower and smaller, so the postcard above it stays whole */
   .ap-stage { --w: min(74cqw, 57cqh); --y: 17cqh; }
-  .ap-title { margin-top: 4px; font-size: clamp(2.8rem, min(11.2cqw, 11svh), 5.6rem); }
+  .ap .ap-title { margin-top: 4px; }
   .ap-intro { margin-top: 8px; font-size: 0.95rem; line-height: 1.55; }
   .ap-hello { font-size: 1.2rem; }
   .ap-things { margin-top: 14px; }
@@ -229,7 +211,7 @@
   .ap-stage { --w: min(70cqw, 60cqh); --y: 13.5cqh; --x: calc(50cqw - var(--w) / 2 + 1cqw); }
   .ap-sheet { right: -50vw; clip-path: polygon(0 0, 100% 0, 100% 97.6%, 62% 99%, 55% 97.8%, 48% 99.4%, 42% 98%, 36% 99.2%, 30% 97.6%, 24% 99.5%, 0 98%); }
   .ap-profile { padding: 30px calc(var(--m-frame-inset) + var(--m-gutter)) 46px; }
-  .ap-title { margin-top: 16px; font-size: clamp(2.6rem, 14.4cqw, 5.6rem); }
+  .ap .ap-title { margin-top: 16px; font-size: var(--ds-title); }
   .ap-hello { left: calc(var(--x) - var(--w) * 0.12); font-size: 1.3rem; }
   .ap-postcard { left: calc(var(--x) + var(--w) * 0.52); width: calc(var(--w) * 0.6); }
   .ap-line { white-space: normal; }

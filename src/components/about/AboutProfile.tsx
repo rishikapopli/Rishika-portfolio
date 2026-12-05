@@ -1,5 +1,6 @@
 import AboutInterests from './AboutInterests';
 import AboutSyllabus from './AboutSyllabus';
+import Folio from '../magazine/Folio';
 import { ABOUT } from '../../data/about';
 
 /** The right page: who I am, then the little things, then where I study. */
@@ -11,13 +12,9 @@ export default function AboutProfile({ reduced }: { reduced: boolean }) {
 
   return (
     <div className="ap-profile">
-      <p className="ap-folio mono" data-rise="0">
-        <span>{ABOUT.kicker}</span>
-        <i aria-hidden="true" />
-        <span>{ABOUT.folio}</span>
-      </p>
+      <Folio className="ap-folio" label={ABOUT.kicker} page={ABOUT.folio} data-rise="0" />
 
-      <h2 className="ap-title" id="about-title" tabIndex={-1} data-focus aria-label={[...h.first, ...h.second, h.marked].join(' ')}>
+      <h2 className="ap-title ds-title" id="about-title" tabIndex={-1} data-focus aria-label={[...h.first, ...h.second, h.marked].join(' ')}>
         <span className="ap-line" aria-hidden="true">
           {h.first.map((w) => <span key={w}>{word(w)} </span>)}
         </span>

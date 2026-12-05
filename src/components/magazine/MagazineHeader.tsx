@@ -17,7 +17,8 @@ export default function MagazineHeader() {
   // scroll-spy: the active item is the last chapter whose top has passed ~38% of the viewport
   useEffect(() => {
     if (!onHome) {
-      setActive('');
+      // a case study belongs to Projects
+      setActive(pathname.startsWith('/projects/') ? 'projects' : '');
       return;
     }
     let raf = 0;
@@ -42,7 +43,7 @@ export default function MagazineHeader() {
       window.removeEventListener('resize', tick);
       if (raf) cancelAnimationFrame(raf);
     };
-  }, [onHome]);
+  }, [onHome, pathname]);
 
   useEffect(() => {
     setOpen(false);

@@ -1,7 +1,7 @@
 /*
- * The chapter's arrival: the title rises and the index and stage come up as they are reached.
- * Changing project is animated in CSS. The page is complete as rendered, so with reduced motion
- * none of this runs.
+ * The chapter's arrival: the introduction settles, then each entry as it is reached. The page
+ * is complete as rendered, so with reduced motion none of this runs. Opacity only (not
+ * visibility), so an entry can take focus before it has finished arriving.
  */
 import { useLayoutEffect, type RefObject } from 'react';
 import gsap from 'gsap';
@@ -15,13 +15,12 @@ export function useProjectsMotion(root: RefObject<HTMLElement | null>, reduced: 
     if (!el || reduced) return;
     const ctx = gsap.context(() => {
       const all = (s: string) => gsap.utils.toArray<HTMLElement>(s);
-      all('[data-title]').forEach((line, i) =>
-        gsap.from(line, { yPercent: 112, duration: 1.2, delay: i * 0.12, ease: 'power4.out', scrollTrigger: { trigger: '.pj-title', start: 'top 90%' } }),
-      );
       all('[data-hang]').forEach((item, i) =>
-        gsap.from(item, { autoAlpha: 0, y: 24, duration: 0.9, delay: 0.15 + i * 0.1, ease: 'power3.out', scrollTrigger: { trigger: item, start: 'top 96%' } }),
+        gsap.from(item, { opacity: 0, y: 18, duration: 0.8, delay: i * 0.07, ease: 'power3.out', clearProps: 'all', scrollTrigger: { trigger: item, start: 'top 96%' } }),
       );
-      gsap.from('.pj-theatre', { autoAlpha: 0, y: 40, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.pj-theatre', start: 'top 88%' } });
+      all('[data-row]').forEach((row) =>
+        gsap.from(row, { opacity: 0, y: 28, duration: 0.8, ease: 'power3.out', clearProps: 'all', scrollTrigger: { trigger: row, start: 'top 96%' } }),
+      );
     }, el);
     return () => ctx.revert();
   }, [root, reduced]);
