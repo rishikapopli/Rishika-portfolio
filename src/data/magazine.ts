@@ -104,8 +104,8 @@ export const COLLAGE: CollagePhoto[] = [
     ratio: 3 / 4, l: '49%', t: '17%', w: '48%', rotate: '9deg', z: 3, depth: 1, clip: true,
   },
   {
-    id: 'window', src: '/images/landing/44.webp',
-    alt: 'Rishika standing in front of the Toyo University sign in Tokyo',
+    id: 'window', src: '/images/landing/builds.webp',
+    alt: 'Rishika taking a mirror selfie at night in a glass panel, with palm trees and string lights behind her',
     ratio: 3 / 4, l: '0%', t: '40%', w: '48%', rotate: '-6.5deg', z: 2, depth: 0.7,
   },
   {
