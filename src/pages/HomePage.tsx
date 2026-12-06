@@ -17,7 +17,7 @@ export default function HomePage() {
   const root = useRef<HTMLDivElement>(null);
   const { state } = useLocation();
   const how = useNavigationType();
-  const asked = state as { scrollTo?: string; returnTo?: string } | null;
+  const asked = state as { scrollTo?: string; returnTo?: string; instant?: boolean } | null;
   // coming back from a case study, by the browser's Back or the page's own link
   const [back] = useState(() => {
     if (how === 'POP' && homeReturn.y !== null) return { slug: homeReturn.slug, y: homeReturn.y };
@@ -28,7 +28,7 @@ export default function HomePage() {
   // arriving from another route (e.g. back from Oddments): scroll to the requested chapter
   useEffect(() => {
     const id = asked?.scrollTo;
-    if (id && !back) setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' }), 120);
+    if (id && !back) setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: asked?.instant ? 'instant' : 'smooth' }), asked?.instant ? 0 : 120);
   }, [state]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!back) return;

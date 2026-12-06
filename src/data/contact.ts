@@ -4,7 +4,7 @@
  */
 
 /** Your public email address, e.g. 'you@example.com'. Switches on the letter, copy and email actions. */
-export const CONTACT_EMAIL = '';
+export const CONTACT_EMAIL = 'rishikapopli07@gmail.com';
 
 /**
  * Where the form posts to. Leave empty to hand the note to the visitor's own email app.
@@ -18,8 +18,8 @@ export type SocialId = 'linkedin' | 'github' | 'instagram';
 export interface Social { id: SocialId; name: string; url: string; handle: string }
 /** Paste the full profile address into `url`; `handle` is the name shown beside it. */
 export const SOCIALS: Social[] = [
-  { id: 'linkedin', name: 'LinkedIn', url: '', handle: '' },
-  { id: 'github', name: 'GitHub', url: '', handle: '' },
+  { id: 'linkedin', name: 'LinkedIn', url: 'https://www.linkedin.com/in/rishikapopli', handle: 'in/rishikapopli' },
+  { id: 'github', name: 'GitHub', url: 'https://github.com/rishikapopli', handle: 'rishikapopli' },
   { id: 'instagram', name: 'Instagram', url: '', handle: '' },
 ];
 

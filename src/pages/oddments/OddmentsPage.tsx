@@ -31,69 +31,69 @@ import MissingPieceRoom from './games/piece/MissingPieceRoom'; // the visual puz
 const CINEMA_DATA = [
   {
     id: 'film-01',
-    title: 'In the Mood for Love',
-    director: 'Wong Kar-wai',
-    year: '2000',
-    runtime: '98 MIN',
-    mood: 'Longing',
-    palette: ['#5D1D24', '#B57B43', '#161114'],
-    frameCaption: '35MM · HONG KONG, 1962',
-    note: 'Every corridor, glance, and slow-motion staircase says more than a page of dialogue ever could.',
+    title: 'Yeh Jawaani Hai Deewani',
+    poster: '/images/cinema/yeh-jawaani-hai-deewani.webp',
+    director: 'Ayan Mukerji',
+    year: '2013',
+    runtime: '160 MIN',
+    mood: 'Friendship',
+    palette: ['#5A2A2E', '#E0A15C', '#171114'],
+    frameCaption: '35MM · MANALI TO UDAIPUR',
   },
   {
     id: 'film-02',
-    title: 'Past Lives',
-    director: 'Celine Song',
-    year: '2023',
-    runtime: '106 MIN',
-    mood: 'Stillness',
-    palette: ['#263547', '#C8A98E', '#14161D'],
-    frameCaption: '35MM · SEOUL / NEW YORK',
-    note: 'Quietly devastating restraint about the versions of ourselves we leave in other cities.',
+    title: 'To All the Boys I’ve Loved Before',
+    poster: '/images/cinema/to-all-the-boys.webp',
+    director: 'Susan Johnson',
+    year: '2018',
+    runtime: '99 MIN',
+    mood: 'Romance',
+    palette: ['#6B3A52', '#F0B7C4', '#1A1117'],
+    frameCaption: '35MM · LETTERS, NEVER SENT',
   },
   {
     id: 'film-03',
-    title: 'Before Sunrise',
-    director: 'Richard Linklater',
-    year: '1995',
-    runtime: '101 MIN',
-    mood: 'Dialogue',
-    palette: ['#3B3549', '#D6B06C', '#18151F'],
-    frameCaption: '35MM · VIENNA, OVERNIGHT',
-    note: 'Proof that walking through an unfamiliar city with the right conversation is an entire world.',
+    title: 'XO, Kitty',
+    poster: '/images/cinema/xo-kitty.webp',
+    director: 'Created by Jenny Han',
+    year: '2023',
+    runtime: 'SERIES',
+    mood: 'Romance',
+    palette: ['#3F4E7A', '#F2C0D0', '#141620'],
+    frameCaption: 'STREAMING · SEOUL',
   },
   {
     id: 'film-04',
-    title: 'Call Me by Your Name',
-    director: 'Luca Guadagnino',
-    year: '2017',
-    runtime: '132 MIN',
-    mood: 'Summer',
-    palette: ['#2F5478', '#D9C27A', '#1B241E'],
-    frameCaption: '35MM · LOMBARDY, 1983',
-    note: 'Sun-bleached afternoons, bicycles on gravel, and an ending that refuses to cut away.',
+    title: 'Kabhi Khushi Kabhie Gham',
+    poster: '/images/cinema/kabhi-khushi-kabhie-gham.webp',
+    director: 'Karan Johar',
+    year: '2001',
+    runtime: '210 MIN',
+    mood: 'Family',
+    palette: ['#7A2E2A', '#E8C26B', '#1B1010'],
+    frameCaption: '35MM · A FAMILY, SPLIT AND RETURNING',
   },
   {
     id: 'film-05',
-    title: 'Lost in Translation',
-    director: 'Sofia Coppola',
-    year: '2003',
-    runtime: '102 MIN',
-    mood: 'Stillness',
-    palette: ['#292038', '#C98A9E', '#121017'],
-    frameCaption: '35MM · TOKYO, 03:00 AM',
-    note: 'Jet lag, neon reflections on taxi windows, and the strange comfort of temporary company.',
+    title: 'Aladdin',
+    poster: '/images/cinema/aladdin.webp',
+    director: 'Guy Ritchie',
+    year: '2019',
+    runtime: '128 MIN',
+    mood: 'Fairytale',
+    palette: ['#27506B', '#E7C46A', '#14161D'],
+    frameCaption: '35MM · AGRABAH',
   },
   {
     id: 'film-06',
-    title: 'The Grand Budapest Hotel',
-    director: 'Wes Anderson',
-    year: '2014',
-    runtime: '99 MIN',
-    mood: 'Craft',
-    palette: ['#8C5A6C', '#C4B3DF', '#231A26'],
-    frameCaption: '1.37:1 · ZUBROWKA',
-    note: 'Precision art direction treated with genuine affection—every frame composed like a print plate.',
+    title: 'Chennai Express',
+    poster: '/images/cinema/chennai-express.webp',
+    director: 'Rohit Shetty',
+    year: '2013',
+    runtime: '141 MIN',
+    mood: 'Comedy',
+    palette: ['#2E5B5A', '#E6B86A', '#101716'],
+    frameCaption: '35MM · MUMBAI TO RAMESWARAM',
   },
 ];
 
@@ -162,7 +162,7 @@ const CONTACT_SHEET_DATA = [
 
 const CURRENTLY_DATA = [
   { label: 'READING', value: 'Essays on editorial systems & quiet software' },
-  { label: 'WATCHING', value: 'Early 2000s atmospheric cinema' },
+  { label: 'WATCHING', value: 'Comfort rewatches: Bollywood, rom-coms and Disney' },
   { label: 'BUILDING', value: 'AI workflows & independently art-directed web tools' },
   { label: 'LISTENING', value: 'Hozier, Patrick Watson & late-night acoustics' },
   { label: 'COLLECTING', value: 'Transit stubs, serif specimen sheets & 35mm frames' },
@@ -1219,7 +1219,7 @@ function DraggableDeskObject({
 /* 6A. CINEMA (Criterion / MUBI Screening Archive) */
 function CinemaRoom({ onBack }) {
   const [mood, setMood] = useState('All');
-  const moods = ['All', 'Longing', 'Stillness', 'Dialogue', 'Summer', 'Craft'];
+  const moods = ['All', 'Romance', 'Friendship', 'Family', 'Fairytale', 'Comedy'];
   const list = mood === 'All' ? CINEMA_DATA : CINEMA_DATA.filter((f) => f.mood === mood);
 
   return (
@@ -1237,7 +1237,7 @@ function CinemaRoom({ onBack }) {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 mb-10" style={{ borderBottom: '1px solid var(--hairline-dark)' }}>
           <div>
             <span className="font-mono-ed text-[10px] block mb-2" style={{ color: 'var(--gold)' }}>
-              SCREENING ARCHIVE · {CINEMA_DATA.length} FILMS
+              COMFORT WATCHES · {CINEMA_DATA.length} FAVOURITES
             </span>
             <h1 className="font-display font-bold m-0 leading-[0.9]" style={{ fontSize: 'clamp(2.8rem, 6vw, 5.2rem)' }}>
               Cinema <em className="font-normal italic">Log</em>
@@ -1262,28 +1262,28 @@ function CinemaRoom({ onBack }) {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {list.map((film) => (
             <article key={film.id} className="group">
-              {/* 16:9 Atmospheric Film Still Plate */}
+              {/* poster plate */}
               <div
-                className="od-dark aspect-video mb-4 relative overflow-hidden flex flex-col justify-between p-4"
+                className="od-dark aspect-[3/4] mb-4 relative overflow-hidden"
                 style={{
                   background: `linear-gradient(135deg, ${film.palette[0]} 0%, ${film.palette[2]} 100%)`,
                   border: '1px solid var(--hairline-dark)',
                 }}
               >
-                <div
-                  className="absolute inset-0 pointer-events-none"
-                  style={{
-                    background: `radial-gradient(circle at 74% 32%, ${film.palette[1]}44 0%, transparent 58%)`,
-                  }}
+                <img
+                  src={film.poster}
+                  alt={`Poster: ${film.title}`}
+                  loading="lazy"
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                 />
-                <div className="relative z-10 flex justify-between font-mono-ed text-[8.5px]" style={{ color: 'rgba(var(--od-fg-rgb), 0.72)' }}>
+                <div className="absolute left-0 right-0 top-0 z-10 flex justify-between px-3 py-2 font-mono-ed text-[8.5px]" style={{ color: '#F5EEDF', background: 'linear-gradient(180deg, rgba(10,8,12,0.62), transparent)' }}>
                   <span>{film.frameCaption}</span>
                   <span>{film.runtime}</span>
                 </div>
-                <div className="relative z-10 font-display italic text-2xl leading-tight" style={{ color: 'var(--ivory)' }}>
-                  {film.title}
-                </div>
               </div>
+              <h3 className="font-display italic text-2xl leading-tight m-0 mb-2" style={{ color: 'var(--ivory)' }}>
+                {film.title}
+              </h3>
 
               <div className="flex items-baseline justify-between gap-2 mb-2">
                 <span className="font-mono-ed text-[10px]" style={{ color: 'var(--gold)' }}>
@@ -1293,12 +1293,15 @@ function CinemaRoom({ onBack }) {
                   {film.year} · {film.mood.toUpperCase()}
                 </span>
               </div>
-              <p className="text-[14px] leading-relaxed m-0" style={{ color: 'rgba(var(--od-fg-rgb), 0.74)' }}>
-                {film.note}
-              </p>
             </article>
           ))}
         </div>
+
+        <p className="font-mono text-[10.5px] leading-relaxed mt-12 pt-5 m-0 max-w-[78ch]" style={{ color: 'rgba(var(--od-fg-rgb), 0.55)', borderTop: '1px solid var(--hairline-dark)' }}>
+          DISCLAIMER · Film posters and artwork belong to their respective studios, distributors and rights holders and are shown here only to identify the titles. Film details (directors, years, runtimes) are taken from public sources, chiefly{' '}
+          <a href="https://www.wikipedia.org" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--gold)' }}>Wikipedia</a>
+          . This page is a personal list, with no affiliation with or endorsement by any of them.
+        </p>
       </div>
     </div>
   );

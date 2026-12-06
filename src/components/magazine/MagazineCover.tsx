@@ -8,10 +8,13 @@ import IntroCopy from './IntroCopy';
 import MagazineFooter from './MagazineFooter';
 import CoverCursor from './CoverCursor';
 import CoverDiscovery, { type Found, type OpenNote } from './CoverDiscovery';
-import { BOTANICALS } from '../../data/magazine';
+import { BOTANICALS, COLLAGE } from '../../data/magazine';
 import { ABOUT } from '../../data/about';
 import { useCoverScroll } from '../../hooks/useCoverScroll';
 import { useCoverParallax } from '../../hooks/useCoverParallax';
+
+/** 'prints' = row of photographs under the line; 'wash' = coloured wash with drifting flowers only */
+const HANDOVER: 'prints' | 'wash' = 'prints';
 
 /**
  * The cover: masthead + botanicals left, scrapbook right.
@@ -27,7 +30,7 @@ export default function MagazineCover() {
   useCoverParallax(track);
 
   return (
-    <div id="home" className="cv-track" ref={track}>
+    <div id="home" className="cv-track" ref={track} data-handover={HANDOVER}>
       <section className="cover" aria-label="Cover">
         <div className="cover__wash" aria-hidden="true" />
         <div className="cover__stripes" aria-hidden="true" />
@@ -53,6 +56,17 @@ export default function MagazineCover() {
         <div className="cv-bridge" aria-hidden="true">
           <p className="mono">{ABOUT.bridge.label}</p>
           <p className="cv-bridge__line">{ABOUT.bridge.line}</p>
+        </div>
+        {/* the prints settle into a quiet row under the line, with pressed flowers drifting behind */}
+        <div className="cv-strip" aria-hidden="true">
+          {['hydrangea', 'daisy', 'sprig', 'lavender', 'daisy', 'hydrangea', 'lavender', 'sprig'].map((n) => `/images/collage/flower-${n}.webp`).map((src, i) => (
+            <img key={src + i} className={`cv-strip__flower cv-strip__flower--${i}`} src={src} alt="" />
+          ))}
+          <div className="cv-strip__row">
+            {COLLAGE.map((c) => (
+              <span key={c.id} className="cv-strip__print"><img src={c.src} alt="" loading="lazy" /></span>
+            ))}
+          </div>
         </div>
       </section>
       <CoverCursor host={track} />

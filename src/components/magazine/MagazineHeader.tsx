@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, m } from 'framer-motion';
 import ThemeToggle from './ThemeToggle';
 import { NAV } from '../../data/magazine';
+import { goTo, isDest } from '../transition/chapters';
 
 const SECTION_IDS = NAV.filter((n) => n.to.startsWith('#')).map((n) => n.to.slice(1));
 
@@ -61,14 +62,23 @@ export default function MagazineHeader() {
   const toSection = (id: string) => (e: React.MouseEvent) => {
     e.preventDefault();
     setOpen(false);
+    if (isDest(id) && goTo(id)) return;
     if (onHome) document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
     else navigate('/', { state: { scrollTo: id } });
   };
   const toTop = (e: React.MouseEvent) => {
-    if (!onHome) return;
     e.preventDefault();
     setOpen(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (goTo('home')) return;
+    if (onHome) window.scrollTo({ top: 0, behavior: 'smooth' });
+    else navigate('/');
+  };
+  /** Oddments is a separate page; it still gets the passage, and keeps ordinary link behaviour for modified clicks */
+  const toRoute = (e: React.MouseEvent) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    setOpen(false);
+    if (!goTo('oddments')) navigate('/oddments');
   };
 
   return (
@@ -85,7 +95,7 @@ export default function MagazineHeader() {
                 {item.label}
               </a>
             ) : (
-              <NavLink key={item.to} to={item.to} className="mh__link">
+              <NavLink key={item.to} to={item.to} className="mh__link" onClick={toRoute}>
                 {item.label}
               </NavLink>
             ),
@@ -125,7 +135,7 @@ export default function MagazineHeader() {
                 {item.to.startsWith('#') ? (
                   <a href="#/" onClick={toSection(item.to.slice(1))}>{item.label}</a>
                 ) : (
-                  <Link to={item.to}>{item.label}</Link>
+                  <Link to={item.to} onClick={toRoute}>{item.label}</Link>
                 )}
               </m.div>
             ))}

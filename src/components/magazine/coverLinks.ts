@@ -1,5 +1,6 @@
 import type { MouseEvent } from 'react';
 import { scrollToSection } from '../../hooks/scrollToSection';
+import { goTo, isDest } from '../transition/chapters';
 
 /**
  * Cover links to a chapter of this same page scroll there (the way the header does),
@@ -7,7 +8,10 @@ import { scrollToSection } from '../../hooks/scrollToSection';
  * modified clicks keep their ordinary link behaviour.
  */
 export const toChapter = (to: string) => (e: MouseEvent) => {
-  if (to === '/oddments' || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const id = to.slice(1);
+  if (isDest(id) && goTo(id)) { e.preventDefault(); return; }
+  if (to === '/oddments') return;
   e.preventDefault();
-  scrollToSection(to.slice(1));
+  scrollToSection(id);
 };

@@ -7,6 +7,7 @@ import SiteHeader from './components/magazine/SiteHeader';
 import HomePage from './pages/HomePage';
 import CaseStudyPage from './pages/CaseStudyPage';
 import Curtain from './components/casestudy/Curtain';
+import PageTransition from './components/transition/PageTransition';
 import { homeReturn } from './hooks/homeReturn';
 
 // the app decides where each page opens (see ScrollToTop and HomePage)
@@ -64,6 +65,7 @@ export default function App() {
       </div>
         <Grain />
         <Curtain />
+        <PageTransition />
       </HashRouter>
       </LazyMotion>
     </ThemeProvider>

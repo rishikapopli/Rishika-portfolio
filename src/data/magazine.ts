@@ -86,24 +86,24 @@ export interface CollagePhoto {
 
 export const COLLAGE: CollagePhoto[] = [
   {
-    id: 'sunset', src: '/images/collage/photo-sunset.webp',
-    alt: 'Dusk sky in lilac and apricot, a pine silhouetted against it',
-    ratio: 696 / 560, l: '5%', t: '1%', w: '66%', rotate: '-5.5deg', z: 1, depth: 0.5, tapes: ['tl'],
+    id: 'sunset', src: '/images/landing/33.webp',
+    alt: 'Rishika in a pink floral dress beside blue hydrangeas on a quiet street in Japan',
+    ratio: 3 / 4, l: '4%', t: '1%', w: '48%', rotate: '-5.5deg', z: 1, depth: 0.5, tapes: ['tl'],
   },
   {
-    id: 'book', src: '/images/collage/photo-book.webp',
-    alt: 'Shadow of flowers falling across the pages of an open book',
-    ratio: 660 / 880, l: '51%', t: '24.5%', w: '49%', rotate: '13deg', z: 3, depth: 1, clip: true,
+    id: 'book', src: '/images/landing/22.webp',
+    alt: 'Rishika taking a mirror selfie, standing in a floor of shifting rainbow light',
+    ratio: 3 / 4, l: '49%', t: '17%', w: '48%', rotate: '9deg', z: 3, depth: 1, clip: true,
   },
   {
-    id: 'window', src: '/images/collage/photo-window.webp',
-    alt: 'An arched shuttered window wrapped in purple bougainvillea',
-    ratio: 740 / 690, l: '-1%', t: '40%', w: '56%', rotate: '-6.5deg', z: 2, depth: 0.7,
+    id: 'window', src: '/images/landing/44.webp',
+    alt: 'Rishika standing in front of the Toyo University sign in Tokyo',
+    ratio: 3 / 4, l: '0%', t: '40%', w: '48%', rotate: '-6.5deg', z: 2, depth: 0.7,
   },
   {
-    id: 'sea', src: '/images/collage/photo-sea.webp',
-    alt: 'Waves rolling in under a pink and lavender evening sky',
-    ratio: 640 / 700, l: '33%', t: '65%', w: '53%', rotate: '9deg', z: 4, depth: 1.2,
+    id: 'sea', src: '/images/landing/11.webp',
+    alt: 'Rishika standing in the shallows, seen from behind, watching an orange sunset over the sea',
+    ratio: 3 / 4, l: '45%', t: '58%', w: '49%', rotate: '-4deg', z: 4, depth: 1.2,
     tapes: ['tr', 'br'], tapeTone: 'butter',
   },
 ];

@@ -5,6 +5,10 @@ import { useReducedMotion } from './useReducedMotion';
 
 gsap.registerPlugin(ScrollTrigger);
 
+/** One print used to open up until it filled the screen. With personal portraits that blew a face up
+ * far past its resolution, so every print is thrown clear instead and About simply rises in. */
+const ZOOM_HERO = false;
+
 /** the roomy layout where the cover can hold still while it comes apart */
 const ROOMY = '(min-width: 1001px) and (min-height: 640px)';
 /** one column: phones and tablets */
@@ -130,7 +134,7 @@ function openPrint(
 function cinematic(track: HTMLElement) {
   const cover = track.querySelector<HTMLElement>('.cover')!;
   const q = gsap.utils.selector(track);
-  const hero = q('.pol-pos[data-pol="sunset"]')[0] as HTMLElement;
+  const hero = ZOOM_HERO ? (q('.pol-pos[data-pol="sunset"]')[0] as HTMLElement) : null;
   track.setAttribute('data-cine', '');
 
   let print: ReturnType<typeof openPrint> | null = null;
@@ -171,34 +175,39 @@ function cinematic(track: HTMLElement) {
     tl.fromTo(flower.querySelector('.bot-exit'), still, { x: () => x * vw(), y: () => y * vh(), rotation: spin, scale: i % 2 ? 2.3 : 0.5, opacity: 0, duration: 0.46, ease: i % 2 ? 'power2.in' : 'power1.inOut' }, 0.02 + i * 0.025);
   });
   q('.pol-pos').forEach((other, i) => {
-    if (other === hero) return;
+    if (hero && other === hero) return;
     const [x, y, spin] = PRINTS[(other as HTMLElement).dataset.pol!];
     tl.fromTo(other, still, { x: () => x * vw(), y: () => y * vh(), rotation: spin, scale: 1.3, opacity: 0, duration: 0.34, ease: 'power1.in' }, 0.03 + i * 0.015);
   });
 
   // the chosen print straightens and the view moves into it until it fills the page
-  const m = () => measure(cover, hero);
-  print = openPrint(
-    tl,
-    hero,
-    () => {
-      const at = m();
-      return {
-        x: cover.offsetWidth / 2 - at.cx,
-        y: cover.offsetHeight / 2 - at.cy,
-        scale: Math.max(cover.offsetWidth / at.w, cover.offsetHeight / at.h) * 1.12,
-        origin: at.origin,
-      };
-    },
-    0.05,
-    0.7,
-  );
-  // it comes to the top of the pile only once the others have faded
-  tl.set(hero, { zIndex: 30 }, 0.4)
-    .fromTo(q('.cv-veil'), { opacity: 0 }, { opacity: 1, duration: 0.42, ease: 'sine.inOut' }, 0.38)
+  if (hero) {
+    const m = () => measure(cover, hero);
+    print = openPrint(
+      tl,
+      hero,
+      () => {
+        const at = m();
+        return {
+          x: cover.offsetWidth / 2 - at.cx,
+          y: cover.offsetHeight / 2 - at.cy,
+          scale: Math.max(cover.offsetWidth / at.w, cover.offsetHeight / at.h) * 1.12,
+          origin: at.origin,
+        };
+      },
+      0.05,
+      0.7,
+    );
+    // it comes to the top of the pile only once the others have faded
+    tl.set(hero, { zIndex: 30 }, 0.4);
+  }
+  tl.fromTo(q('.cv-veil'), { opacity: 0 }, { opacity: 1, duration: 0.42, ease: 'sine.inOut' }, 0.38)
     // and hands over to the next chapter, which rises across it
     .fromTo(q('.cv-bridge > *'), { y: 50, opacity: 0 }, { y: 0, opacity: 1, duration: 0.22, stagger: 0.07, ease: 'sine.out' }, 0.55)
-    .to(q('.cv-bridge'), { y: () => -vh() * 0.09, duration: 0.24, ease: 'sine.inOut' }, 0.76)
+    .fromTo(q('.cv-strip__print'), { y: () => vh() * 0.35, opacity: 0 }, { y: 0, opacity: 1, duration: 0.26, stagger: 0.05, ease: 'sine.out' }, 0.5)
+    .fromTo(q('.cv-strip__flower'), { y: 60, rotation: -25, opacity: 0 }, { y: 0, rotation: (i: number) => (i % 2 ? 14 : -10), opacity: 1, duration: 0.3, stagger: 0.06, ease: 'sine.out' }, 0.56)
+    .to(q('.cv-strip__flower'), { y: () => -vh() * 0.05, duration: 0.3, stagger: 0.04, ease: 'sine.inOut' }, 0.8)
+    .to(q('.cv-bridge'), { y: () => -vh() * 0.05, duration: 0.24, ease: 'sine.inOut' }, 0.76)
     .set({}, {}, 1);
 
   // someone tabbing back to the cover should find it assembled
@@ -211,7 +220,7 @@ function cinematic(track: HTMLElement) {
 
   return () => {
     print?.clear();
-    gsap.set(hero, { clearProps: 'zIndex' });
+    if (hero) gsap.set(hero, { clearProps: 'zIndex' });
     track.removeEventListener('focusin', reassemble);
     track.removeAttribute('data-cine');
     cover.removeAttribute('data-leaving');
@@ -241,7 +250,7 @@ function compact(track: HTMLElement, stacked: boolean) {
   });
 
   const prints = q('.pol-pos') as HTMLElement[];
-  const hero = stacked ? prints.find((p) => p.dataset.pol === 'sea') : undefined;
+  const hero = stacked && ZOOM_HERO ? prints.find((p) => p.dataset.pol === 'sea') : undefined;
   prints.filter((p) => p !== hero).forEach((print) => {
     const [x, , spin] = PRINTS[print.dataset.pol!];
     gsap.fromTo(print, still, { x: () => x * vw() * 0.7, rotation: spin * 0.55, ease: 'power1.in', immediateRender: false, scrollTrigger: scrubbed(print, 'center 36%', 'bottom -8%') });

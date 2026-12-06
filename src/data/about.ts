@@ -44,9 +44,9 @@ export const ABOUT = {
   ],
 
   photo: {
-    src: '/images/portrait-800w.webp',
-    srcSet: '/images/portrait-400w.webp 400w, /images/portrait-800w.webp 800w, /images/portrait-1200w.webp 1200w',
-    alt: 'Portrait of Rishika Popli',
+    src: '/images/about-portrait-800w.webp',
+    srcSet: '/images/about-portrait-400w.webp 400w, /images/about-portrait-800w.webp 800w, /images/about-portrait-960w.webp 960w',
+    alt: 'Rishika Popli in a striped top, glasses on, smiling at a night-time lookout over the lights of a valley',
   },
 
   /** the sentences behind the cover's pinned notes */

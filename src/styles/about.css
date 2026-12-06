@@ -72,7 +72,7 @@
 
 .ab-print { position: relative; width: 100%; padding: 6% 6% 0; background: #FEFDFC; color: var(--plum); box-shadow: var(--flat); transition: rotate 0.55s var(--m-ease), translate 0.55s var(--m-ease), box-shadow 0.55s var(--m-ease); }
 .ab-print__window { overflow: hidden; aspect-ratio: 481 / 495; box-shadow: inset 0 0 0 1px rgba(41, 32, 43, 0.1); }
-.ab-print__window img { display: block; width: 100%; height: 100%; object-fit: cover; scale: 1.34; transform-origin: 47% 70%; filter: brightness(1.07) saturate(1.04); }
+.ab-print__window img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 84%; scale: 1.3; transform-origin: 50% 62%; filter: brightness(1.12) saturate(1.04); }
 .ab-print:hover, .ab-print:focus-within { rotate: -1.8deg; translate: 0 -1.1cqw; box-shadow: var(--lifted); }
 .ab-print figcaption { display: flex; align-items: center; justify-content: center; height: 15.8cqw; padding-right: 10%; }
 .ab .ab-caption { display: flex; flex-direction: column; align-items: center; min-height: 44px; justify-content: center; padding: 0 2cqw; color: var(--pink); rotate: -2.5deg; white-space: nowrap; cursor: pointer; }
