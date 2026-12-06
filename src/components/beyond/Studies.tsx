@@ -172,7 +172,7 @@ function Communities({ go }: { go: Go }) {
           <div id="bd-co-panel" role="tabpanel" aria-labelledby={`bd-co-tab-${cur.id}`} className={`bd-co__reader bd-co__reader--${cur.id}`} key={cur.id}>
             <p className="mono bd-co__who">{cur.name}</p>
             <p className="bd-co__role">{cur.role}</p>
-            <p className="bd-co__short">{cur.short}.</p>
+            {cur.short && <p className="bd-co__short">{cur.short}.</p>}
             {details.some(([, v]) => v) && (
               <dl className="bd-notes bd-co__notes">
                 {details.filter(([, v]) => v).map(([k, v]) => <div key={k}><dt className="mono">{k}</dt><dd>{v}</dd></div>)}

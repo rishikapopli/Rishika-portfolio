@@ -61,3 +61,11 @@ __pycache__/
 
 # ── Claude Code local settings (launch.json stays tracked) ──
 .claude/settings.local.json
+
+# Claude Code
+.claude/
+
+# Project planning and documentation
+DESIGN_PROPOSAL.md
+IMPLEMENTATION_PLAN.md
+PHASE_1_AUDIT.md

@@ -68,10 +68,7 @@ export const COMMUNITIES: Community[] = [
   community('evolveai', 'EvolveAI', { role: 'Content Team Member', short: 'Content, research and hackathon-related activities', contributions: 'Content, research and hackathon-related activities.' }),
   /* from the DebSoc core team contributions report */
   community('debsoc', 'DebSoc', {
-    role: 'Core Team, Public Relations', short: 'Promotions, event support and outreach', domain: 'The Debating Society, Chitkara University',
-    contributions: 'Promotions and event support for Dastak, and calls and follow-ups for jerseys.',
-    activities: 'Brainstorming and coordination with the core team, and encouraging members to take part in IIT Ropar MUN.',
-    events: 'Dastak, the LOGOS workshop and Muntazaar 2.0 (sponsor search).',
+    role: 'Core Team, Public Relations', domain: 'The Debating Society, Chitkara University',
   }),
   community('ieee', 'IEEE', { role: 'Content Coordinator', short: 'Content coordination' }),
   community('ios-club', 'iOS Club', { role: 'Tech and Content', short: 'Technology and content activities' }),
