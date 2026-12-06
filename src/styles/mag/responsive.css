@@ -55,3 +55,48 @@
   .toggle { width: 50px; }
   .toggle[aria-checked='true'] .toggle__knob { transform: translateX(22px); }
 }
+
+/* ── touch: every control gets a 44px target without changing how it looks ── */
+@media (hover: none) and (pointer: coarse), (max-width: 760px) {
+  .mh__brand, .mh__menu-btn, .toggle, .mf__links a, .mf__cue, .ft__index a, .ft__top, .ct-letter__addr, .pol-open {
+    position: relative;
+  }
+  .mh__brand::after, .mh__menu-btn::after, .toggle::after, .mf__links a::after, .mf__cue::after, .ft__index a::after, .ft__top::after, .ct-letter__addr::after {
+    content: '';
+    position: absolute;
+    left: -8px;
+    right: -8px;
+    top: 50%;
+    height: max(100%, 44px);
+    translate: 0 -50%;
+  }
+  .mf__links { gap: 20px; }
+  .ft__index { row-gap: 4px; }
+}
+
+/* ── phones: the polaroids become a swipeable rail ── */
+.collage-dots { display: none; }
+@media (max-width: 700px) {
+  .hero__right { overflow: visible; }
+  .collage {
+    position: relative; right: auto; top: auto; translate: none;
+    display: flex; align-items: flex-start; gap: 18px;
+    width: 100vw; height: auto; aspect-ratio: auto; margin-inline: calc(50% - 50vw);
+    padding: 26px calc(50vw - 33vw) 30px;
+    overflow-x: auto; overflow-y: hidden;
+    scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
+  }
+  .collage::-webkit-scrollbar { display: none; }
+  .collage .pol-pos { position: relative; left: auto; top: auto; width: 66vw; flex: 0 0 auto; scroll-snap-align: center; scroll-snap-stop: always; z-index: auto; }
+  .collage .pol-pos:nth-child(even) { margin-top: 34px; }
+  .collage .pol-pos[data-pol] { --l: auto; --t: auto; --w: 66vw; }
+  .collage-dots { display: flex; align-items: center; justify-content: center; gap: 4px; margin: 0 0 clamp(26px, 6vw, 40px); }
+  .collage-dots__hint { margin-right: 10px; font-size: 10.5px; letter-spacing: 0.24em; text-transform: uppercase; opacity: 0.65; }
+  .collage-dots button { position: relative; width: 28px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; }
+  .collage-dots button::before { content: ''; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; translate: -50% -50%; border-radius: 50%; background: currentColor; opacity: 0.28; transition: opacity 0.3s ease, width 0.3s ease, border-radius 0.3s ease; }
+  .collage-dots button.is-on::before { width: 22px; border-radius: 4px; opacity: 0.9; }
+}
+@media (max-width: 480px) {
+  .mf__cue { white-space: nowrap; }
+  .mf__links { gap: 12px; letter-spacing: 0.14em; }
+}

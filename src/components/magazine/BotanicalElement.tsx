@@ -24,7 +24,7 @@ export default function BotanicalElement({ spec }: { spec: BotanicalSpec }) {
             <div className="bot-react">
               <img src={spec.src} alt="" decoding="async" draggable={false} />
             </div>
-            <span className="bot-note" aria-hidden="true">{spec.note}</span>
+            {spec.note && <span className="bot-note" aria-hidden="true">{spec.note}</span>}
           </div>
         </div>
       </div>

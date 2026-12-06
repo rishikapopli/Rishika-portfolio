@@ -594,3 +594,9 @@ a.crate-front-sleeve { text-decoration: none; }
 .rec-spotify p.rec-spotify__alert { color: var(--r-accent); }
 .rec-spotify p a { color: inherit; }
 .rec-spotify p.rec-owner { margin-top: 10px; font: 400 10.5px/1.6 var(--mono); }
+
+/* view-only archive */
+.tt-knob { cursor: default; }
+.rec-link { display: inline-block; margin-top: 12px; }
+.rec-link--soon { color: var(--r-muted); border-bottom-style: dashed; cursor: default; }
+.rec-row__go--soon { opacity: 0.4; pointer-events: none; }

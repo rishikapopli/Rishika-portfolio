@@ -10,7 +10,7 @@ export type HackId = 'agentic' | 'cyber' | 'sandbox';
 
 export const OPENING = {
   title: 'Beyond the Code',
-  chapter: 'Chapter 04',
+  chapter: 'Chapter 05',
   line: 'Hackathons, communities and a summer in Tokyo.',
   hint: 'Open a chapter',
 };

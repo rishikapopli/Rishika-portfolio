@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { FOOTER } from '../../data/footer';
+import FooterSeal from './FooterSeal';
 import { NAV } from '../../data/magazine';
 import { scrollToSection } from '../../hooks/scrollToSection';
 import '../../styles/closing.css';
@@ -26,6 +27,7 @@ export default function SiteFooter() {
 
         <div className="ft__row">
           <div className="ft__id">
+            <FooterSeal />
             <p className="ft__name">{FOOTER.name}</p>
             <p className="mono">{FOOTER.line}</p>
           </div>

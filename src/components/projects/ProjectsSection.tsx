@@ -16,7 +16,7 @@ const FILTERS: Sift[] = ['All', ...CATEGORIES.filter((c) => inCategory(c).length
 const stacked = () => window.matchMedia('(max-width: 900px)').matches;
 
 /**
- * Chapter 03 of the continuous scroll: a mosaic of the work beside the one being shown.
+ * Chapter 02 of the continuous scroll: a mosaic of the work beside the one being shown.
  * Resting on a piece (or pressing it) puts it on the showcase, which holds the ways further in.
  */
 export default function ProjectsSection() {
@@ -55,7 +55,7 @@ export default function ProjectsSection() {
     <section id="projects" className="pj pub" ref={root} aria-labelledby="pj-title">
       <div className="pj-main">
         <header className="pj-open">
-          <Folio className="pj-chapter" label="Chapter 03 · Selected work" page="Page 03" data-hang />
+          <Folio className="pj-chapter" label="Chapter 02 · Selected work" page="Page 02" data-hang />
           <h2 id="pj-title" className="pj-title" tabIndex={-1} data-focus data-hang>
             <b>Ideas</b> <span>into</span> <em>things.</em>
           </h2>

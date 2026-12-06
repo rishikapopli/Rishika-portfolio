@@ -13,10 +13,14 @@
 
 import { ABOUT } from './about';
 
+/** what the cover hands over to: the chapter that follows it */
+export const COVER_BRIDGE = { label: '', line: 'The person behind the pixels.' };
+
 export const NAV = [
   { label: 'Home', to: '#home' }, // the cover
-  { label: 'About', to: '#about' },
   { label: 'Projects', to: '#projects' },
+  { label: 'About', to: '#about' },
+  { label: 'Skills', to: '#skills' },
   { label: 'Beyond', to: '#beyond' },
   { label: 'Oddments', to: '/oddments' }, // a separate experience, not a chapter of the scroll
   { label: 'Resume', to: '#resume' },
@@ -40,15 +44,19 @@ export const COVER_COPY = {
  * data/about.ts, so editing it there updates the notes too.
  */
 export interface CoverNote {
+  /** the caption on the front of the print */
   title: string;
   text: string;
-  cta: { label: string; section: string };
+  /** a link off the back of the print, when there is somewhere to send the reader */
+  cta?: { label: string; section: string };
+  /** the back says only that the write-up is still to come */
+  soon?: boolean;
 }
 
 const word = (i: number): CoverNote => ({
   title: ABOUT.personality.words[i].k,
-  text: ABOUT.personality.words[i].d,
-  cta: { label: 'Read about me', section: 'about' },
+  text: 'Write-up coming soon.',
+  soon: true,
 });
 
 export const COVER_NOTES: Record<'window' | 'book' | 'sea' | 'sunset' | 'lavender', CoverNote> = {
@@ -56,7 +64,7 @@ export const COVER_NOTES: Record<'window' | 'book' | 'sea' | 'sunset' | 'lavende
   book: word(1),
   sea: word(2),
   sunset: word(3),
-  lavender: { title: 'Machines that learn.', text: ABOUT.inline.ai.note, cta: { label: 'See the projects', section: 'projects' } },
+  lavender: { title: 'A thought I keep.', text: '“Collect moments, ideas and experiences. The rest is just stuff.”' },
 };
 
 export const STATEMENT = {
@@ -130,7 +138,7 @@ export interface BotanicalSpec {
 
 export const BOTANICALS: BotanicalSpec[] = [
   { id: 'lavender', src: '/images/collage/flower-lavender.webp', l: '81.8%', t: '60.5%', w: '14%', z: 6, rotate: '8deg', sway: '0deg', dur: '0s', delay: '0s', signature: true, note: 'there’s a note here', depth: 17 },
-  { id: 'sprig', src: '/images/collage/flower-sprig.webp', l: '-9.5%', t: '126%', w: '18%', z: 5, rotate: '0deg', sway: '1.4deg', dur: '13s', delay: '-6s', note: 'a little sprig', depth: -10 },
-  { id: 'hydrangea', src: '/images/collage/flower-hydrangea.webp', l: '2.5%', t: '142%', w: '12.5%', z: 7, rotate: '6deg', sway: '1.2deg', dur: '12s', delay: '-2s', note: 'pressed & kept', depth: 24 },
-  { id: 'daisy', src: '/images/collage/flower-daisy.webp', l: '-7%', t: '108%', w: '12%', z: 6, rotate: '-4deg', sway: '2.2deg', dur: '9s', delay: '-3s', note: 'she loves me…', depth: -18 },
+  { id: 'sprig', src: '/images/collage/flower-sprig.webp', l: '-9.5%', t: '126%', w: '18%', z: 5, rotate: '0deg', sway: '1.4deg', dur: '13s', delay: '-6s', note: '', depth: -10 },
+  { id: 'hydrangea', src: '/images/collage/flower-hydrangea.webp', l: '2.5%', t: '142%', w: '12.5%', z: 7, rotate: '6deg', sway: '1.2deg', dur: '12s', delay: '-2s', note: '', depth: 24 },
+  { id: 'daisy', src: '/images/collage/flower-daisy.webp', l: '-7%', t: '108%', w: '12%', z: 6, rotate: '-4deg', sway: '2.2deg', dur: '9s', delay: '-3s', note: '', depth: -18 },
 ];

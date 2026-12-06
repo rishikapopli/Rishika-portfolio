@@ -6,6 +6,7 @@ import PaperBackground from '../components/magazine/PaperBackground';
 import MagazineCover from '../components/magazine/MagazineCover';
 import AboutSection from '../components/about/AboutSection';
 import ProjectsSection from '../components/projects/ProjectsSection';
+import SkillsSection from '../components/skills/SkillsSection';
 import BeyondSection from '../components/beyond/BeyondSection';
 import ResumeSection from '../components/resume/ResumeSection';
 import ContactSection from '../components/contact/ContactSection';
@@ -56,8 +57,9 @@ export default function HomePage() {
     <div className="mag" ref={root} data-motion="pending">
       <PaperBackground />
       <MagazineCover />
-      <AboutSection />
       <ProjectsSection />
+      <AboutSection />
+      <SkillsSection />
       <BeyondSection />
       <ResumeSection />
       <ContactSection />

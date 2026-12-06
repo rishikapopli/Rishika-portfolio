@@ -39,3 +39,22 @@
 @media (prefers-reduced-motion: reduce) {
   .ft *, .ft *::before, .ft *::after { animation: none !important; transition-duration: 0.01s !important; }
 }
+
+/* the round seal on the last page */
+.ft__seal { display: block; width: 52px; height: 52px; margin-bottom: 14px; color: #F3E9DC; }
+.ft__seal-text { font: 500 11.5px var(--m-mono); letter-spacing: 0.06em; }
+
+.ft__seal-btn { display: block; margin: 0 0 14px; padding: 0; border: 0; background: none; cursor: zoom-in; color: inherit; transition: transform 0.35s var(--m-ease, ease); }
+.ft__seal-btn:hover, .ft__seal-btn:focus-visible { transform: rotate(-6deg) scale(1.08); }
+.ft__seal-btn:focus-visible { outline: 2px solid #F3E9DC; outline-offset: 5px; border-radius: 50%; }
+.ft__seal-btn .ft__seal { margin-bottom: 0; }
+
+/* the large seal */
+.seal-zoom { position: fixed; inset: 0; z-index: 4000; display: grid; place-items: center; background: rgba(16, 12, 20, 0.88); cursor: zoom-out; animation: seal-fade 0.3s ease both; }
+.seal-zoom__art { width: min(78vmin, 560px); height: auto; color: #F3E9DC; animation: seal-in 0.5s cubic-bezier(0.2, 0.75, 0.2, 1) both; filter: drop-shadow(0 24px 60px rgba(0, 0, 0, 0.5)); }
+.seal-zoom__art .ft__seal-text { font: 500 11.5px var(--m-mono); letter-spacing: 0.06em; }
+.seal-zoom__close { position: absolute; top: clamp(16px, 3vw, 32px); right: clamp(16px, 3vw, 32px); padding: 10px 16px; border: 1px solid rgba(243, 233, 220, 0.5); background: none; color: #F3E9DC; letter-spacing: 0.2em; text-transform: uppercase; cursor: pointer; }
+.seal-zoom__close:focus-visible { outline: 2px solid #F3E9DC; outline-offset: 3px; }
+@keyframes seal-fade { from { opacity: 0; } }
+@keyframes seal-in { from { opacity: 0; scale: 0.3; rotate: -40deg; } }
+@media (prefers-reduced-motion: reduce) { .seal-zoom, .seal-zoom__art { animation: none; } .ft__seal-btn { transition: none; } }

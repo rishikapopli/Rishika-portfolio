@@ -30,7 +30,7 @@
 
 .ab-page {
   position: relative; z-index: 1;
-  display: grid; grid-template-columns: minmax(0, 46fr) minmax(0, 54fr); column-gap: clamp(28px, 5.6vw, 96px); align-items: start;
+  display: grid; grid-template-columns: minmax(0, 49fr) minmax(0, 51fr); column-gap: clamp(28px, 5vw, 88px); align-items: start;
   max-width: 1360px; margin: 0 auto; padding: clamp(48px, 7vh, 88px) var(--ds-pad) clamp(112px, 13vw, 208px);
 }
 
@@ -43,7 +43,7 @@
   --flat: 0 1px 2px rgba(41, 32, 43, 0.14), 0 7px 14px -9px rgba(41, 32, 43, 0.34);
   --lifted: 0 2px 4px rgba(41, 32, 43, 0.12), 0 24px 34px -18px rgba(41, 32, 43, 0.44);
   --label: 'Space Mono', var(--m-mono);
-  position: sticky; top: calc(var(--head) + 24px); justify-self: center; width: min(100%, calc((100svh - var(--head) - 44px) * 0.85)); min-width: min(100%, 340px); aspect-ratio: 860 / 1010; container-type: inline-size;
+  position: sticky; top: calc(var(--head) + 24px); justify-self: center; width: min(100%, calc((100svh - var(--head) - 44px) * 1.0)); min-width: min(100%, 340px); aspect-ratio: 860 / 850; container-type: inline-size;
 }
 .ab-board { position: relative; width: 100%; aspect-ratio: 860 / 815; }
 .ab-at { position: absolute; }
@@ -176,3 +176,7 @@
 @media (prefers-reduced-motion: reduce) {
   .ab *, .ab *::before, .ab *::after { transition: none !important; animation: none !important; }
 }
+
+/* a caption that is only a caption (the note is still to come) */
+.ab .ab-caption--still { cursor: default; }
+.ab-caption--still .ab-caption__words { background: none; }

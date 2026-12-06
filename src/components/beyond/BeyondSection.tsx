@@ -9,7 +9,7 @@ import '../../styles/beyond.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
-/** Chapter 04: "Beyond the Code". One continuous canvas; each chapter opens into its own full-screen story. */
+/** Chapter 05: "Beyond the Code". One continuous canvas; each chapter opens into its own full-screen story. */
 export default function BeyondSection() {
   const root = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
@@ -50,15 +50,15 @@ export default function BeyondSection() {
     if (!el || reduced) return;
     const ctx = gsap.context(() => {
       // a quiet, ordered opening: atmosphere, title, introduction, the three chapters, then their pictures
-      const tr = { trigger: '.bd-opening', start: 'top 92%', once: true };
-      gsap.from('.bd-atmos', { opacity: 0, duration: 1.6, ease: 'power2.out', scrollTrigger: tr });
-      gsap.from('.bd-title [data-ln]', { yPercent: 108, duration: 1.4, stagger: 0.14, delay: 0.5, ease: 'power4.out', scrollTrigger: tr });
-      gsap.from('.bd-intro > *', { opacity: 0, y: 14, duration: 1.1, stagger: 0.12, delay: 1.3, ease: 'power2.out', clearProps: 'opacity,transform', scrollTrigger: tr });
-      gsap.from('.bd-world', { opacity: 0, y: 44, duration: 1.2, stagger: 0.22, delay: 1.7, ease: 'power3.out', clearProps: 'opacity,transform', scrollTrigger: tr });
+      const tr = { trigger: '.bd-opening', start: 'top 78%', once: true };
+      gsap.from('.bd-atmos', { opacity: 0, duration: 0.8, ease: 'power2.out', scrollTrigger: tr });
+      gsap.from('.bd-title [data-ln]', { yPercent: 108, duration: 0.9, stagger: 0.08, delay: 0.05, ease: 'power4.out', scrollTrigger: tr });
+      gsap.from('.bd-intro > *', { opacity: 0, y: 14, duration: 0.7, stagger: 0.08, delay: 0.3, ease: 'power2.out', clearProps: 'opacity,transform', scrollTrigger: tr });
+      gsap.from('.bd-world', { opacity: 0, y: 44, duration: 0.8, stagger: 0.12, delay: 0.4, ease: 'power3.out', clearProps: 'opacity,transform', scrollTrigger: tr });
       gsap.utils.toArray<HTMLElement>('[data-reveal]').forEach((m, i) => {
         const img = m.querySelector('img');
-        gsap.fromTo(m, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: 1.3, delay: 2.3 + i * 0.1, ease: 'power3.inOut', clearProps: 'clipPath', scrollTrigger: tr });
-        if (img) gsap.fromTo(img, { scale: 1.14 }, { scale: 1, duration: 1.8, delay: 2.3 + i * 0.1, ease: 'power3.out', clearProps: 'transform', scrollTrigger: tr });
+        gsap.fromTo(m, { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', duration: 0.9, delay: 0.5 + i * 0.06, ease: 'power3.inOut', clearProps: 'clipPath', scrollTrigger: tr });
+        if (img) gsap.fromTo(img, { scale: 1.14 }, { scale: 1, duration: 1.2, delay: 0.5 + i * 0.06, ease: 'power3.out', clearProps: 'transform', scrollTrigger: tr });
       });
     }, el);
     document.fonts?.ready.then(() => ScrollTrigger.refresh());

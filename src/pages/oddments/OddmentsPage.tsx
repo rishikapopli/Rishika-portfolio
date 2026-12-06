@@ -101,62 +101,68 @@ const CONTACT_SHEET_DATA = [
   {
     id: 'frame-01',
     code: '01A',
-    title: 'Late afternoon shadow across warm paper',
-    location: 'CHANDIGARH',
-    date: 'OCT 2026',
-    imageUrl: null,
-    tone: ['#2A2333', '#C7B8E8', '#F5EEDF'],
-    caption: 'Swap `imageUrl` in CONTACT_SHEET_DATA with a real photograph from your roll.',
+    title: 'Rishika in the shallows at sunset',
+    location: '',
+    date: '',
+    imageUrl: '/images/landing/11.webp',
+    pos: '50% 55%',
+    tone: ['#2A2333', '#E0A15C', '#F5EEDF'],
+    caption: 'Watching an orange sunset over the sea.',
   },
   {
     id: 'frame-02',
     code: '02A',
-    title: 'Quiet street signage after rain',
-    location: 'NEW DELHI',
-    date: 'SEP 2026',
-    imageUrl: null,
+    title: 'Standing in a floor of rainbow light',
+    location: '',
+    date: '',
+    imageUrl: '/images/landing/22.webp',
+    pos: '50% 35%',
     tone: ['#242029', '#D6B06C', '#EAE0D0'],
-    caption: 'Street typography and wet asphalt—kept for colour and pacing reference.',
+    caption: 'A mirror selfie on a floor of shifting colour.',
   },
   {
     id: 'frame-03',
     code: '03A',
-    title: 'Desk notes before a morning presentation',
-    location: 'STUDIO DESK',
-    date: 'NOV 2026',
-    imageUrl: null,
-    tone: ['#1F1B24', '#DFB2BC', '#F5EEDF'],
-    caption: 'Half-finished diagrams and margin annotations right before everything clicked.',
+    title: 'Hydrangeas on a quiet street',
+    location: 'JAPAN',
+    date: '',
+    imageUrl: '/images/landing/33.webp',
+    pos: '50% 45%',
+    tone: ['#1F1B24', '#8E84C8', '#F5EEDF'],
+    caption: 'Pink dress, blue hydrangeas and a green iron fence.',
   },
   {
     id: 'frame-04',
     code: '04A',
-    title: 'Window seat above cloud cover',
-    location: 'IN TRANSIT',
-    date: 'AUG 2026',
-    imageUrl: null,
+    title: 'Outside Toyo University',
+    location: 'TOYO UNIVERSITY',
+    date: 'JUN 2026',
+    imageUrl: '/images/landing/44.webp',
+    pos: '50% 40%',
     tone: ['#212B38', '#9EB4CC', '#F5EEDF'],
-    caption: 'The particular quiet of having no signal for two hours.',
+    caption: 'Standing by the Toyo University sign during the exchange.',
   },
   {
     id: 'frame-05',
     code: '05A',
-    title: 'Bookshop aisle, second floor',
-    location: 'ARCHIVE WALK',
-    date: 'JUL 2026',
-    imageUrl: null,
-    tone: ['#29221F', '#C9A86A', '#F3E9D8'],
-    caption: 'Collected for the serif spines and worn linen covers.',
+    title: 'Lunch around a long table',
+    location: 'TOKYO',
+    date: 'JUN 2026',
+    imageUrl: '/images/beyond/japan-2.webp',
+    pos: '50% 50%',
+    tone: ['#181624', '#8E84C8', '#E6DFF0'],
+    caption: 'Sharing a meal with the other students.',
   },
   {
     id: 'frame-06',
     code: '06A',
-    title: 'Blue hour through a train window',
-    location: 'EVENING LINE',
-    date: 'NOV 2026',
-    imageUrl: null,
-    tone: ['#181624', '#8E84C8', '#E6DFF0'],
-    caption: 'Replace with a favourite candid frame and two honest lines.',
+    title: 'Smiles and peace signs',
+    location: 'TOKYO',
+    date: 'JUN 2026',
+    imageUrl: '/images/beyond/japan-3.webp',
+    pos: '50% 50%',
+    tone: ['#2A2333', '#DFB2BC', '#F5EEDF'],
+    caption: 'Three students in a busy food hall.',
   },
 ];
 
@@ -209,46 +215,38 @@ const MARGINS_DATA = [
   //   excerpt: 'A short excerpt...', body: ['Paragraph one...', 'Paragraph two...'], imageUrl: null },
 ];
 
+// Rishika's own slips, in her own words. Add more in the same shape.
 const SLIPS_DATA = [
   {
-    category: 'LITERARY LINE',
-    title: 'On Attention',
-    text: '“Attention is the rarest and purest form of generosity.” — Simone Weil',
+    category: '01 OF 06',
+    title: 'A thought I keep',
+    mark: '✳',
+    text: '“Collect moments, ideas and experiences. The rest is just stuff.”',
   },
   {
-    category: 'COLOUR STUDY',
-    title: 'Obsidian, Ivory & Champagne',
-    swatches: [
-      { name: 'Obsidian', hex: '#0B0A0D' },
-      { name: 'Warm Ivory', hex: '#F5EEDF' },
-      { name: 'Champagne', hex: '#D6B06C' },
-    ],
-    text: 'Let the dark ground hold the room; reserve warm gold strictly for the single sentence you want remembered.',
+    category: '02 OF 06',
+    title: 'A random fact',
+    text: 'I can turn one random question into a three-hour research rabbit hole.',
   },
   {
-    category: 'QUIET PROMPT',
-    title: 'Edit by Removal',
-    text: 'Open the last thing you built and remove one decorative element. Notice how much more intentional what remains feels.',
+    category: '03 OF 06',
+    title: 'The watchlist',
+    text: 'My comfort-watch universe: YJHD, K3G, Aladdin and To All the Boys I’ve Loved Before.',
   },
   {
-    category: 'COLOPHON NOTE',
-    title: 'On Print Permanence',
-    text: 'The best digital spaces borrow the pacing of physical print: deliberate margins, clear hierarchy, and zero urgency.',
+    category: '04 OF 06',
+    title: 'Somewhere next',
+    text: 'Currently dreaming about: More passport stamps, unfamiliar streets and places I’ve never heard of.',
   },
   {
-    category: 'COLOUR STUDY',
-    title: 'Velvet Aubergine & Wisteria',
-    swatches: [
-      { name: 'Velvet', hex: '#110D16' },
-      { name: 'Wisteria', hex: '#B4A7DE' },
-      { name: 'Peony', hex: '#E5B2BC' },
-    ],
-    text: 'Soft botanical tones against deep plum-black keep dark interfaces warm rather than clinical.',
+    category: '05 OF 06',
+    title: 'Currently obsessed',
+    text: 'Making AI do interesting things. Especially agentic systems, creative interfaces and ideas that turn into products.',
   },
   {
-    category: 'QUIET PROMPT',
-    title: 'Three-Frame Story',
-    text: 'Tell today’s story using only three details: a sound you noticed, a shadow, and one line someone said.',
+    category: '06 OF 06',
+    title: 'Tiny joys',
+    text: 'Pretty websites, good conversations, spontaneous plans and finding a new favourite café.',
   },
 ];
 
@@ -1333,7 +1331,7 @@ function CameraRollRoom({ onBack }) {
             </h1>
           </div>
           <p className="text-[13.5px] m-0 max-w-[38ch]" style={{ color: 'rgba(var(--od-fg-rgb), 0.62)' }}>
-            Select any frame to inspect full-bleed. Replace placeholder tones with your real images in <code className="font-mono text-[11px]">CONTACT_SHEET_DATA</code>.
+            Select any frame to inspect it in full.
           </p>
         </div>
 
@@ -1366,7 +1364,7 @@ function CameraRollRoom({ onBack }) {
                   }}
                 >
                   {frame.imageUrl ? (
-                    <img src={frame.imageUrl} alt={frame.title} className="absolute inset-0 w-full h-full object-cover" />
+                    <img src={frame.imageUrl} alt={frame.title} loading="lazy" className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: frame.pos }} />
                   ) : (
                     <div
                       className="absolute inset-0 pointer-events-none"
@@ -1411,7 +1409,7 @@ function CameraRollRoom({ onBack }) {
             >
               <div className="flex items-center justify-between mb-4 font-mono-ed text-[10px]">
                 <span style={{ color: 'var(--gold)' }}>
-                  FRAME {activeFrame.code} · {activeFrame.location} · {activeFrame.date}
+                  {['FRAME ' + activeFrame.code, activeFrame.location, activeFrame.date].filter(Boolean).join(' · ')}
                 </span>
                 <button
                   type="button"
@@ -1429,7 +1427,7 @@ function CameraRollRoom({ onBack }) {
                 }}
               >
                 {activeFrame.imageUrl ? (
-                  <img src={activeFrame.imageUrl} alt={activeFrame.title} className="w-full h-full object-cover" />
+                  <img src={activeFrame.imageUrl} alt={activeFrame.title} className="w-full h-full object-contain" />
                 ) : (
                   <div
                     className="w-full h-full flex items-center justify-center font-mono-ed text-[10px]"
@@ -1442,7 +1440,7 @@ function CameraRollRoom({ onBack }) {
                   </div>
                 )}
               </div>
-              <h2 className="font-display italic text-2xl m-0 mb-2">{activeFrame.title}</h2>
+              <h2 className="font-display italic text-2xl m-0 mb-2" style={{ color: 'var(--ivory)' }}>{activeFrame.title}</h2>
               <p className="text-[14.5px] leading-relaxed m-0" style={{ color: 'rgba(var(--od-fg-rgb), 0.72)' }}>
                 {activeFrame.caption}
               </p>
@@ -1677,6 +1675,7 @@ function ArchivalSlipModal({ serial, slipIndex, onNext, onClose }) {
           </div>
         )}
 
+        {slip.mark && <div className="text-3xl leading-none mb-3" style={{ color: '#B65C73' }} aria-hidden="true">{slip.mark}</div>}
         <p className="font-display italic text-xl leading-relaxed m-0 mb-8">{slip.text}</p>
 
         <div className="flex justify-end pt-4" style={{ borderTop: '1px solid var(--hairline-light)' }}>
@@ -1786,8 +1785,16 @@ export default function OddmentsPage() {
         <button
           type="button"
           onClick={() => navigate('/')} /* INTEGRATION: back to the homepage */
-          className="bg-transparent border-0 p-0 font-mono-ed text-[10px] cursor-pointer shrink-0 transition-colors hover:text-[#D6B06C]"
-          style={{ color: 'rgba(var(--od-fg-rgb), 0.65)' }}
+          className="font-mono-ed text-[10px] cursor-pointer shrink-0 transition-transform hover:-translate-y-px"
+          style={{
+            color: '#3F1F3B',
+            background: 'linear-gradient(100deg, #E9C9D2, #E4DAEC)',
+            border: '1px solid rgba(165, 86, 107, 0.65)',
+            borderRadius: 999,
+            padding: '7px 14px',
+            fontWeight: 600,
+            letterSpacing: '0.16em',
+          }}
         >
           ← Portfolio
         </button>

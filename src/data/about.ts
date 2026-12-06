@@ -4,10 +4,10 @@
  * Projects, achievements and skills belong to their own sections, not this one.
  */
 export const ABOUT = {
-  kicker: 'Chapter 02 · About',
-  folio: 'Page 02',
+  kicker: 'Chapter 03 · About',
+  folio: 'Page 03',
   /** shown over the cover as the page turns into About */
-  bridge: { label: 'Chapter 02 · About', line: 'The person behind the pixels.' },
+  bridge: { label: 'Chapter 03 · About', line: 'The person behind the pixels.' },
   /** what the hand-lettered heading says, for anyone who cannot see it */
   heading: 'Hey, it’s Rishika!',
   aside: 'the person behind the pixels',
@@ -29,8 +29,10 @@ export const ABOUT = {
   seal: 'Rishika Popli · Computer Science · Building Things · ',
 
   /** the handwritten caption under the portrait, and the note it tucks away or pulls out */
-  caption: { words: 'curious builder', hint: 'tap for a note' },
+  caption: { words: 'Rishika Popli', hint: 'tap for a note' },
+  /** the note says "coming soon" for now; the lines below are kept for when it is ready */
   note: {
+    soon: true,
     title: 'A little more about me…',
     lines: ['Always curious about what’s next.', 'Usually building something.', 'Never short of ideas to experiment with.'],
   },

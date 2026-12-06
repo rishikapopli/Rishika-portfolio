@@ -150,7 +150,7 @@
 .cv-track[data-cine] { height: 200vh; height: 200svh; }
 .cv-track[data-cine] > .cover { position: sticky; top: 0; overflow: clip; }
 /* About climbs over the end of the cover, like the next page */
-.mag .cv-track[data-cine] + .ab { margin-top: -35vh; margin-top: -35svh; box-shadow: 0 -26px 60px -22px rgba(var(--m-photo-shadow), 0.42); }
+.mag .cv-track[data-cine] + .pj { margin-top: -35vh; margin-top: -35svh; box-shadow: 0 -26px 60px -22px rgba(var(--m-photo-shadow), 0.42); }
 
 .cv-track[data-cine] .cv-veil {
   display: block;

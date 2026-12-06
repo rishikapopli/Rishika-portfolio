@@ -8,8 +8,7 @@ import IntroCopy from './IntroCopy';
 import MagazineFooter from './MagazineFooter';
 import CoverCursor from './CoverCursor';
 import CoverDiscovery, { type Found, type OpenNote } from './CoverDiscovery';
-import { BOTANICALS, COLLAGE } from '../../data/magazine';
-import { ABOUT } from '../../data/about';
+import { BOTANICALS, COLLAGE, COVER_BRIDGE } from '../../data/magazine';
 import { useCoverScroll } from '../../hooks/useCoverScroll';
 import { useCoverParallax } from '../../hooks/useCoverParallax';
 
@@ -54,8 +53,8 @@ export default function MagazineCover() {
         {/* shown only while the chosen photograph fills the page, on the way into About */}
         <div className="cv-veil" aria-hidden="true" />
         <div className="cv-bridge" aria-hidden="true">
-          <p className="mono">{ABOUT.bridge.label}</p>
-          <p className="cv-bridge__line">{ABOUT.bridge.line}</p>
+          {COVER_BRIDGE.label && <p className="mono">{COVER_BRIDGE.label}</p>}
+          <p className="cv-bridge__line">{COVER_BRIDGE.line}</p>
         </div>
         {/* the prints settle into a quiet row under the line, with pressed flowers drifting behind */}
         <div className="cv-strip" aria-hidden="true">

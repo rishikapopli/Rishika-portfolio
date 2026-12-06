@@ -12,7 +12,9 @@ const ZOOM_HERO = false;
 /** the roomy layout where the cover can hold still while it comes apart */
 const ROOMY = '(min-width: 1001px) and (min-height: 640px)';
 /** one column: phones and tablets */
-const STACKED = '(max-width: 1000.98px)';
+const STACKED = '(min-width: 701px) and (max-width: 1000.98px)';
+/** phones: the prints become a swipeable rail, so they are not thrown aside by scrolling */
+const RAIL = '(max-width: 700.98px)';
 /** two columns, but too short to hold the cover still */
 const SHORT = '(min-width: 1001px) and (max-height: 639.98px)';
 
@@ -232,7 +234,7 @@ function cinematic(track: HTMLElement) {
  * Phones, tablets and short screens: the cover scrolls normally and loosens as it goes.
  * Only the one-column layout lets a print open to full width; beside text it would cover it.
  */
-function compact(track: HTMLElement, stacked: boolean) {
+function compact(track: HTMLElement, stacked: boolean, rail = false) {
   const q = gsap.utils.selector(track);
   const scrubbed = (trigger: Element, start: string, end: string) => ({ trigger, start: `clamp(${start})`, end: `clamp(${end})`, scrub: 0.5, invalidateOnRefresh: true });
   const stage = q('.masthead-stage')[0];
@@ -240,18 +242,21 @@ function compact(track: HTMLElement, stacked: boolean) {
   const still = { x: 0, y: 0, rotation: 0 };
   const vw = () => window.innerWidth;
 
-  const name = gsap.timeline({ defaults: { ease: 'power1.in' }, scrollTrigger: scrubbed(stage, 'top 14%', 'bottom -6%') });
-  scatterLetters(name, q('.masthead .ltr-s') as HTMLElement[], 0.034, 0, 1, 0.1);
-  scatterLetters(name, q('.cv-echo .ltr-s') as HTMLElement[], 0.06, 0, 1, 0);
+  // on phones the name and the flowers stay where they are, in full colour: only wider screens let them come apart
+  if (!rail) {
+    const name = gsap.timeline({ defaults: { ease: 'power1.in' }, scrollTrigger: scrubbed(stage, 'top 14%', 'bottom -6%') });
+    scatterLetters(name, q('.masthead .ltr-s') as HTMLElement[], 0.034, 0, 1, 0.1);
+    scatterLetters(name, q('.cv-echo .ltr-s') as HTMLElement[], 0.06, 0, 1, 0);
 
-  q('.botanical').forEach((flower) => {
-    const [x, , spin] = FLOWERS[(flower as HTMLElement).dataset.bot!];
-    gsap.fromTo(flower.querySelector('.bot-exit'), still, { x: () => x * vw() * 1.1, y: -90, rotation: spin * 0.6, ease: 'power1.in', immediateRender: false, scrollTrigger: scrubbed(flower, 'center 40%', 'center -15%') });
-  });
+    q('.botanical').forEach((flower) => {
+      const [x, , spin] = FLOWERS[(flower as HTMLElement).dataset.bot!];
+      gsap.fromTo(flower.querySelector('.bot-exit'), still, { x: () => x * vw() * 1.1, y: -90, rotation: spin * 0.6, ease: 'power1.in', immediateRender: false, scrollTrigger: scrubbed(flower, 'center 40%', 'center -15%') });
+    });
+  }
 
   const prints = q('.pol-pos') as HTMLElement[];
   const hero = stacked && ZOOM_HERO ? prints.find((p) => p.dataset.pol === 'sea') : undefined;
-  prints.filter((p) => p !== hero).forEach((print) => {
+  if (!rail) prints.filter((p) => p !== hero).forEach((print) => {
     const [x, , spin] = PRINTS[print.dataset.pol!];
     gsap.fromTo(print, still, { x: () => x * vw() * 0.7, rotation: spin * 0.55, ease: 'power1.in', immediateRender: false, scrollTrigger: scrubbed(print, 'center 36%', 'bottom -8%') });
   });
@@ -292,6 +297,7 @@ export function useCoverScroll(track: RefObject<HTMLElement | null>) {
     const mm = gsap.matchMedia();
     mm.add(ROOMY, () => cinematic(el));
     mm.add(STACKED, () => compact(el, true));
+    mm.add(RAIL, () => compact(el, true, true));
     mm.add(SHORT, () => compact(el, false));
     document.fonts?.ready.then(() => ScrollTrigger.refresh());
     return () => mm.revert();

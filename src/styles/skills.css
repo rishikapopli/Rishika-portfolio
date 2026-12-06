@@ -1,0 +1,199 @@
+/* ══════════════════════════════════════════════
+   SKILLS · four stationery folders on a warm ivory desk
+   Lavender, sage, butter and dusty rose, each with small things attached to it.
+   Ivory ground and plum ink by day; by night the desk goes dark and the sheet becomes dark paper,
+   while the folders stay pastel, like coloured card on a dark desk.
+   ══════════════════════════════════════════════ */
+.sk {
+  --ds-ground: #F5F0E9; --ds-ink: #261B2B; --ds-soft: #695A6E; --ds-accent: #6C4B88;
+  --ds-rule: rgba(38, 27, 43, 0.18); --ds-rule-strong: rgba(38, 27, 43, 0.6);
+  --paper-ink: #3A2340; --paper-soft: #6A5470;          /* the folders and the note: pastel paper in both themes */
+  --sheet-bg: #FCF9F4; --sheet-ink: #3A2340; --sheet-soft: #6A5470; --sheet-rgb: 58, 35, 64; --sheet-accent: #7A5A86;
+  --stage-h: clamp(380px, 33vw, 430px);   /* the open sheet */
+  --low: clamp(92px, 8.6vw, 116px);       /* a folder when the row is low */
+  --fh: clamp(250px, 22.4vw, 304px);      /* a folder at rest */
+  --gap: clamp(14px, 1.9vw, 26px);
+  --rest: calc((var(--stage-h) + var(--low) + 40px - var(--fh)) / 2 + 30px);   /* where the folders rest, from the board's foot */
+  position: relative; z-index: 4; overflow-x: clip;
+  background: var(--ds-ground); color: var(--ds-ink); border-top: 1px solid var(--ds-rule);
+}
+.sk__wrap { width: min(1280px, 100% - 2 * var(--ds-pad)); margin-inline: auto; padding: var(--ds-chapter-top) 0 clamp(60px, 8vw, 110px); }
+.sk__label { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 14px; border-bottom: 3px double var(--ds-rule-strong); color: var(--ds-soft); }
+.sk *:focus-visible { outline: 2px solid var(--ds-ink); outline-offset: 4px; }
+
+/* ── heading, introduction and the pinned note: one composition ── */
+.sk-open { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); gap: clamp(26px, 4.4vw, 70px); align-items: end; padding: clamp(26px, 3.6vw, 52px) 0 clamp(14px, 2vw, 28px); }
+.sk-open__title { font-family: var(--m-display); font-weight: 500; font-size: calc(var(--ds-title) * 0.94); line-height: 0.98; letter-spacing: -0.03em; }
+.sk-open__title .c-ln { display: block; overflow: hidden; padding: 0.04em 0.06em 0.12em; }
+.sk-open__it { font-style: italic; color: var(--ds-accent); padding-left: 0.5em !important; }
+.sk-open__side { display: flex; align-items: flex-end; justify-content: space-between; gap: clamp(18px, 2.6vw, 36px); padding: 0 0 0.5em clamp(18px, 2.4vw, 32px); border-left: 1px solid var(--ds-rule-strong); }
+.sk-open__lede { max-width: 20em; font: 400 clamp(1.05rem, 1.35vw, 1.25rem)/1.5 var(--m-display); }
+
+.sk-note { position: relative; flex: none; width: clamp(170px, 15vw, 206px); padding: 20px 18px 16px; background: #F6E8A9; color: var(--paper-ink); rotate: 3deg; box-shadow: 0 14px 22px -14px rgba(38, 27, 43, 0.55), 0 1px 0 rgba(255, 255, 255, 0.5) inset; transition: rotate 0.5s var(--m-ease), translate 0.5s var(--m-ease); }
+.sk-note:hover { rotate: 0.5deg; translate: 0 -3px; }
+.sk-note__pin { position: absolute; top: -7px; left: 50%; translate: -50% 0; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff, #C9768A 60%); box-shadow: 0 3px 4px rgba(38, 27, 43, 0.35); }
+.sk-note__label { margin: 0 0 8px; color: #8D5A3A; letter-spacing: 0.18em; text-transform: uppercase; font-size: 10px; }
+.sk-note ul { display: grid; gap: 2px; }
+.sk-note li { font: 500 1.28rem/1.15 var(--c-hand, 'Caveat', cursive); }
+.sk-note li::before { content: '→ '; color: #A5566B; }
+
+/* ═════════ the board: one fixed height, so nothing on the page moves when a folder opens ═════════ */
+.sk-board { position: relative; }
+.sk-hint { margin: 18px 0 0; text-align: center; color: var(--ds-soft); letter-spacing: 0.22em; text-transform: uppercase; font-size: 10.5px; }
+
+/* the desk is a grid: four equal columns, an even gap, no collisions between tabs */
+.sk-desk { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); align-items: end; max-width: 1180px; margin-inline: auto; padding: 18px 0 0; }
+.sk-slot { position: relative; min-width: 0; transition: opacity 0.5s ease; }
+.sk-slot--1 { --rot: -0.9deg; } .sk-slot--2 { --rot: 0.7deg; } .sk-slot--3 { --rot: -0.5deg; } .sk-slot--4 { --rot: 0.9deg; }
+
+/* ═════════ one folder ═════════
+   All parts are placed in percentages of the folder's own box, so the proportions never drift:
+   back sheet 11→100% · tab 0→12% · inserts 14→46% · front pocket 40→100%. */
+.fd { --f: #D9CAEE; --f-deep: #B9A3DA; --f-ink: #3A2340; --tab: 8%;
+  position: relative; display: block; width: 100%; height: var(--fh); padding: 0; background: none; border: 0; color: var(--f-ink); text-align: left; cursor: pointer;
+  container-type: inline-size; rotate: var(--rot); translate: 0 0;
+  transition: translate 0.55s var(--m-ease), rotate 0.55s var(--m-ease), height 0.65s var(--m-ease); -webkit-tap-highlight-color: transparent; }
+.fd--sage { --f: #D2E2CF; --f-deep: #A6C0A4; --tab: 36%; }
+.fd--butter { --f: #F3E7AE; --f-deep: #E0CC78; --tab: 14%; }
+.fd--rose { --f: #F0CED8; --f-deep: #DDA6B6; --tab: 56%; }
+.fd:hover, .fd:focus-visible { translate: 0 -9px; rotate: calc(var(--rot) * 0.25); }
+.fd:active { translate: 0 -3px; }
+
+/* the paper grain, used on every paper surface */
+.fd__back, .fd__front, .sk-sheet__body, .sk-note { --grain: url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .25 0 0 0 0 .15 0 0 0 0 .25 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+/* the back sheet, with its own soft shadow on the desk */
+.fd__back { position: absolute; left: 0; right: 0; top: 11%; bottom: 0; background-color: var(--f-deep); background-image: var(--grain), linear-gradient(180deg, rgba(255, 255, 255, 0.3), transparent 55%); border-radius: 3px 9px 3px 3px; border: 1px solid rgba(58, 35, 64, 0.16); box-shadow: 0 18px 22px -16px rgba(38, 27, 43, 0.6), 0 2px 3px rgba(38, 27, 43, 0.14); }
+/* the tab, with its number */
+.fd__tab { position: absolute; top: 0; left: var(--tab); width: 34%; height: 12.5%; display: flex; align-items: center; justify-content: center; background-color: var(--f-deep); background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.35), transparent); border-radius: 7px 7px 0 0; clip-path: polygon(0 100%, 6% 8%, 12% 0, 88% 0, 94% 8%, 100% 100%); color: var(--f-ink); font-size: 9.5px; letter-spacing: 0.22em; text-transform: uppercase; white-space: nowrap; }
+/* the inserts: two sheets, one behind the other, each a little off true */
+.fd__paper { position: absolute; background: #FDFAF4; border-radius: 1px; box-shadow: 0 1px 2px rgba(38, 27, 43, 0.28), 0 -1px 0 rgba(255, 255, 255, 0.7) inset; transition: translate 0.55s var(--m-ease), rotate 0.55s var(--m-ease); }
+.fd__paper--b { left: 9%; right: 6%; top: 17%; bottom: 52%; background: #F4EDE0; rotate: 1.6deg; }
+.fd__paper--a { left: 6%; right: 9%; top: 14.5%; bottom: 50%; rotate: -1.1deg; overflow: hidden; }
+.fd__paper i { display: block; height: 1px; margin: 11% 8% 0; background: rgba(58, 35, 64, 0.2); }
+.fd__paper i + i { margin-right: 34%; margin-top: 7%; }
+.fd:hover .fd__paper--a, .fd:focus-visible .fd__paper--a { translate: 0 -11%; rotate: -2deg; }
+.fd:hover .fd__paper--b, .fd:focus-visible .fd__paper--b { translate: 0 -6%; rotate: 2.4deg; }
+.fd__scrawl { display: block; margin: 7% 8% 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 500 clamp(0.95rem, 6.2cqw, 1.3rem)/1.1 var(--c-hand, 'Caveat', cursive); color: #5B3D78; rotate: -0.8deg; }
+/* the front pocket: lower than a plain card, with a lit edge and a slightly uneven top */
+.fd__front { position: absolute; left: 0; right: 0; top: 41%; bottom: 0; display: flex; flex-direction: column; gap: 3%; padding: 5.5cqw 7cqw; background-color: var(--f); background-image: var(--grain), linear-gradient(180deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0) 40%, rgba(58, 35, 64, 0.07)); border-radius: 2px 2px 5px 5px; box-shadow: 0 0 0 1px rgba(58, 35, 64, 0.12) inset, 0 -1px 0 rgba(255, 255, 255, 0.75) inset, 0 -7px 12px -9px rgba(38, 27, 43, 0.5); clip-path: polygon(0 1.2%, 14% 0.3%, 37% 1.3%, 60% 0.2%, 83% 1%, 100% 0.2%, 100% 100%, 0 100%); }
+.fd__title { font: 600 7.5cqw/1.05 var(--m-display); letter-spacing: -0.02em; white-space: nowrap; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35); }
+.fd__count { color: var(--paper-soft); font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase; }
+.fd__cue { font-style: normal; opacity: 0; transition: opacity 0.35s ease; }
+.fd:hover .fd__cue, .fd:focus-visible .fd__cue, .fd.is-open .fd__cue { opacity: 1; }
+@media (hover: none) { .fd__cue { opacity: 1; } }
+/* a soft contact shadow under each folder */
+.fd::after { content: ''; position: absolute; left: 5%; right: 5%; bottom: -10px; height: 18px; background: radial-gradient(ellipse at center, rgba(38, 27, 43, 0.36), transparent 70%); filter: blur(5px); z-index: -1; pointer-events: none; transition: opacity 0.4s ease; }
+.fd:hover::after { opacity: 0.65; }
+
+/* ═════════ the small things on each folder ═════════ */
+.fd__decor { position: absolute; inset: 0; pointer-events: none; transition: opacity 0.35s ease; }
+.dc { position: absolute; display: block; }
+.dc-sticker { filter: drop-shadow(0 1px 1px rgba(38, 27, 43, 0.3)); }
+.dc-note { font: 500 clamp(0.95rem, 6.2cqw, 1.25rem)/1.05 var(--c-hand, 'Caveat', cursive); color: #5B3D78; left: 7%; bottom: 7%; width: 54%; rotate: -2deg; }
+/* 01 lavender */
+.fd--lavender .dc-clip { right: 9%; top: 27%; width: 7.5%; rotate: 8deg; filter: drop-shadow(1px 2px 1px rgba(38, 27, 43, 0.3)); }
+.fd--lavender .dc-net { right: 7%; bottom: 7%; width: 40%; opacity: 0.8; }
+.fd--lavender .dc-flower { left: 7%; bottom: 6%; width: 17%; rotate: -10deg; }
+.fd--lavender .dc-star--1 { right: 12%; top: 49%; width: 6.4%; rotate: 12deg; }
+.fd--lavender .dc-star--2 { left: 31%; bottom: 10%; width: 5%; rotate: -8deg; }
+.fd--lavender .dc-star--3 { left: 28%; bottom: 20%; width: 4%; rotate: 20deg; }
+/* 02 sage */
+.fd--sage .dc-washi { right: -3%; top: 3%; width: 27%; height: 6.5%; rotate: 38deg; background: repeating-linear-gradient(115deg, rgba(160, 196, 160, 0.78) 0 5px, rgba(248, 250, 240, 0.78) 5px 10px); box-shadow: 0 1px 2px rgba(38, 27, 43, 0.2); clip-path: polygon(0 8%, 4% 0, 8% 10%, 12% 0, 88% 0, 92% 10%, 96% 0, 100% 8%, 100% 92%, 96% 100%, 92% 90%, 88% 100%, 12% 100%, 8% 90%, 4% 100%, 0 92%); }
+.fd--sage .dc-leaf { right: 8%; bottom: 8%; width: 17%; rotate: 14deg; }
+.fd--sage .dc-code { right: 29%; bottom: 14%; font: 600 clamp(1rem, 7cqw, 1.4rem)/1 var(--c-hand, 'Caveat', cursive); color: #4F6F52; rotate: -6deg; }
+/* 03 butter */
+.fd--butter .dc-tab { right: -4%; top: 45%; width: 8%; height: 14%; background: #F4B3C4; border-radius: 0 4px 4px 0; box-shadow: 1px 1px 2px rgba(38, 27, 43, 0.25); }
+.fd--butter .dc-smile { right: 9%; bottom: 8%; width: 17%; rotate: 8deg; }
+.fd--butter .fd__paper--b { background-color: #FBF6E6; background-image: linear-gradient(rgba(58, 35, 64, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(58, 35, 64, 0.1) 1px, transparent 1px); background-size: 9px 9px; }
+/* 04 rose */
+.fd--rose .dc-bow { right: 6%; top: 36.5%; width: 21%; rotate: 8deg; filter: drop-shadow(0 1px 1px rgba(38, 27, 43, 0.28)); }
+.fd--rose .dc-heart { right: 9%; bottom: 8%; width: 16%; rotate: -8deg; }
+.fd--rose .dc-star--1 { right: 29%; bottom: 20%; width: 6%; rotate: 10deg; }
+.fd--rose .dc-star--2 { right: 33%; bottom: 8%; width: 4.4%; rotate: -14deg; }
+.fd--rose .dc-star--3 { right: 6%; bottom: 31%; width: 4.4%; rotate: 18deg; }
+
+/* ═════════ a folder open: it is the sheet, so the row drops low and the rest recede ═════════ */
+.fd.is-open::before { content: ''; position: absolute; left: 0; right: 0; top: 41%; bottom: 0; box-shadow: 0 0 0 2px var(--f-ink); border-radius: 2px 2px 5px 5px; pointer-events: none; }
+.sk-slot.is-away { opacity: 0.85; }
+
+/* ═════════ the sheet ═════════ */
+:root[data-theme='dark'] .sk {
+  --ds-ground: #211921; --ds-ink: #E9DCCB; --ds-soft: #BFAEC4; --ds-accent: #D5BFEC;
+  --ds-rule: rgba(233, 220, 203, 0.2); --ds-rule-strong: rgba(233, 220, 203, 0.62);
+  --sheet-bg: #2D222D; --sheet-ink: #EFE4D4; --sheet-soft: #BFAEC4; --sheet-rgb: 233, 220, 203; --sheet-accent: #CDB5E6;
+}
+:root[data-theme='dark'] .fd { filter: brightness(0.94) saturate(0.96); }
+:root[data-theme='dark'] .fd::after { opacity: 1; }
+.sk-stage { min-height: 0; }
+.sk-stage .sk-sheet { height: 100%; }
+.sk-sheet { --edge: #B79BDD; position: relative; padding: 0; will-change: transform; }
+.sk-sheet--sage { --edge: #8FB38F; } .sk-sheet--butter { --edge: #D9BE57; } .sk-sheet--rose { --edge: #D68CA0; }
+.sk-sheet__body { position: relative; height: 100%; overflow-y: auto; scrollbar-width: thin; padding: clamp(22px, 2.8vw, 38px) clamp(20px, 3.4vw, 52px) clamp(20px, 2.6vw, 34px) clamp(34px, 4.6vw, 70px); background-color: var(--sheet-bg); background-image: var(--grain); color: var(--sheet-ink); border: 1px solid rgba(var(--sheet-rgb), 0.18); box-shadow: 0 2px 3px rgba(38, 27, 43, 0.12), 0 30px 50px -28px rgba(38, 27, 43, 0.55), 0 -1px 0 rgba(255, 255, 255, 0.6) inset; }
+.sk-sheet::before { content: ''; position: absolute; z-index: 1; top: 0; bottom: 0; left: clamp(20px, 3vw, 44px); width: 2px; background: var(--edge); opacity: 0.8; pointer-events: none; }
+.sk-sheet::after { content: ''; position: absolute; z-index: 1; right: 0; bottom: 0; width: 32px; height: 32px; background: linear-gradient(315deg, var(--ds-ground) 49.5%, var(--edge) 50%); pointer-events: none; }
+.sk-sheet__tab { position: absolute; z-index: 2; left: clamp(34px, 4.6vw, 70px); top: -23px; height: 24px; display: inline-flex; align-items: center; padding: 0 18px; background: var(--edge); color: #3A2340; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; clip-path: polygon(0 100%, 6% 0, 94% 0, 100% 100%); }
+.sk-sheet__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; padding-bottom: 12px; margin-bottom: 4px; border-bottom: 1px solid rgba(var(--sheet-rgb), 0.3); }
+.sk-sheet__no { margin: 0 0 6px; color: var(--sheet-soft); letter-spacing: 0.18em; text-transform: uppercase; font-size: 10.5px; }
+.sk-sheet__title { font: 600 clamp(1.6rem, 2.5vw, 2.3rem)/1.02 var(--m-display); letter-spacing: -0.025em; }
+.sk-sheet__line { margin: 2px 0 0; font: italic 400 1rem/1.3 var(--m-display); color: var(--sheet-soft); }
+.sk-sheet__close { padding: 10px 14px; background: none; border: 1px solid rgba(var(--sheet-rgb), 0.45); color: var(--sheet-ink); letter-spacing: 0.14em; text-transform: uppercase; font-size: 10px; cursor: pointer; white-space: nowrap; transition: background-color 0.25s ease, color 0.25s ease; }
+.sk-sheet__close:hover { background: var(--sheet-ink); color: var(--sheet-bg); }
+.sk .sk-sheet *:focus-visible { outline-color: var(--sheet-ink); }
+.sk-sheet:not(.is-still) .sk-sheet__body > * { animation: sk-in 0.45s ease both 0.2s; }
+.sk-sheet:not(.is-still) .sk-tools li { animation: sk-in 0.5s ease both var(--d, 0.3s); }
+@keyframes sk-in { from { opacity: 0; translate: 0 10px; } }
+
+.sk-tools { columns: 2; column-gap: clamp(24px, 4vw, 64px); }
+.sk-tools li { display: grid; gap: 3px; break-inside: avoid; padding: 11px 0 10px; border-bottom: 1px solid rgba(var(--sheet-rgb), 0.16); }
+.sk-tool__name { font: 600 1.02rem/1.2 var(--m-sans); letter-spacing: -0.005em; }
+.sk-tool__note { font: 400 0.88rem/1.42 var(--m-sans); color: var(--sheet-soft); max-width: 36em; }
+.sk-tool__seen { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin-top: 4px; font: 400 0.82rem/1.4 var(--m-sans); color: var(--sheet-soft); }
+.sk-tool__seen i { font: normal 400 10px var(--m-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--sheet-accent); }
+.sk-tool__seen a { color: var(--sheet-ink); font-weight: 500; text-decoration: underline; text-decoration-color: rgba(var(--sheet-rgb), 0.35); text-underline-offset: 3px; transition: text-decoration-color 0.25s ease; }
+.sk-tool__seen a:hover { text-decoration-color: var(--sheet-ink); }
+.sk-tool__seen a + a::before { content: '·'; margin-right: 10px; color: var(--sheet-soft); display: inline-block; text-decoration: none; }
+.sk-tool__seen em { font-style: italic; }
+
+/* ═════════ wide screens: stage above, folders below, both inside the fixed board ═════════ */
+@media (min-width: 761px) {
+  .sk-board { height: calc(var(--stage-h) + var(--low) + 40px); }
+  .sk-stage { position: absolute; z-index: 3; left: 0; right: 0; top: 24px; height: var(--stage-h); pointer-events: none; }
+  .sk-stage .sk-sheet { pointer-events: auto; }
+  .sk-desk { position: absolute; left: 0; right: 0; bottom: var(--rest); width: 100%; transition: bottom 0.7s var(--m-ease); }
+  .sk-hint { position: absolute; left: 0; right: 0; bottom: calc(var(--rest) - 40px); margin: 0; }
+  .sk-desk.is-compact { bottom: 0; align-items: end; }
+  .sk-desk.is-compact .fd { height: var(--low); }
+  .sk-desk.is-compact .fd:hover, .sk-desk.is-compact .fd:focus-visible { translate: 0 -5px; rotate: 0deg; }
+  .sk-desk.is-compact .fd__decor, .sk-desk.is-compact .fd__paper, .sk-desk.is-compact .fd__count, .sk-desk.is-compact .fd::after { opacity: 0; visibility: hidden; }
+  .sk-desk.is-compact .fd__front { top: 36%; justify-content: center; padding-block: 0; }
+  .sk-desk.is-compact .fd__title { font-size: 6.4cqw; }
+  .sk-desk.is-compact .fd.is-open::before { top: 36%; }
+}
+@media (min-width: 761px) and (max-width: 1099px) { .sk { --stage-h: clamp(520px, 62vw, 600px); } }
+@media (min-width: 1100px) { .sk-tools { columns: 3; } }
+
+/* ═════════ phones: the folders become a stack, each opening above itself ═════════ */
+@media (max-width: 760px) {
+  .sk { --fh: clamp(222px, 66vw, 262px); }
+  .fd__title { font-size: 6.4cqw; }
+  .fd--lavender .dc-net { width: 31%; bottom: 6%; }
+  .fd--lavender .dc-star--1 { top: 52%; right: 36%; }
+  .fd--sage .dc-note, .fd--butter .dc-note, .fd--rose .dc-note { width: 48%; }
+  .sk-open { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .sk-open__it { padding-left: 0.2em !important; }
+  .sk-open__side { flex-direction: column; align-items: flex-start; gap: 26px; padding-left: 0; border-left: 0; }
+  .sk-note { width: min(100%, 240px); }
+  .sk-desk { grid-template-columns: minmax(0, 1fr); gap: 34px; padding-top: 22px; }
+  .fd:hover, .fd:focus-visible { translate: 0 -4px; }
+  .sk-slot.is-away { opacity: 1; }
+  .sk-slot .sk-sheet { margin: 30px 0 26px; }
+  .sk-sheet__body { height: auto; overflow: visible; }
+  .sk-sheet__head { flex-direction: column; }
+  .sk-tools { columns: 1; }
+  .sk-hint { margin-top: 26px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fd, .fd__paper, .sk-slot, .sk-desk, .sk-note { transition: none; }
+  .sk-sheet__body > *, .sk-tools li { animation: none !important; }
+}

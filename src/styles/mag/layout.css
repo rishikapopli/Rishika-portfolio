@@ -337,3 +337,32 @@
 
 /* ── continuous scroll: chapters sit below the fixed header ── */
 #projects, #about { scroll-margin-top: calc(var(--m-frame-inset) + var(--m-header-h)); }
+
+/* Oddments is a room of its own, not a chapter of the scroll, so its link is marked: a blush highlighter, a small sparkle that turns */
+.mh__link--oddments { position: relative; z-index: 0; }
+.mh__link--oddments::before {
+  content: '';
+  position: absolute; z-index: -1; left: -8px; right: -8px; top: 50%; height: 1.55em; translate: 0 -50%;
+  background: linear-gradient(100deg, rgba(233, 201, 210, 0.9), rgba(228, 218, 236, 0.9));
+  border-radius: 2px; rotate: -1.4deg;
+  transition: rotate 0.5s var(--m-ease), scale 0.5s var(--m-ease);
+}
+.mh__link--oddments::after { transform: scaleX(0); }
+.mh__nav .mh__link--oddments { opacity: 1 !important; }
+.mh__link--oddments:hover::before { rotate: 0.8deg; scale: 1.04 1.1; }
+.mh__link--oddments i { display: none; }
+.mh__nav .mh__link--oddments > span, .mh__link--oddments { color: inherit; }
+:root[data-theme='dark'] .mh__link--oddments::before { background: linear-gradient(100deg, rgba(113, 72, 88, 0.85), rgba(58, 45, 72, 0.9)); }
+.menu-sheet a.mh__link--oddments::before { height: 1.1em; left: -10px; right: -10px; }
+@media (prefers-reduced-motion: reduce) { .mh__link--oddments::before { transition: none; } }
+
+/* Oddments, stronger: a sealed pill and a small sparkle, so it reads as a different kind of link */
+.mh__link--oddments { padding: 7px 14px !important; margin: 0 -2px; border: 1px solid rgba(165, 86, 107, 0.65); border-radius: 999px; }
+.mh__link--oddments::before { left: 0; right: 0; height: 100%; border-radius: 999px; rotate: 0deg; }
+.mh__link--oddments:hover::before { rotate: 0deg; scale: 1.03 1.12; }
+.mh__nav .mh__link--oddments::after { content: none; }
+:root[data-theme='dark'] .mh__link--oddments { border-color: rgba(227, 163, 180, 0.65); }
+
+/* Oddments speaks in its own voice: an italic serif, where the other links are small capitals */
+.mh__nav .mh__link--oddments, .menu-sheet a.mh__link--oddments { font-family: var(--m-display); font-style: italic; font-weight: 500; font-size: 1.2rem; letter-spacing: 0; text-transform: none; line-height: 1; padding-top: 6px !important; padding-bottom: 8px !important; }
+.mh__nav .mh__link--oddments:hover { letter-spacing: 0; }

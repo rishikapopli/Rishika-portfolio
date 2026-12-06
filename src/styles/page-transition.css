@@ -3,6 +3,7 @@
 .pt--home { --pt-bg: #E4DAEE; --pt-ink: #2A1A33; --pt-accent: #8B6FA8; }
 .pt--about { --pt-bg: #F2D5DE; --pt-ink: #3F1F3B; --pt-accent: #A5566B; }
 .pt--projects { --pt-bg: #F3E4B8; --pt-ink: #3A2A1A; --pt-accent: #A8741F; }
+.pt--skills { --pt-bg: #DCE5D9; --pt-ink: #2C3A2E; --pt-accent: #5C7860; }
 .pt--beyond { --pt-bg: #7A2745; --pt-ink: #FBE7EC; --pt-accent: #F2B8C6; }
 .pt--oddments { --pt-bg: #17131B; --pt-ink: #F5EEDF; --pt-accent: #C9A86A; }
 .pt--resume { --pt-bg: #EFE8DA; --pt-ink: #2B2420; --pt-accent: #8D6B4A; }
@@ -10,6 +11,7 @@
 :root[data-theme='dark'] .pt--home { --pt-bg: #2A2133; --pt-ink: #EDE4F3; }
 :root[data-theme='dark'] .pt--about { --pt-bg: #3A2530; --pt-ink: #F6DDE5; }
 :root[data-theme='dark'] .pt--projects { --pt-bg: #3A3220; --pt-ink: #F5E7BE; }
+:root[data-theme='dark'] .pt--skills { --pt-bg: #233126; --pt-ink: #E3EDE2; }
 :root[data-theme='dark'] .pt--resume { --pt-bg: #2A2621; --pt-ink: #EFE8DA; }
 :root[data-theme='dark'] .pt--contact { --pt-bg: #33232B; --pt-ink: #F3E9E8; }
 

@@ -15,7 +15,7 @@ export default function MagazineHeader() {
   const navigate = useNavigate();
   const onHome = pathname === '/';
 
-  // scroll-spy: the active item is the last chapter whose top has passed ~38% of the viewport
+  // scroll-spy: the active item is the last chapter whose top has risen past 60% of the viewport (so a chapter counts as current once it fills the lower part of the screen)
   useEffect(() => {
     if (!onHome) {
       // a case study belongs to Projects
@@ -25,7 +25,7 @@ export default function MagazineHeader() {
     let raf = 0;
     const on = () => {
       raf = 0;
-      const line = window.innerHeight * 0.38;
+      const line = window.innerHeight * 0.6;
       let cur = '';
       for (const id of SECTION_IDS) {
         const el = document.getElementById(id);
@@ -95,7 +95,7 @@ export default function MagazineHeader() {
                 {item.label}
               </a>
             ) : (
-              <NavLink key={item.to} to={item.to} className="mh__link" onClick={toRoute}>
+              <NavLink key={item.to} to={item.to} className="mh__link mh__link--oddments" onClick={toRoute}>
                 {item.label}
               </NavLink>
             ),
@@ -135,7 +135,7 @@ export default function MagazineHeader() {
                 {item.to.startsWith('#') ? (
                   <a href="#/" onClick={toSection(item.to.slice(1))}>{item.label}</a>
                 ) : (
-                  <Link to={item.to} onClick={toRoute}>{item.label}</Link>
+                  <Link to={item.to} className="mh__link--oddments" onClick={toRoute}>{item.label}</Link>
                 )}
               </m.div>
             ))}

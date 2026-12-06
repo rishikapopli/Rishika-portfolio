@@ -67,8 +67,12 @@ export default function AboutCollage() {
       {/* the note waits behind the print and slides out from under its lower edge */}
       <div className="ab-slot">
         <div className="ab-note" id="ab-note">
-          <p>{note.title}</p>
-          <ul>{note.lines.map((l) => <li key={l}>{l}</li>)}</ul>
+          {note.soon ? <p>Coming soon</p> : (
+            <>
+              <p>{note.title}</p>
+              <ul>{note.lines.map((l) => <li key={l}>{l}</li>)}</ul>
+            </>
+          )}
         </div>
       </div>
 

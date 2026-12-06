@@ -7,7 +7,7 @@ import { RESUME_PDF } from './resumeFile';
 import '../../styles/closing.css';
 import '../../styles/resume.css';
 
-/** Chapter 05 of the continuous scroll: "The Edition" — the résumé document, presented as a publication. */
+/** Chapter 06 of the continuous scroll: "The Edition" — the résumé document, presented as a publication. */
 export default function ResumeSection({ pdf = RESUME_PDF }: { pdf?: string | null }) {
   const root = useRef<HTMLElement>(null);
   const [pages, setPages] = useState(0);

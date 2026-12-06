@@ -1,0 +1,92 @@
+import { PROJECTS } from './projects';
+
+/*
+ * The four folders on the desk. The tools in each are the owner's own list. Beside a tool,
+ * "Used in" names the projects whose stacks (src/data/projects, which follow the repositories at
+ * github.com/rishikapopli) actually include it, worked out here rather than typed; a tool no
+ * project's stack names simply has none. The one-line notes describe what the tool is for.
+ */
+
+interface ToolSpec {
+  name: string;
+  /** what the tool is for, in a line */
+  note: string;
+  /** how it is written in a project's stack, when that differs from its name */
+  match?: RegExp;
+}
+interface FolderSpec {
+  id: string;
+  title: string;
+  /** a line of its own, written on the sheet */
+  line: string;
+  tone: 'lavender' | 'sage' | 'butter' | 'rose';
+  tools: ToolSpec[];
+}
+
+const FOLDERS: FolderSpec[] = [
+  {
+    id: 'ai', title: 'AI & Intelligence', line: 'Models, retrieval and agents', tone: 'lavender',
+    tools: [
+      { name: 'Python', match: /python/i, note: 'The language behind my AI work: APIs, retrieval and document pipelines.' },
+      { name: 'Google Gemini', match: /gemini/i, note: 'Language-model calls for things like pulling a timetable out of a document.' },
+      { name: 'Ollama', note: 'Running language models locally, so a project can work without a cloud key.' },
+      { name: 'Machine Learning', note: 'The foundations under the tools: learning from data, and judging the result honestly.' },
+      { name: 'LangChain', note: 'Connecting models to documents, memory and tools.' },
+      { name: 'LangGraph', note: 'Shaping multi-step, agent-style workflows as a graph.' },
+    ],
+  },
+  {
+    id: 'development', title: 'Development', line: 'Building what people use', tone: 'sage',
+    tools: [
+      { name: 'React', note: 'Component-driven interfaces; the base of most of my front ends.' },
+      { name: 'JavaScript', match: /javascript/i, note: 'The language of the browser, from small scripts to whole apps.' },
+      { name: 'HTML', note: 'The structure under every page.' },
+      { name: 'CSS', note: 'Layout, type and motion, written by hand where it matters.' },
+      { name: 'FastAPI', note: 'Python APIs with typed requests and documentation that writes itself.' },
+      { name: 'Java', match: /\bjava\b/i, note: 'Object-oriented programming and the data structures behind it.' },
+    ],
+  },
+  {
+    id: 'data', title: 'Data & Engineering', line: 'Where information lives', tone: 'butter',
+    tools: [
+      { name: 'SQL', note: 'Asking precise questions of relational data.' },
+      { name: 'NumPy', note: 'Fast numerical arrays, the floor of scientific Python.' },
+      { name: 'Pandas', note: 'Cleaning, reshaping and exploring tabular data.' },
+      { name: 'SQLite', note: 'A small, file-based database for local-first builds.' },
+      { name: 'DBMS', note: 'How databases are designed: schemas, keys and transactions.' },
+    ],
+  },
+  {
+    id: 'creative', title: 'Creative Technology', line: 'How software should feel', tone: 'rose',
+    tools: [
+      { name: 'Figma', note: 'Sketching interfaces and flows before they are built.' },
+      { name: 'UI/UX', match: /\bui\/ux\b/i, note: 'Hierarchy, flow and small details: the feel of a screen.' },
+      { name: 'Three.js', match: /three\.js/i, note: 'Three-dimensional scenes in the browser.' },
+      { name: 'Framer Motion', note: 'Animation that follows the interaction, not the other way round.' },
+      { name: 'Chart.js', match: /chart\.js/i, note: 'Turning numbers into charts that read at a glance.' },
+    ],
+  },
+];
+
+export interface Tool { name: string; note: string; /** the projects whose stacks include it */ seenIn: { name: string; slug: string }[] }
+export interface Folder { id: string; title: string; line: string; tone: FolderSpec['tone']; tools: Tool[] }
+
+const escape = (v: string) => v.replace(/[.*+?^${}()|[\]\\/]/g, '\\$&');
+const seenIn = (t: ToolSpec) => {
+  const re = t.match ?? new RegExp(`(^|[^a-z0-9])${escape(t.name)}([^a-z0-9]|$)`, 'i');
+  return PROJECTS.filter((p) => p.stack.some((row) => re.test(row.items))).map((p) => ({ name: p.name, slug: p.slug }));
+};
+
+export const SKILL_FOLDERS: Folder[] = FOLDERS.map((f) => ({
+  id: f.id, title: f.title, line: f.line, tone: f.tone,
+  tools: f.tools.map((t) => ({ name: t.name, note: t.note, seenIn: seenIn(t) })),
+}));
+
+export const SKILLS_COPY = {
+  label: 'Chapter 04 · Skills',
+  folio: 'Page 04',
+  title: ['The tools', 'I reach for.'],
+  lede: 'Four folders from my desk. Open one to see what is inside, and what each tool is for.',
+  hint: 'Choose a folder',
+  exploring: { label: 'Currently exploring', items: ['Agentic AI', 'AI Product Development', 'Creative Interfaces'] },
+};

@@ -103,18 +103,20 @@ export default function CoverDiscovery({ found, onClosed }: { found: Found; onCl
               </figure>
               <div className="cvd__face cvd__face--back" aria-hidden={!turned} inert={!turned}>
                 {flower && <img className="cvd__sprig" src={flower.src} alt="" aria-hidden="true" />}
-                <p className="cvd__title">{note.title}</p>
+                {!note.soon && <p className="cvd__title">{note.title}</p>}
                 <p className="cvd__text">{note.text}</p>
-                <button
-                  type="button"
-                  className="cvd__go"
-                  onClick={() => {
-                    next.current = note.cta.section;
-                    close();
-                  }}
-                >
-                  {note.cta.label} <span aria-hidden="true">↓</span>
-                </button>
+                {note.cta && (
+                  <button
+                    type="button"
+                    className="cvd__go"
+                    onClick={() => {
+                      next.current = note.cta!.section;
+                      close();
+                    }}
+                  >
+                    {note.cta.label} <span aria-hidden="true">↓</span>
+                  </button>
+                )}
               </div>
             </m.div>
           </m.div>

@@ -8,14 +8,14 @@ import Stamp from './Stamp';
 import '../../styles/closing.css';
 import '../../styles/contact.css';
 
-/** Chapter 06 of the continuous scroll: "The Correspondence Desk". */
+/** Chapter 07 of the continuous scroll: "The Correspondence Desk". */
 export default function ContactSection() {
   const root = useRef<HTMLElement>(null);
   useEditorialReveal(root);
   return (
     <section id="contact" ref={root} className="ct" aria-labelledby="ct-title">
       <div className="ct__wrap">
-        <p className="ct__label mono"><span>{COPY.label}</span><span aria-hidden="true">Page 06</span></p>
+        <p className="ct__label mono"><span>{COPY.label}</span><span aria-hidden="true">Page 07</span></p>
 
         <div className="ct-open">
           <div className="ct-open__words">
