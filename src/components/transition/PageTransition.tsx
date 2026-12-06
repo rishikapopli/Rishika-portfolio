@@ -56,6 +56,12 @@ export default function PageTransition() {
 
   const run = useCallback((d: Dest) => {
     if (busy.current) return;
+    // Home has no passage of its own: it simply returns to the cover
+    if (d === 'home') {
+      if (here.current === '/') window.scrollTo({ top: 0, behavior: reduced() ? 'instant' : 'smooth' });
+      else change(d);
+      return;
+    }
     if (reduced()) { change(d); return; }
     busy.current = true;
     setDest(d);
@@ -72,7 +78,7 @@ export default function PageTransition() {
   const first = useRef(true);
   useLayoutEffect(() => {
     if (first.current) { first.current = false; return; }
-    if (how !== 'POP' || busy.current || reduced()) return;
+    if (how !== 'POP' || busy.current || reduced() || destOf(pathname) === 'home') return;
     busy.current = true;
     setDest(destOf(pathname));
     setPhase('hold');

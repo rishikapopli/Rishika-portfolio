@@ -2,7 +2,7 @@
 export type Dest = 'home' | 'about' | 'projects' | 'beyond' | 'oddments' | 'resume' | 'contact';
 
 export const CHAPTER: Record<Dest, { no: string; title: string }> = {
-  home: { no: '', title: 'The Beginning' },
+  home: { no: '', title: '' }, // Home has no passage of its own
   about: { no: '01', title: 'Getting to know me' },
   projects: { no: '02', title: 'Things I’ve built' },
   beyond: { no: '03', title: 'Beyond the classroom' },
