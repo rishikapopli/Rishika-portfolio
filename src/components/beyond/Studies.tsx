@@ -118,69 +118,40 @@ function Hackathons({ go }: { go: Go }) {
 }
 
 /* ═══ 02 · "Better together." an editorial feature with an expanding reader ═══ */
-const LETTERS = (name: string) => name.split('').map((ch, k) => <span key={k} style={{ '--k': k } as CSSProperties}>{ch}</span>);
-
 function Communities({ go }: { go: Go }) {
-  const [sel, setSel] = useState<string>(COMMUNITIES[0].id);
-  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
-  const cur = COMMUNITIES.find((c) => c.id === sel)!;
-  const keys = (e: KeyboardEvent<HTMLElement>, k: number) => {
-    const to = ['ArrowRight', 'ArrowDown'].includes(e.key) ? k + 1 : ['ArrowLeft', 'ArrowUp'].includes(e.key) ? k - 1 : null;
-    if (to === null) return;
-    e.preventDefault();
-    const n = (to + COMMUNITIES.length) % COMMUNITIES.length;
-    setSel(COMMUNITIES[n].id);
-    tabs.current[n]?.focus({ preventScroll: true });
-  };
-  const details: [string, string][] = [['From', cur.domain], ['Contributed', cur.id === 'evolveai' ? '' : cur.contributions], ['Activities', cur.activities], ['Events', cur.events]];
-
   return (
     <>
       <header className="bd-hero bd-hero--b" data-hero>
         <div className="bd-hero__text">
           <p className="mono" data-h style={d(380)}>Chapter 02 / 03 · Communities <span aria-hidden="true">&amp;</span> Collaborations</p>
-          <h2 id="bd-study-title" data-h style={d(480)} aria-label="Better together. Ideas grow in good company.">
-            <span className="bd-co__line">Better<br />together.</span>
-          </h2>
-          <p className="bd-co__sub" data-h style={d(700)}>Ideas grow in good company.</p>
+          <div className="bd-co__head">
+            <h2 id="bd-study-title" data-h style={d(480)}>In good company.</h2>
+            <p className="bd-co__sub" data-h style={d(700)}>Where ideas find their people.</p>
+          </div>
         </div>
       </header>
 
       <section className="bd-co" aria-label="The communities">
         <R className="bd-co__intro">
           <p className="mono bd-kick">The company I keep</p>
-          <p className="bd-co__lead">Four communities, four ways of working with people. Choose one to see my role.</p>
+          <p className="bd-co__lead">Four communities, four ways of working with people.</p>
         </R>
 
-        <R className="bd-co__poster-wrap" delay={80}>
-          <div className="bd-co__poster" role="tablist" aria-label="Communities" data-sel={sel}>
-            {COMMUNITIES.map((m, k) => (
-              <button
-                key={m.id} ref={(el) => { tabs.current[k] = el; }} type="button" role="tab" id={`bd-co-tab-${m.id}`}
-                aria-selected={sel === m.id} aria-controls="bd-co-panel" tabIndex={sel === m.id ? 0 : -1}
-                className={`bd-co__name bd-co__name--${m.id}${sel === m.id ? ' is-on' : ''}`}
-                onClick={() => setSel(m.id)} onPointerEnter={(e) => { if (e.pointerType === 'mouse') setSel(m.id); }} onFocus={() => setSel(m.id)} onKeyDown={(e) => keys(e, k)}
-              >
-                <span className="bd-co__word" aria-label={m.name}>{m.id === 'evolveai' ? LETTERS(m.name) : m.name}</span>
-                <span className="bd-co__tag mono">{m.role}</span>
-              </button>
-            ))}
-          </div>
-        </R>
-
-        <R className="bd-co__reader-wrap" delay={140}>
-          <div id="bd-co-panel" role="tabpanel" aria-labelledby={`bd-co-tab-${cur.id}`} className={`bd-co__reader bd-co__reader--${cur.id}`} key={cur.id}>
-            <p className="mono bd-co__who">{cur.name}</p>
-            <p className="bd-co__role">{cur.role}</p>
-            {cur.short && <p className="bd-co__short">{cur.short}.</p>}
-            {details.some(([, v]) => v) && (
-              <dl className="bd-notes bd-co__notes">
-                {details.filter(([, v]) => v).map(([k, v]) => <div key={k}><dt className="mono">{k}</dt><dd>{v}</dd></div>)}
-              </dl>
-            )}
-            <p className="bd-co__soon mono">A longer story is coming soon</p>
-          </div>
-        </R>
+        <ul className="bd-co__cards">
+          {COMMUNITIES.map((m, k) => (
+            <li key={m.id}>
+              <R className="bd-co__slot" delay={k * 110}>
+                <article className={`bd-co__card bd-co__card--${m.id}`}>
+                  <h3>{m.name}</h3>
+                  <div>
+                    <p className="bd-co__role">{m.role}</p>
+                    <p className="bd-co__note">{m.short || m.domain}</p>
+                  </div>
+                </article>
+              </R>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <div className="bd-after"><Next id="communities" go={go} /></div>
