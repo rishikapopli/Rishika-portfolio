@@ -1,7 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
-  <circle cx="80" cy="80" r="76" fill="#FBF7EC" stroke="#2B2233" stroke-width="5"/>
-  <g font-family="Georgia, 'Times New Roman', serif" stroke="#2B2233" stroke-width="3.6" stroke-linejoin="round" paint-order="stroke" text-anchor="middle">
-    <text x="67" y="110" font-size="84" font-weight="800" fill="#C7B8E8">R</text>
-    <text x="95" y="110" font-size="84" font-weight="600" font-style="italic" fill="#F3BFC8">P</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- the pressed flower from the footer seal -->
+  <circle cx="50" cy="50" r="47" fill="#FBF7EC" stroke="#2B2233" stroke-width="4"/>
+  <g stroke="#1B1A1E" stroke-width="3" stroke-linejoin="round" fill="#E9B8C9">
+    <ellipse cx="50" cy="29" rx="16" ry="20"/>
+    <ellipse cx="50" cy="29" rx="16" ry="20" transform="rotate(72 50 50)"/>
+    <ellipse cx="50" cy="29" rx="16" ry="20" transform="rotate(144 50 50)"/>
+    <ellipse cx="50" cy="29" rx="16" ry="20" transform="rotate(216 50 50)"/>
+    <ellipse cx="50" cy="29" rx="16" ry="20" transform="rotate(288 50 50)"/>
+    <circle cx="50" cy="50" r="9" fill="#F2D55C"/>
   </g>
 </svg>

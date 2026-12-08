@@ -72,5 +72,5 @@ export const careermate: Project = {
     supply: ['[Add any hackathon, award or feedback, if any]'],
   },
   learnings: '[What building CareerMate together taught you]',
-  shots: [shot('careermate-home', 1600, 1000, 'Landing', 'CareerMate landing page: “Prepare smarter. Interview better.”')],
+  shots: [shot('careermate-home', 1600, 1000, 'Landing', 'CareerMate landing page: “Your career journey, with a little more direction.”')],
 };
