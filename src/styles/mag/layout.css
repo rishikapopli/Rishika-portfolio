@@ -339,5 +339,5 @@
 #projects, #about { scroll-margin-top: calc(var(--m-frame-inset) + var(--m-header-h)); }
 
 /* Oddments speaks in its own voice: an italic serif, where the other links are small capitals */
-.mh__nav .mh__link--oddments, .menu-sheet a.mh__link--oddments { font-family: var(--m-display); font-style: italic; font-weight: 500; font-size: 1.2rem; letter-spacing: 0; text-transform: none; line-height: 1; }
+.mh__nav .mh__link--oddments { font-family: var(--m-display); font-style: italic; font-weight: 500; font-size: 1.2rem; letter-spacing: 0; text-transform: none; line-height: 1; }
 .mh__nav .mh__link--oddments:hover { letter-spacing: 0; }

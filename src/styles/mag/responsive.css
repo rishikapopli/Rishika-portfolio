@@ -96,6 +96,16 @@
   .collage-dots button::before { content: ''; position: absolute; left: 50%; top: 50%; width: 8px; height: 8px; translate: -50% -50%; border-radius: 50%; background: currentColor; opacity: 0.28; transition: opacity 0.3s ease, width 0.3s ease, border-radius 0.3s ease; }
   .collage-dots button.is-on::before { width: 22px; border-radius: 4px; opacity: 0.9; }
 }
+/* phones: tighten the cover so a photograph is already on the first screen */
+@media (max-width: 560px) {
+  .hero { row-gap: 6px; }
+  .hero__left { gap: 14px; min-width: 0; padding-right: clamp(14px, 4vw, 24px); }
+  .intro__desc, .intro__rule { max-width: 100%; }
+  .mh__menu-btn { white-space: nowrap; }
+  .intro { margin-top: calc(var(--ns) * 1.02); gap: 18px 40px; }
+  .collage { padding-top: 12px; padding-bottom: 14px; }
+  .collage-dots { margin-bottom: 16px; }
+}
 @media (max-width: 480px) {
   .mf__cue { white-space: nowrap; }
   .mf__links { gap: 12px; letter-spacing: 0.14em; }

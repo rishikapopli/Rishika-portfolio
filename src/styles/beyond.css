@@ -231,7 +231,16 @@ html.bd-lock { overflow: hidden; }
 .bd-co__card--ios-club { --cb: #E8DFF6; --cc: #442C72; --tilt: 1.3deg; }
 .bd-co__card--ios-club h3 { font-family: var(--label); font-weight: 700; letter-spacing: -0.05em; }
 @media (max-width: 980px) { .bd-co__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 560px) { .bd-co__cards { grid-template-columns: minmax(0, 1fr); } .bd-co__card { min-height: 0; } }
+@media (max-width: 760px) {
+  .bd-co__cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 10px; }
+  .bd-co__card { min-height: 0; height: 100%; gap: 22px; padding: 14px 12px 16px; }
+  .bd-co__card h3 { font-size: clamp(22px, 6.4vw, 30px); }
+  .bd-co__card--debsoc h3 { font-size: clamp(26px, 7.4vw, 36px); }
+  .bd-co__card--ieee h3 { letter-spacing: 0.12em; }
+  .bd-co__role { font-size: clamp(17px, 4.8vw, 22px); }
+  .bd-co__note { margin-top: 10px !important; padding-top: 9px; font-size: 12.5px; line-height: 1.45; }
+  .bd-co__card:hover { translate: none; }
+}
 
 
 
