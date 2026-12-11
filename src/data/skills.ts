@@ -82,11 +82,17 @@ export const SKILL_FOLDERS: Folder[] = FOLDERS.map((f) => ({
   tools: f.tools.map((t) => ({ name: t.name, note: t.note, seenIn: seenIn(t) })),
 }));
 
+/** the projects whose stacks include at least one tool on the desk, in the order of the Projects chapter */
+export const SKILL_PROJECTS = PROJECTS
+  .filter((p) => SKILL_FOLDERS.some((f) => f.tools.some((t) => t.seenIn.some((x) => x.slug === p.slug))))
+  .map((p) => ({ name: p.name, slug: p.slug }));
+
 export const SKILLS_COPY = {
   label: 'Chapter 04 · Skills',
   folio: 'Page 04',
   title: ['The tools', 'I reach for.'],
   lede: 'Four folders from my desk. Open one to see what is inside, and what each tool is for.',
   hint: 'Choose a folder',
+  pick: { label: 'Start from a project', all: 'All tools', none: 'Pick one and the tools it used light up inside each folder.' },
   exploring: { label: 'Currently exploring', items: ['Agentic AI', 'AI Product Development', 'Creative Interfaces'] },
 };

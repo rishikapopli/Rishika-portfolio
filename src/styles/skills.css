@@ -39,6 +39,23 @@
 
 /* ═════════ the board: one fixed height, so nothing on the page moves when a folder opens ═════════ */
 .sk-board { position: relative; }
+
+/* start from a project: pick one and the tools it used light up in every folder */
+.sk-pick { max-width: 1180px; margin: 0 auto clamp(14px, 2vw, 26px); display: grid; gap: 10px; justify-items: center; text-align: center; }
+.sk-pick__label { margin: 0; color: var(--ds-soft); letter-spacing: 0.22em; text-transform: uppercase; font-size: 10.5px; }
+.sk-pick__chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.sk-chip { padding: 8px 16px; border: 1px solid var(--ds-rule-strong); border-radius: 999px; background: transparent; color: var(--ds-ink); font: 500 0.92rem/1 var(--m-sans); cursor: pointer; transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease; }
+.sk-chip:hover { transform: translateY(-2px); }
+.sk-chip[aria-pressed='true'] { background: var(--ds-ink); color: var(--ds-ground); border-color: var(--ds-ink); }
+.sk-pick__note { margin: 0; min-height: 1.5em; font: italic 400 1rem/1.4 var(--m-display); color: var(--ds-soft); }
+.sk-pick__note b { font-style: normal; font-weight: 600; color: var(--ds-ink); }
+.sk-pick__clear { margin-left: 8px; padding: 0; background: none; border: 0; border-bottom: 1px solid currentColor; color: var(--ds-ink); font: 400 10px var(--m-mono); letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer; }
+.fd.is-lit:not(.is-open) { translate: 0 -6px; }
+.fd.is-lit .fd__count { color: var(--f-ink); font-weight: 600; }
+.sk-tools li.is-off { opacity: 0.32; }
+.sk-tools li.is-on { background: linear-gradient(90deg, rgba(var(--sheet-rgb), 0.09), transparent); box-shadow: inset 3px 0 0 var(--sheet-accent); padding-left: 10px; }
+.sk-tools li { transition: opacity 0.35s ease; }
+.sk-sheet:not(.is-still) .sk-tools li.is-off { animation-fill-mode: backwards; }
 .sk-hint { margin: 18px 0 0; text-align: center; color: var(--ds-soft); letter-spacing: 0.22em; text-transform: uppercase; font-size: 10.5px; }
 
 /* the desk is a grid: four equal columns, an even gap, no collisions between tabs */

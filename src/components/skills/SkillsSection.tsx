@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, animate, m, useMotionValue } from 'framer-motion';
-import { SKILL_FOLDERS, SKILLS_COPY as COPY, type Folder } from '../../data/skills';
+import { SKILL_FOLDERS, SKILL_PROJECTS, SKILLS_COPY as COPY, type Folder } from '../../data/skills';
 import { DECOR } from './Decor';
 import { useEditorialReveal } from '../../hooks/useEditorialReveal';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
@@ -26,7 +26,9 @@ const SPRING = { type: 'spring', stiffness: 190, damping: 27, mass: 0.9 } as con
  * The paper that comes out of an open folder. It begins as the folder it came from (same place,
  * same size) and grows into the large sheet, so the folder seems to open into it.
  */
-function Sheet({ folder, index, from, onClose, still }: { folder: Folder; index: number; from: DOMRect | null; onClose: () => void; still: boolean }) {
+const usedBy = (f: Folder, slug: string | null) => (slug ? f.tools.filter((t) => t.seenIn.some((p) => p.slug === slug)).length : 0);
+
+function Sheet({ folder, index, from, onClose, still, pick }: { folder: Folder; index: number; from: DOMRect | null; onClose: () => void; still: boolean; pick: string | null }) {
   const sheet = useRef<HTMLElement>(null);
   const head = useRef<HTMLHeadingElement>(null);
   const x = useMotionValue(0);
@@ -69,7 +71,7 @@ function Sheet({ folder, index, from, onClose, still }: { folder: Folder; index:
       <div className="sk-sheet__body">
         <header className="sk-sheet__head">
           <div>
-            <p className="mono sk-sheet__no">{folder.tools.length} tools</p>
+            <p className="mono sk-sheet__no">{pick ? `${usedBy(folder, pick)} of ${folder.tools.length} used in ${SKILL_PROJECTS.find((p) => p.slug === pick)?.name}` : `${folder.tools.length} tools`}</p>
             <h3 id={`sk-sheet-h-${folder.id}`} ref={head} tabIndex={-1} className="sk-sheet__title">{folder.title}</h3>
             <p className="sk-sheet__line">{folder.line}</p>
           </div>
@@ -77,7 +79,7 @@ function Sheet({ folder, index, from, onClose, still }: { folder: Folder; index:
         </header>
         <ul className="sk-tools">
           {folder.tools.map((tool, i) => (
-            <li key={tool.name} style={{ '--d': `${0.2 + i * 0.05}s` } as CSSProperties}>
+            <li key={tool.name} className={pick ? (tool.seenIn.some((p) => p.slug === pick) ? 'is-on' : 'is-off') : undefined} style={{ '--d': `${0.2 + i * 0.05}s` } as CSSProperties}>
               <b className="sk-tool__name">{tool.name}</b>
               <span className="sk-tool__note">{tool.note}</span>
               <span className="sk-tool__seen">
@@ -100,6 +102,7 @@ export default function SkillsSection() {
   const still = useReducedMotion();
   const narrow = useNarrow();
   const [openId, setOpenId] = useState<string | null>(null);
+  const [pick, setPick] = useState<string | null>(null);
   useEditorialReveal(root);
 
   const open = SKILL_FOLDERS.find((f) => f.id === openId) ?? null;
@@ -119,7 +122,7 @@ export default function SkillsSection() {
     origin.current = from.getBoundingClientRect();
     setOpenId((cur) => (cur === id ? null : id));
   };
-  const sheet = open && <Sheet key={open.id} folder={open} index={openIndex} from={origin.current} onClose={() => setOpenId(null)} still={still} />;
+  const sheet = open && <Sheet key={open.id} folder={open} index={openIndex} from={origin.current} onClose={() => setOpenId(null)} still={still} pick={pick} />;
 
   return (
     <section id="skills" ref={root} className={`sk${open ? ' sk--open' : ''}`} aria-labelledby="sk-title">
@@ -141,6 +144,16 @@ export default function SkillsSection() {
           </div>
         </div>
 
+        <div className="sk-pick" role="group" aria-label={COPY.pick.label}>
+          <p className="mono sk-pick__label">{COPY.pick.label}</p>
+          <div className="sk-pick__chips">
+            {SKILL_PROJECTS.map((p) => (
+              <button key={p.slug} type="button" className="sk-chip" aria-pressed={pick === p.slug} onClick={() => setPick((c) => (c === p.slug ? null : p.slug))}>{p.name}</button>
+            ))}
+          </div>
+          <p className="sk-pick__note" aria-live="polite">{pick ? <>The tools <b>{SKILL_PROJECTS.find((p) => p.slug === pick)?.name}</b> used are lit in each folder. <button type="button" className="sk-pick__clear" onClick={() => setPick(null)}>{COPY.pick.all}</button></> : COPY.pick.none}</p>
+        </div>
+
         <div className="sk-board">
           {!narrow && <div className="sk-stage"><AnimatePresence mode="wait" initial={false}>{sheet}</AnimatePresence></div>}
 
@@ -153,7 +166,7 @@ export default function SkillsSection() {
                   {narrow && <AnimatePresence initial={false}>{isOpen && sheet}</AnimatePresence>}
                   <button
                     type="button"
-                    className={`fd fd--${f.tone}${isOpen ? ' is-open' : ''}`}
+                    className={`fd fd--${f.tone}${isOpen ? ' is-open' : ''}${pick && usedBy(f, pick) > 0 ? ' is-lit' : ''}`}
                     aria-expanded={isOpen}
                     aria-controls={`sk-sheet-${f.id}`}
                     data-id={f.id}
@@ -168,7 +181,7 @@ export default function SkillsSection() {
                     </span>
                     <span className="fd__front">
                       <span className="fd__title">{f.title}</span>
-                      <span className="mono fd__count">{f.tools.length} tools<em className="fd__cue"> · {isOpen ? 'open' : 'open it'}</em></span>
+                      <span className="mono fd__count">{pick ? `${usedBy(f, pick)} of ${f.tools.length} lit` : `${f.tools.length} tools`}<em className="fd__cue"> · {isOpen ? 'open' : 'open it'}</em></span>
                     </span>
                     <span className="fd__decor" aria-hidden="true"><Decor /></span>
                   </button>

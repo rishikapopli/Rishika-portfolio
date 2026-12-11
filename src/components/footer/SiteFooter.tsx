@@ -3,12 +3,14 @@ import { FOOTER } from '../../data/footer';
 import FooterSeal from './FooterSeal';
 import { NAV } from '../../data/magazine';
 import { scrollToSection } from '../../hooks/scrollToSection';
+import { goTo, isDest } from '../transition/chapters';
 import '../../styles/closing.css';
 import '../../styles/footer.css';
 
 /** The final page of the issue. */
 export default function SiteFooter() {
   const toTop = () => {
+    if (goTo('home')) return;
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     document.querySelector<HTMLElement>('.mh__brand')?.focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: still ? 'instant' : 'smooth' });
@@ -34,9 +36,9 @@ export default function SiteFooter() {
           <nav className="ft__index" aria-label="Sections">
             {NAV.filter((n) => n.to !== '#home').map((n) =>
               n.to.startsWith('#') ? (
-                <a key={n.to} href="#/" className="mono" onClick={(e) => { e.preventDefault(); scrollToSection(n.to.slice(1)); }}>{n.label}</a>
+                <a key={n.to} href="#/" className="mono" onClick={(e) => { e.preventDefault(); const id = n.to.slice(1); if (isDest(id) && goTo(id)) return; scrollToSection(id); }}>{n.label}</a>
               ) : (
-                <Link key={n.to} to={n.to} className="mono">{n.label}</Link>
+                <Link key={n.to} to={n.to} className="mono" onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; if (n.to === '/oddments' && goTo('oddments')) e.preventDefault(); }}>{n.label}</Link>
               ),
             )}
           </nav>
