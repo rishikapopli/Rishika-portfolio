@@ -13,7 +13,6 @@ export default function AboutIntro() {
       <Folio className="ab-folio" label={a.kicker} page={a.folio} data-rise="0" />
 
       <header className="ab-open">
-        <p className="ab-aside" data-rise="0.3">{a.aside}</p>
         <h2 className="ab-title" id="about-title" tabIndex={-1} data-focus data-rise="0.08">
           <span className="ab-sr">{a.heading}</span>
           <Lettering />

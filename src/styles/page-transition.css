@@ -28,6 +28,10 @@
 .pt--cover .pt__emblem { animation: pt-pop 0.6s cubic-bezier(0.2, 0.9, 0.25, 1.15) 0.18s both; }
 @keyframes pt-pop { from { opacity: 0; scale: 0.6; rotate: -14deg; } to { opacity: 1; scale: 1; rotate: -4deg; } }
 
+/* every other chapter carries a small RP sticker in the corner */
+.pt__corner { position: absolute; top: clamp(18px, 4vw, 44px); right: clamp(18px, 4vw, 52px); width: clamp(64px, 8vw, 110px); height: auto; rotate: 8deg; filter: drop-shadow(0 4px 10px rgba(20, 8, 16, 0.28)); }
+.pt--cover .pt__corner { animation: pt-text 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 0.25s both; }
+
 /* cover: the colour rises from below; the title slips up into view */
 .pt--cover { animation: pt-in 0.42s cubic-bezier(0.7, 0, 0.2, 1) both; }
 .pt--cover .pt__no, .pt--cover .pt__title span, .pt--cover .pt__rule { animation: pt-text 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) 0.2s both; }

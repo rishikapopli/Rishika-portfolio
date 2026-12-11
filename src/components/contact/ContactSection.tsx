@@ -55,6 +55,7 @@ export default function ContactSection() {
           </header>
           <div className="ct-write__sheet" data-rise>
             <svg className="ct-write__clip" viewBox="0 0 34 96" aria-hidden="true"><path d="M9 30V74a8 8 0 0 0 16 0V16a12 12 0 0 0-24 0V70" fill="none" strokeWidth="2.6" strokeLinecap="round" /></svg>
+            <img className="ct-rp" src="/images/rp-emblem.webp" alt="" width={96} height={96} loading="lazy" aria-hidden="true" />
             <ContactForm />
           </div>
         </div>

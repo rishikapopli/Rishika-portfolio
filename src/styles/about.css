@@ -180,3 +180,7 @@
 /* a caption that is only a caption (the note is still to come) */
 .ab .ab-caption--still { cursor: default; }
 .ab-caption--still .ab-caption__words { background: none; }
+
+/* the RP sticker, stuck over the top corner of the print */
+.ab-at--rp { left: 66.5%; top: 8.5%; width: 18%; z-index: 6; rotate: 9deg; pointer-events: none; }
+.ab-at--rp .ab-rp { display: block; width: 100%; height: auto; filter: drop-shadow(0 4px 7px rgba(41, 32, 43, 0.28)); }
