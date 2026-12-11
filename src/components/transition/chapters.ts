@@ -1,8 +1,8 @@
 /** The chapters a visitor can travel to, in the order of the magazine. */
 export type Dest = 'home' | 'about' | 'projects' | 'skills' | 'beyond' | 'oddments' | 'resume' | 'contact';
 
-export const CHAPTER: Record<Dest, { no: string; title: string }> = {
-  home: { no: '', title: '' }, // Home has no passage of its own
+export const CHAPTER: Record<Dest, { no: string; title: string; kicker?: string }> = {
+  home: { no: '', title: 'Rishika Popli', kicker: 'Personal archive · Vol. 01' }, // the cover: no chapter number
   projects: { no: '01', title: 'Things I’ve built' },
   about: { no: '02', title: 'Getting to know me' },
   skills: { no: '03', title: 'The tools I reach for' },

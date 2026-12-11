@@ -56,12 +56,6 @@ export default function PageTransition() {
 
   const run = useCallback((d: Dest) => {
     if (busy.current) return;
-    // Home has no passage of its own: it simply returns to the cover
-    if (d === 'home') {
-      if (here.current === '/') window.scrollTo({ top: 0, behavior: reduced() ? 'instant' : 'smooth' });
-      else change(d);
-      return;
-    }
     if (reduced()) { change(d); return; }
     busy.current = true;
     setDest(d);
@@ -91,7 +85,8 @@ export default function PageTransition() {
   return (
     <div className={`pt pt--${dest} pt--${phase}`} aria-hidden="true">
       <div className="pt__inner">
-        <p className="pt__no">{c.no ? <><span>{c.no}</span> / </> : null}<i>{c.no ? 'Chapter' : 'Rishika Popli'}</i></p>
+        {dest === 'home' && <img className="pt__emblem" src="/images/rp-emblem.webp" alt="" />}
+        <p className="pt__no">{c.no ? <><span>{c.no}</span> / </> : null}<i>{c.no ? 'Chapter' : (c.kicker ?? 'Rishika Popli')}</i></p>
         <h2 className="pt__title"><span>{c.title}</span></h2>
         <span className="pt__rule" />
       </div>
