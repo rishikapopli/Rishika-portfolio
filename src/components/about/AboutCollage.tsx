@@ -77,7 +77,7 @@ export default function AboutCollage() {
       </div>
 
       <Piece at="daisy" lay={0.85}><img className="ab-flower" src={art('flower-daisy')} alt="" width={179} height={194} /></Piece>
-      <Piece at="rp" lay={0.6}><img className="ab-rp" src="/images/rp-emblem.webp" alt="" width={110} height={110} loading="lazy" aria-hidden="true" /></Piece>
+      <Piece at="rp" lay={0.6}><img className="ab-rp" src="/images/rp-emblem-clear.webp" alt="" width={110} height={110} loading="lazy" aria-hidden="true" /></Piece>
       <Piece at="me" lay={0.7}><span className="ab-me" aria-hidden="true">{cutouts.me}</span></Piece>
       <Piece at="heart" lay={0.8}><PaperHeart /></Piece>
       <Piece at="bloom" lay={0.9}><img className="ab-flower" src={art('flower-hydrangea')} alt="" width={220} height={207} /></Piece>

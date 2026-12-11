@@ -85,9 +85,9 @@ export default function PageTransition() {
   const c = CHAPTER[dest];
   return (
     <div className={`pt pt--${dest} pt--${phase}`} aria-hidden="true">
+      {dest !== 'home' && <img className="pt__corner" src="/images/rp-emblem.webp" alt="" />}
       <div className="pt__inner">
         {dest === 'home' && <img className="pt__emblem" src="/images/rp-emblem.webp" alt="" />}
-        {dest !== 'home' && <img className="pt__corner" src="/images/rp-emblem.webp" alt="" />}
         <p className="pt__no">{c.no ? <><span>{c.no}</span> / </> : null}<i>{c.no ? 'Chapter' : (c.kicker ?? 'Rishika Popli')}</i></p>
         <h2 className="pt__title"><span>{c.title}</span></h2>
         <span className="pt__rule" />

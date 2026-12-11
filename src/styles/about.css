@@ -183,4 +183,4 @@
 
 /* the RP sticker, stuck over the top corner of the print */
 .ab-at--rp { left: 66.5%; top: 8.5%; width: 18%; z-index: 6; rotate: 9deg; pointer-events: none; }
-.ab-at--rp .ab-rp { display: block; width: 100%; height: auto; filter: drop-shadow(0 4px 7px rgba(41, 32, 43, 0.28)); }
+.ab-at--rp .ab-rp { display: block; width: 100%; height: auto; filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.45)); }
