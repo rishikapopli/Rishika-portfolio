@@ -12,6 +12,7 @@
  * The Daily Word and Missing Piece games were rebuilt and now live in ./games/.
  * `@ts-nocheck` keeps the untyped original as it was written.
  */
+import { goTo } from '../../components/transition/chapters';
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom'; // INTEGRATION
 import ThemeToggle from '../../components/magazine/ThemeToggle'; // INTEGRATION
@@ -1784,7 +1785,7 @@ export default function OddmentsPage() {
       >
         <button
           type="button"
-          onClick={() => navigate('/')} /* INTEGRATION: back to the homepage */
+          onClick={() => { if (!goTo('home')) navigate('/'); }} /* back to the homepage, through the cover */
           className="font-mono-ed text-[10px] cursor-pointer shrink-0 transition-transform hover:-translate-y-px"
           style={{
             color: '#3F1F3B',

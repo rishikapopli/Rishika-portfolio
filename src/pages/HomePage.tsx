@@ -18,14 +18,14 @@ export default function HomePage() {
   const root = useRef<HTMLDivElement>(null);
   const { state } = useLocation();
   const how = useNavigationType();
-  const asked = state as { scrollTo?: string; returnTo?: string; instant?: boolean } | null;
+  const asked = state as { scrollTo?: string; returnTo?: string; instant?: boolean; covered?: boolean } | null;
   // coming back from a case study, by the browser's Back or the page's own link
   const [back] = useState(() => {
     if (how === 'POP' && homeReturn.y !== null) return { slug: homeReturn.slug, y: homeReturn.y };
     if (asked?.returnTo) return { slug: asked.returnTo, y: asked.returnTo === homeReturn.slug ? homeReturn.y : null };
     return null;
   });
-  useCoverIntro(root, Boolean(asked?.scrollTo) || back !== null);
+  useCoverIntro(root, Boolean(asked?.scrollTo) || Boolean(asked?.covered) || back !== null);
   // arriving from another route (e.g. back from Oddments): scroll to the requested chapter
   useEffect(() => {
     const id = asked?.scrollTo;

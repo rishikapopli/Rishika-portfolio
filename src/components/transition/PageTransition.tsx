@@ -51,7 +51,8 @@ export default function PageTransition() {
       }
       return;
     }
-    navigate('/', d === 'home' ? undefined : { state: { scrollTo: d, instant: true } });
+    // arriving through the cover passage: the cover is the entrance, so the page does not replay its own
+    navigate('/', { state: d === 'home' ? { covered: true } : { scrollTo: d, instant: true } });
   }, [navigate]);
 
   const run = useCallback((d: Dest) => {
