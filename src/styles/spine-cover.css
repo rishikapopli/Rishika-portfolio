@@ -11,7 +11,8 @@
   padding: calc(var(--m-header-h) + 18px) 20px 14px;
   color: var(--m-ink);
 }
-.spc__body { position: relative; flex: 1; min-height: 0; }
+.spc__body { position: relative; z-index: 4; flex: 1; min-height: 0; }
+.spc__dots, .spc__role, .spc__links { position: relative; z-index: 4; }
 
 .spc__photo {
   position: absolute;

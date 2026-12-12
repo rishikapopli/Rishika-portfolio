@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { COLLAGE, COVER_COPY } from '../../data/magazine';
 import { toChapter } from './coverLinks';
+import MagazineFrame from './MagazineFrame';
 import '../../styles/spine-cover.css';
 
 /** Short forms of the cover lines, so all three fit on one line. */
@@ -20,6 +21,10 @@ export default function SpineCover() {
 
   return (
     <section id="home" className="spc" aria-label="Cover">
+      {/* the same ground as the wide cover: blush wash by day, plum stripes by night */}
+      <div className="cover__wash" aria-hidden="true" />
+      <div className="cover__stripes" aria-hidden="true" />
+      <MagazineFrame />
       <div className="spc__body">
         <button type="button" className="spc__photo" onClick={next} aria-label={`Photograph ${at + 1} of ${COLLAGE.length}. Show the next one`}>
           {COLLAGE.map((p, i) => (
