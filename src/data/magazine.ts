@@ -99,7 +99,7 @@ export const COLLAGE: CollagePhoto[] = [
     ratio: 3 / 4, l: '4%', t: '1%', w: '48%', rotate: '-5.5deg', z: 1, depth: 0.5, tapes: ['tl'],
   },
   {
-    id: 'book', src: '/images/landing/22.webp',
+    id: 'book', src: '/images/landing/55.webp',
     alt: 'Rishika taking a mirror selfie, standing in a floor of shifting rainbow light',
     ratio: 3 / 4, l: '49%', t: '17%', w: '48%', rotate: '9deg', z: 3, depth: 1, clip: true,
   },

@@ -9,7 +9,7 @@ import '../../styles/spine-cover.css';
 const SHORT: Record<string, string> = { '/projects': 'Built', '/oddments': 'Oddments', '/beyond': 'Beyond' };
 
 /** Where to crop each print so the person sits in the middle of the narrow frame. */
-const FOCUS: Record<string, string> = { sunset: '30%', book: '56%', window: '54%', sea: '54%' };
+const FOCUS: Record<string, string> = { sunset: '30%', book: '38%', window: '54%', sea: '54%' };
 
 /**
  * The cover on phones: the name runs up the side like a book spine, beside one tall
@@ -32,14 +32,17 @@ export default function SpineCover() {
           ))}
         </button>
 
-        <h1 className="spc__name" aria-label="Rishika Popli">
-          <span aria-hidden="true">Rishika</span>
-          <em aria-hidden="true">Popli</em>
-        </h1>
+        {/* the purple flower is tucked onto the top of the name, so the two are wrapped together */}
+        <div className="spc__spine">
+          <h1 className="spc__name" aria-label="Rishika Popli">
+            <span aria-hidden="true">Rishika</span>
+            <em aria-hidden="true">Popli</em>
+          </h1>
+          <img className="spc__flower spc__flower--lavender" src="/images/collage/flower-lavender.webp" alt="" />
+        </div>
 
-        <img className="spc__flower spc__flower--lavender" src="/images/collage/flower-lavender.webp" alt="" />
-        <img className="spc__flower spc__flower--daisy" src="/images/collage/flower-daisy.webp" alt="" />
-        <img className="spc__flower spc__flower--hydrangea" src="/images/collage/flower-hydrangea.webp" alt="" />
+        <img className="spc__flower spc__flower--daisy" src="/images/collage/flower-frangipani.webp" alt="" />
+        <img className="spc__flower spc__flower--hydrangea" src="/images/collage/flower-pinkcluster.webp" alt="" />
       </div>
 
       <div className="spc__dots" aria-hidden="true">

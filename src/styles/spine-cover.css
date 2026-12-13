@@ -9,7 +9,7 @@
   height: 100svh;
   /* follows Safari's toolbar as it shrinks, so the next chapter never peeks in underneath */
   height: 100dvh;
-  min-height: 600px;
+  min-height: 540px;
   padding: calc(var(--m-header-h) + 18px) 20px 14px;
   color: var(--m-ink);
 }
@@ -31,10 +31,8 @@
 .spc__photo img.is-on { opacity: 1; scale: 1; }
 
 /* read from the bottom up: RISHIKA on the outside, POPLI beside it, both clear of the photograph */
+.spc__spine { position: absolute; left: -4px; bottom: -4px; width: max-content; pointer-events: none; }
 .spc__name {
-  position: absolute;
-  left: -4px;
-  bottom: -4px;
   margin: 0;
   writing-mode: vertical-rl;
   rotate: 180deg;
@@ -51,11 +49,12 @@
 
 .spc__flower { position: absolute; z-index: 2; pointer-events: none; filter: drop-shadow(0 5px 7px rgba(38, 27, 43, 0.28)); animation: spc-sway 9s ease-in-out infinite; }
 @keyframes spc-sway { 50% { rotate: 7deg; } }
-.spc__flower--lavender { width: 54px; left: 0; top: 4px; }
-.spc__flower--daisy { width: 52px; left: calc(var(--spine) * 1.7 - 26px); top: -14px; animation-delay: -3s; }
-.spc__flower--hydrangea { width: 48px; right: -12px; bottom: 26px; animation-delay: -2s; }
+/* resting on the last letter of RISHIKA, and sized from the letters so it grows and shrinks with the name */
+.spc__flower--lavender { --lav: calc(var(--spine) * 0.7); width: var(--lav); left: calc(var(--spine) * 0.41 - var(--lav) / 2); top: calc(var(--lav) * -0.66); }
+.spc__flower--daisy { width: 76px; left: calc(var(--spine) * 1.7 - 38px); top: -16px; animation-delay: -3s; }
+.spc__flower--hydrangea { width: 64px; right: -16px; bottom: -13px; animation-delay: -2s; }
 
-.spc__dots { display: flex; align-items: center; justify-content: flex-end; gap: 7px; margin-top: 12px; }
+.spc__dots { display: flex; align-items: center; justify-content: flex-start; gap: 7px; margin-top: 12px; padding-left: calc(var(--spine) * 1.7 - 34px); white-space: nowrap; }
 .spc__dots i { width: 7px; height: 7px; border-radius: 9px; background: currentColor; opacity: 0.25; transition: width 0.3s, opacity 0.3s; }
 .spc__dots i.is-on { width: 22px; opacity: 1; }
 .spc__dots span { margin-left: 8px; font: 10px var(--m-mono); letter-spacing: 0.2em; text-transform: uppercase; }
@@ -65,17 +64,11 @@
 .spc__links a { display: inline-flex; align-items: center; min-height: 46px; color: inherit; text-decoration: none; }
 
 @media (prefers-reduced-motion: reduce) { .spc__flower { animation: none; } .spc__photo img { transition: none; scale: 1; } }
-/* short phones: keep the flowers off the last letters of the name */
-@media (max-height: 720px) {
-  .spc__flower--lavender { width: 40px; left: -8px; top: -18px; }
-}
-
 /* upright tablets: the same page, with type and margins sized to match */
 @media (min-width: 700px) {
   .spc { padding: calc(var(--m-header-h) + 30px) 44px 34px; --spine: min(25vw, calc((100svh - 330px) / 5.2)); }
-  .spc__flower--lavender { width: 92px; }
-  .spc__flower--daisy { width: 88px; left: calc(var(--spine) * 1.7 - 44px); top: -26px; }
-  .spc__flower--hydrangea { width: 80px; right: -22px; bottom: 44px; }
+  .spc__flower--daisy { width: 128px; left: calc(var(--spine) * 1.7 - 64px); top: -32px; }
+  .spc__flower--hydrangea { width: 108px; right: -30px; bottom: -22px; }
   .spc__dots { margin-top: 18px; }
   .spc__dots span { font-size: 12px; }
   .spc__role { margin: 22px 0; font-size: 13px; }
@@ -97,14 +90,20 @@
   }
   .spc__body { display: contents; }
   .spc__photo { position: relative; z-index: 4; inset: auto; grid-column: 1; grid-row: 1 / -1; width: var(--photo); height: var(--tall); }
-  .spc__name, .spc__dots, .spc__role, .spc__links { grid-column: 2; }
-  .spc__name { position: relative; z-index: 4; left: auto; bottom: auto; align-self: center; writing-mode: horizontal-tb; rotate: none; font-size: min(11vw, 21dvh); line-height: 0.86; }
+  .spc__spine, .spc__dots, .spc__role, .spc__links { grid-column: 2; }
+  .spc__spine { position: relative; z-index: 4; left: auto; bottom: auto; align-self: center; justify-self: start; }
+  .spc__name { writing-mode: horizontal-tb; rotate: none; font-size: min(11vw, 21dvh); line-height: 0.86; }
   .spc__name span { text-shadow: 3px 3px 0 var(--m-lavender-pale); }
   .spc__name em { padding-left: 0.34em; text-shadow: 3px 3px 0 var(--m-lavender-pale); }
-  .spc__dots { justify-content: flex-start; margin-top: 0; }
+  .spc__dots { margin-top: 0; padding-left: 0; }
   .spc__role { margin: 10px 0; }
   .spc__flower { z-index: 6; }
-  .spc__flower--lavender { width: 46px; left: auto; right: 48px; top: calc(var(--m-header-h) + 44px); }
-  .spc__flower--daisy { width: 42px; left: calc(36px + var(--photo) - 22px); top: calc(var(--m-header-h) + 2px); }
-  .spc__flower--hydrangea { width: 38px; right: auto; left: calc(36px + var(--photo) - 24px); bottom: 12px; }
+  .spc__flower--lavender { --lav: calc(min(11vw, 21dvh) * 0.66); left: auto; right: calc(var(--lav) * -0.58); top: calc(var(--lav) * -0.22); }
+  .spc__flower--daisy { width: 58px; left: calc(36px + var(--photo) - 30px); top: calc(var(--m-header-h) + 2px); }
+  .spc__flower--hydrangea { width: 50px; right: auto; left: calc(36px + var(--photo) - 24px); bottom: 2px; }
+}
+
+/* the smallest phones: a slightly shorter name, leaving room for the purple flower on top of it */
+@media (max-width: 699px) and (max-height: 600px) {
+  .spc { --spine: min(24vw, calc((100svh - 278px) / 4.7)); }
 }
