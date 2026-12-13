@@ -7,6 +7,8 @@
   display: flex;
   flex-direction: column;
   height: 100svh;
+  /* follows Safari's toolbar as it shrinks, so the next chapter never peeks in underneath */
+  height: 100dvh;
   min-height: 600px;
   padding: calc(var(--m-header-h) + 18px) 20px 14px;
   color: var(--m-ink);
@@ -66,4 +68,43 @@
 /* short phones: keep the flowers off the last letters of the name */
 @media (max-height: 720px) {
   .spc__flower--lavender { width: 40px; left: -8px; top: -18px; }
+}
+
+/* upright tablets: the same page, with type and margins sized to match */
+@media (min-width: 700px) {
+  .spc { padding: calc(var(--m-header-h) + 30px) 44px 34px; --spine: min(25vw, calc((100svh - 330px) / 5.2)); }
+  .spc__flower--lavender { width: 92px; }
+  .spc__flower--daisy { width: 88px; left: calc(var(--spine) * 1.7 - 44px); top: -26px; }
+  .spc__flower--hydrangea { width: 80px; right: -22px; bottom: 44px; }
+  .spc__dots { margin-top: 18px; }
+  .spc__dots span { font-size: 12px; }
+  .spc__role { margin: 22px 0; font-size: 13px; }
+  .spc__links { font-size: 34px; }
+  .spc__links a { min-height: 70px; }
+}
+
+/* phone on its side: the photograph on the left; the name, upright and large, with the words beside it */
+@media (max-height: 500px) and (orientation: landscape) {
+  .spc {
+    --tall: calc(100dvh - var(--m-header-h) - 30px);
+    --photo: calc(var(--tall) * 0.75);
+    display: grid;
+    grid-template-columns: var(--photo) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto auto auto;
+    column-gap: 40px;
+    min-height: 0;
+    padding: calc(var(--m-header-h) + 12px) 36px 18px;
+  }
+  .spc__body { display: contents; }
+  .spc__photo { position: relative; z-index: 4; inset: auto; grid-column: 1; grid-row: 1 / -1; width: var(--photo); height: var(--tall); }
+  .spc__name, .spc__dots, .spc__role, .spc__links { grid-column: 2; }
+  .spc__name { position: relative; z-index: 4; left: auto; bottom: auto; align-self: center; writing-mode: horizontal-tb; rotate: none; font-size: min(11vw, 21dvh); line-height: 0.86; }
+  .spc__name span { text-shadow: 3px 3px 0 var(--m-lavender-pale); }
+  .spc__name em { padding-left: 0.34em; text-shadow: 3px 3px 0 var(--m-lavender-pale); }
+  .spc__dots { justify-content: flex-start; margin-top: 0; }
+  .spc__role { margin: 10px 0; }
+  .spc__flower { z-index: 6; }
+  .spc__flower--lavender { width: 46px; left: auto; right: 48px; top: calc(var(--m-header-h) + 44px); }
+  .spc__flower--daisy { width: 42px; left: calc(36px + var(--photo) - 22px); top: calc(var(--m-header-h) + 2px); }
+  .spc__flower--hydrangea { width: 38px; right: auto; left: calc(36px + var(--photo) - 24px); bottom: 12px; }
 }

@@ -113,5 +113,5 @@ export const SKILLS_COPY = {
   lede: 'Four folders from my desk. Open one to see what is inside, and what each tool is for.',
   hint: 'Choose a folder',
   pick: { label: 'Start from a project', all: 'All tools', none: 'Pick one and the tools it used light up inside each folder.' },
-  exploring: { label: 'Currently exploring', items: ['Agentic AI', 'AI Product Development', 'Creative Interfaces'] },
+  exploring: { label: 'Currently exploring', items: ['Generative AI & Fine-Tuning', 'Agentic AI & Autonomous Systems', 'Creative Technology & Interactive Interfaces'] },
 };
