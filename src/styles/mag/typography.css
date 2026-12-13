@@ -103,15 +103,9 @@
 .mf__links a { position: relative; padding: 6px 0; color: inherit; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.35s ease; }
 .mf__links a:hover, .mf__links a:focus-visible { background-size: 100% 1px; }
 
-/* K and A have hairline slants that all but vanish: those two strokes alone get a little more line */
+/* K and A have hairline strokes that all but vanish. A solid sliver is laid along just those lines
+   (A's left leg and crossbar, K's upper arm), traced from the glyphs: nothing else about the letters changes */
 .ltr-fine { position: relative; }
-/* a second, stroked copy shown only between the top and bottom serifs, so those stay as fine as the rest */
-.ltr-fine::after {
-  content: attr(data-ch);
-  position: absolute;
-  left: 0;
-  top: 0;
-  -webkit-text-stroke: 0.011em currentColor;
-  clip-path: inset(0.052em -0.1em 0.085em -0.1em);
-  pointer-events: none;
-}
+.ltr-fine::after { content: ''; position: absolute; inset: 0; background: currentColor; pointer-events: none; }
+.masthead .ltr-fine[data-ch='A']::after, .cv-echo .ltr-fine[data-ch='A']::after { clip-path: polygon(0.1125em 0.7790em, 0.3184em 0.1960em, 0.3324em 0.1960em, 0.2141em 0.5310em, 0.4400em 0.5310em, 0.4400em 0.5420em, 0.2102em 0.5420em, 0.1265em 0.7790em); }
+.masthead .ltr-fine[data-ch='K']::after, .cv-echo .ltr-fine[data-ch='K']::after { clip-path: polygon(0.4144em 0.2810em, 0.6390em 0.0320em, 0.6570em 0.0320em, 0.4324em 0.2810em); }

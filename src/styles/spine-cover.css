@@ -110,8 +110,10 @@
 }
 
 .spc__name b.ltr-fine { display: inline-block; font: inherit; }
-/* the name runs sideways here, so the serifs are at the left and right of each letter */
-.spc__name b.ltr-fine::after { clip-path: inset(-0.1em 0.07em -0.1em 0.07em); }
+/* the same slivers, turned with the name as it runs up the side */
+.spc__name b.ltr-fine[data-ch='a']::after { clip-path: polygon(0.0510em 0.1125em, 0.6190em 0.3131em, 0.6190em 0.3271em, 0.2990em 0.2141em, 0.2990em 0.4280em, 0.2880em 0.4280em, 0.2880em 0.2102em, 0.0510em 0.1265em); }
+.spc__name b.ltr-fine[data-ch='k']::after { clip-path: polygon(0.5590em 0.4558em, 0.7980em 0.6857em, 0.7980em 0.7037em, 0.5590em 0.4738em); }
 @media (max-height: 500px) and (orientation: landscape) {
-  .spc__name b.ltr-fine::after { clip-path: inset(0.062em -0.1em 0.095em -0.1em); }
+  .spc__name b.ltr-fine[data-ch='a']::after { clip-path: polygon(0.1125em 0.7890em, 0.3131em 0.2210em, 0.3271em 0.2210em, 0.2141em 0.5410em, 0.4280em 0.5410em, 0.4280em 0.5520em, 0.2102em 0.5520em, 0.1265em 0.7890em); }
+  .spc__name b.ltr-fine[data-ch='k']::after { clip-path: polygon(0.4558em 0.2810em, 0.6857em 0.0420em, 0.7037em 0.0420em, 0.4738em 0.2810em); }
 }
