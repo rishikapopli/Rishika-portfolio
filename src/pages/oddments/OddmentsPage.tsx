@@ -516,6 +516,10 @@ html[data-theme='light'] .hairline-btn-dark:hover { background: rgba(140, 107, 5
 .od-desk__item { position: absolute; display: flex; width: max-content; padding: 0; border: 0; background: transparent; cursor: pointer; }
 .od-desk__item { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .od-desk__item.is-dragging { cursor: grabbing; }
+/* iPhone Safari left copies of a piece's shadow behind it as it moved: each piece gets its own layer,
+   and its shadow is put away while it is being carried */
+.od-desk__item, .od-desk__item > :first-child { will-change: transform; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.od-desk__item.is-dragging > :first-child { filter: none !important; }
 @media (orientation: portrait) and (max-height: 750px) {
   .od-desk { min-height: 520px; }
   .od-desk__title h1 { font-size: min(11.5cqw, 6.6cqh); }
