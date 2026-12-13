@@ -52,10 +52,10 @@
 @keyframes spc-sway { 50% { rotate: 7deg; } }
 /* resting on the last letter of RISHIKA, and sized from the letters so it grows and shrinks with the name */
 .spc__flower--lavender { --lav: calc(var(--spine) * 0.7); width: var(--lav); left: calc(var(--spine) * 0.41 - var(--lav) / 2); top: calc(var(--lav) * -0.66); }
-.spc__flower--daisy { width: 76px; left: calc(var(--spine) * 1.7 - 38px); top: -16px; animation-delay: -3s; }
+.spc__flower--daisy { width: 62px; left: calc(var(--spine) * 1.7 - 31px); top: -13px; animation-delay: -3s; }
 .spc__flower--hydrangea { width: 64px; right: -16px; bottom: -13px; animation-delay: -2s; }
 
-.spc__dots { display: flex; align-items: center; justify-content: flex-start; gap: 7px; margin-top: 12px; padding-left: calc(var(--spine) * 1.7 - 34px); white-space: nowrap; }
+.spc__dots { display: flex; align-items: center; justify-content: flex-start; gap: 7px; margin-top: 18px; padding-left: calc(var(--spine) * 1.7); white-space: nowrap; }
 .spc__dots i { width: 7px; height: 7px; border-radius: 9px; background: currentColor; opacity: 0.25; transition: width 0.3s, opacity 0.3s; }
 .spc__dots i.is-on { width: 22px; opacity: 1; }
 .spc__dots span { margin-left: 8px; font: 10px var(--m-mono); letter-spacing: 0.2em; text-transform: uppercase; }
@@ -68,7 +68,7 @@
 /* upright tablets: the same page, with type and margins sized to match */
 @media (min-width: 700px) {
   .spc { padding: calc(var(--m-header-h) + 30px) 44px 34px; --spine: min(25vw, calc((100svh - 330px) / 5.2)); }
-  .spc__flower--daisy { width: 128px; left: calc(var(--spine) * 1.7 - 64px); top: -32px; }
+  .spc__flower--daisy { width: 104px; left: calc(var(--spine) * 1.7 - 52px); top: -26px; }
   .spc__flower--hydrangea { width: 108px; right: -30px; bottom: -22px; }
   .spc__dots { margin-top: 18px; }
   .spc__dots span { font-size: 12px; }
@@ -100,7 +100,7 @@
   .spc__role { margin: 10px 0; }
   .spc__flower { z-index: 6; }
   .spc__flower--lavender { --lav: calc(min(11vw, 21dvh) * 0.66); left: auto; right: calc(var(--lav) * -0.58); top: calc(var(--lav) * -0.22); }
-  .spc__flower--daisy { width: 58px; left: calc(36px + var(--photo) - 30px); top: calc(var(--m-header-h) + 2px); }
+  .spc__flower--daisy { width: 48px; left: calc(36px + var(--photo) - 25px); top: calc(var(--m-header-h) + 2px); }
   .spc__flower--hydrangea { width: 50px; right: auto; left: calc(36px + var(--photo) - 24px); bottom: 2px; }
 }
 
