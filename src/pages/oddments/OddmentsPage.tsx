@@ -17,6 +17,7 @@ import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'; // INTEGRATION
 import ThemeToggle from '../../components/magazine/ThemeToggle'; // INTEGRATION
 import RecordsRoom from './RecordsRoom'; // INTEGRATION: redesigned Records page
+import SmallDesk, { type DeskMoves } from './SmallDesk';
 import { LIBRARY } from './spotify/collection';
 import { returningFromSpotify, returnHandled } from './spotify/auth';
 import LetterpressRoom from './games/letterpress/LetterpressRoom'; // the Daily Word game
@@ -506,6 +507,45 @@ html[data-theme='dark'] .od-mobile-obj > :first-child,
   filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.55)) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.4));
 }
 html[data-theme='light'] .hairline-btn-dark:hover { background: rgba(140, 107, 51, 0.08); }
+
+/* the desk on phones and tablets */
+.od-desk { position: relative; height: calc(100vh - 56px); height: calc(100dvh - 56px); min-height: 540px; overflow: hidden; container-type: size; }
+.od-desk__title { position: absolute; left: 50%; top: 47.5%; translate: -50% -50%; text-align: center; white-space: nowrap; color: var(--ivory); pointer-events: none; }
+.od-desk__title h1 { font-size: min(12.5cqw, 8cqh, 92px); line-height: 0.88; }
+.od-desk__tag { display: inline-block; margin-top: 8px; padding: 2px 8px; font-size: 9px; background: #F5EEDF; color: #4B3C63; rotate: -8deg; }
+.od-desk__item { position: absolute; display: flex; width: max-content; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.od-desk__item { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.od-desk__item.is-dragging { cursor: grabbing; }
+@media (orientation: portrait) and (max-height: 750px) {
+  .od-desk { min-height: 520px; }
+  .od-desk__title h1 { font-size: min(11.5cqw, 6.6cqh); }
+  .od-desk__tag { display: none; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .od-desk { min-height: 300px; }
+  .od-desk__title { top: 49%; }
+  .od-desk__title h1 { font-size: 12cqh; }
+  .od-desk__tag { display: none; }
+}
+
+/* the way back to the desk: a solid pill that stays in reach while a room scrolls */
+.oddments-root .od-return,
+.oddments-root .rec-back,
+.oddments-root .pp .pp__back {
+  position: sticky; top: 66px; z-index: 40; display: inline-flex; align-items: center; width: max-content; min-height: 44px;
+  margin: 0 0 20px; padding: 0 20px; border: 0; border-radius: 999px; cursor: pointer;
+  font: 500 12px/1 'DM Mono', monospace; letter-spacing: 0.14em; text-transform: uppercase; white-space: nowrap; opacity: 1;
+  background: #F5EEDF; color: #221A2A; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+html[data-theme='light'] .oddments-root .od-return,
+html[data-theme='light'] .oddments-root .rec-back,
+html[data-theme='light'] .oddments-root .pp .pp__back { background: #2B2030; color: #FAF4EA; box-shadow: 0 6px 16px rgba(74, 52, 44, 0.28); }
+
+/* Afterhours trims its own edges; clip keeps that without stopping the pill from sticking */
+.oddments-root .rec { overflow: clip; }
+
+/* the site hides sideways overflow on the body, which stops anything sticking; clip does the same job without that */
+body:has(.oddments-root) { overflow-x: clip; overflow-y: visible; }
 
 @media (prefers-reduced-motion: reduce) {
   .platter-spinning { animation: none !important; }
@@ -1227,8 +1267,7 @@ function CinemaRoom({ onBack }) {
         <button
           type="button"
           onClick={onBack}
-          className="bg-transparent border-0 p-0 mb-5 font-mono-ed text-[10px] cursor-pointer"
-          style={{ color: 'rgba(var(--od-fg-rgb), 0.55)' }}
+          className="od-return"
         >
           ← RETURN TO DESK
         </button>
@@ -1316,8 +1355,7 @@ function CameraRollRoom({ onBack }) {
         <button
           type="button"
           onClick={onBack}
-          className="bg-transparent border-0 p-0 mb-5 font-mono-ed text-[10px] cursor-pointer"
-          style={{ color: 'rgba(var(--od-fg-rgb), 0.55)' }}
+          className="od-return"
         >
           ← RETURN TO DESK
         </button>
@@ -1463,7 +1501,7 @@ function MarginsRoom({ onBack }) {
   return (
     <div className="archive-desk-bg min-h-[calc(100vh-56px)] py-10 px-5 sm:px-8 lg:px-10">
       <div className="max-w-[1120px] mx-auto">
-        <button type="button" onClick={() => selected ? setSelectedId(null) : onBack()} className="bg-transparent border-0 p-0 mb-5 font-mono-ed text-[10px] cursor-pointer" style={{ color: 'rgba(var(--od-fg-rgb), 0.58)' }}>
+        <button type="button" onClick={() => selected ? setSelectedId(null) : onBack()} className="od-return">
           ← {selected ? 'BACK TO THE MARGINS' : 'RETURN TO DESK'}
         </button>
         <section className="relative overflow-hidden p-7 sm:p-12" style={{ background: 'linear-gradient(135deg,#FBF7EC 0%,#F1E8D9 100%)', color: '#2B2233', boxShadow: '0 24px 60px rgba(0,0,0,.5)' }}>
@@ -1525,8 +1563,7 @@ function NotesRoom({ onBack }) {
         <button
           type="button"
           onClick={onBack}
-          className="bg-transparent border-0 p-0 mb-5 font-mono-ed text-[10px] cursor-pointer"
-          style={{ color: 'rgba(var(--od-fg-rgb), 0.55)' }}
+          className="od-return"
         >
           ← RETURN TO DESK
         </button>
@@ -1700,6 +1737,9 @@ export default function OddmentsPage() {
   useEffect(returnHandled, []);
   const [positions, setPositions] = useState(INITIAL_POSITIONS);
   const [topZ, setTopZ] = useState(30);
+  // the small-screen desk remembers where things were dragged while a room is open
+  const deskMoves = useRef<DeskMoves>({});
+  const [deskRound, setDeskRound] = useState(0);
   const [smooth, setSmooth] = useState(false);
   const [beadsShifted, setBeadsShifted] = useState(false);
   const [openOverlay, setOpenOverlay] = useState(null); // null | 'slip'
@@ -1749,6 +1789,8 @@ export default function OddmentsPage() {
   const handleResetDesk = () => {
     setSmooth(true);
     setPositions(INITIAL_POSITIONS);
+    deskMoves.current = {};
+    setDeskRound((r) => r + 1);
     setView('home');
   };
 
@@ -2057,65 +2099,18 @@ export default function OddmentsPage() {
           </div>
           )}
 
-          {/* MOBILE RECOMPOSED DARK COLLAGE (< 900px) */}
+          {/* SMALL SCREENS (< 900px): the keepsakes scattered round the title */}
           {!isWide && (
-          <div className="px-5 py-10 max-w-xl mx-auto">
-            <div className="text-center mb-10">
-              <h1 className="font-display font-bold text-5xl m-0 leading-[0.88]" style={{ color: 'var(--ivory)' }}>
-                Rishika’s
-                <br />
-                <em className="font-normal italic">Archive</em>
-              </h1>
-              <div
-                className="inline-block px-2 py-0.5 font-mono-ed text-[8.5px] mt-2"
-                style={{ backgroundColor: '#F5EEDF', color: '#4B3C63', transform: 'rotate(-8deg)' }}
-              >
-                N° 06
-              </div>
-            </div>
-
-            <div className="grid grid-cols-2 gap-x-5 gap-y-10 items-center justify-items-center">
-              <button type="button" onClick={() => setView('records')} className="od-mobile-obj bg-transparent border-0 p-0 cursor-pointer flex flex-col items-center gap-2">
-                <VinylAndSleeveObject />
-                <span className="font-mono-ed text-[9px]" style={{ color: 'var(--gold)' }}>AFTERHOURS</span>
-              </button>
-
-              <button type="button" onClick={() => setView('camera')} className="od-mobile-obj bg-transparent border-0 p-0 cursor-pointer flex flex-col items-center gap-2">
-                <RetroCameraObject />
-                <span className="font-mono-ed text-[9px]" style={{ color: 'var(--gold)' }}>CAMERA ROLL</span>
-              </button>
-
-              <button type="button" onClick={() => setView('cinema')} className="od-mobile-obj bg-transparent border-0 p-0 cursor-pointer flex flex-col items-center gap-2">
-                <CinemaStubObject />
-                <span className="font-mono-ed text-[9px]" style={{ color: 'var(--gold)' }}>CINEMA</span>
-              </button>
-
-              <button type="button" onClick={() => setView('daily')} className="od-mobile-obj bg-transparent border-0 p-0 cursor-pointer flex flex-col items-center gap-2">
-                <CrosswordObject />
-                <span className="font-mono-ed text-[9px]" style={{ color: 'var(--gold)' }}>DAILY WORD</span>
-              </button>
-
-              <button type="button" onClick={() => setView('margins')} className="od-mobile-obj bg-transparent border-0 p-0 cursor-pointer flex flex-col items-center gap-2">
-                <VellumEnvelopeObject />
-                <span className="font-mono-ed text-[9px]" style={{ color: 'var(--gold)' }}>THE MARGINS</span>
-              </button>
-
-              <button type="button" onClick={() => setView('piece')} className="od-mobile-obj bg-transparent border-0 p-0 cursor-pointer flex flex-col items-center gap-2">
-                <PressedFlowerObject />
-                <span className="font-mono-ed text-[9px]" style={{ color: 'var(--gold)' }}>MISSING PIECE</span>
-              </button>
-
-              <button type="button" onClick={openSlip} className="od-mobile-obj bg-transparent border-0 p-0 cursor-pointer flex flex-col items-center gap-2">
-                <TravelcardObject />
-                <span className="font-mono-ed text-[9px]" style={{ color: 'var(--gold)' }}>ARCHIVAL SLIP</span>
-              </button>
-
-              <button type="button" onClick={() => setView('notes')} className="od-mobile-obj bg-transparent border-0 p-0 cursor-pointer flex flex-col items-center gap-2">
-                <MustardPaperNoteObject />
-                <span className="font-mono-ed text-[9px]" style={{ color: 'var(--gold)' }}>CURRENTLY</span>
-              </button>
-            </div>
-          </div>
+            <SmallDesk key={deskRound} moves={deskMoves} items={[
+              { key: 'records', label: 'AFTERHOURS', onOpen: () => setView('records'), art: <VinylAndSleeveObject /> },
+              { key: 'camera', label: 'CAMERA ROLL', onOpen: () => setView('camera'), art: <RetroCameraObject /> },
+              { key: 'notes', label: 'CURRENTLY', onOpen: () => setView('notes'), art: <MustardPaperNoteObject /> },
+              { key: 'piece', label: 'MISSING PIECE', onOpen: () => setView('piece'), art: <PressedFlowerObject /> },
+              { key: 'cinema', label: 'CINEMA', onOpen: () => setView('cinema'), art: <CinemaStubObject /> },
+              { key: 'daily', label: 'DAILY WORD', onOpen: () => setView('daily'), art: <CrosswordObject /> },
+              { key: 'slip', label: 'ARCHIVAL SLIP', onOpen: openSlip, art: <TravelcardObject /> },
+              { key: 'margins', label: 'THE MARGINS', onOpen: () => setView('margins'), art: <VellumEnvelopeObject /> },
+            ]} />
           )}
         </main>
       )}

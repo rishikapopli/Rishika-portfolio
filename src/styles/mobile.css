@@ -103,3 +103,13 @@
   body .sk-board { height: calc(var(--fh) + 80px); transition: height 0.7s var(--m-ease); }
   body .sk-board:has(.sk-desk.is-compact) { height: calc(var(--stage-h) + var(--low) + 40px); }
 }
+
+@media (max-width: 699px) {
+  /* leave room above the letter so its RP sticker doesn't sit on the sentence before it */
+  body .ct-write__sheet { margin-top: 34px; }
+
+  /* the shallow last project tile: its words stay on one line each, so they never climb over its number and year */
+  body .pub .pm-mosaic[data-count='7'] .pm-cell--7 .pm-tile { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); padding-block: 7px; row-gap: 2px; }
+  body .pub .pm-mosaic[data-count='7'] .pm-cell--7 .pm-tile__foot { gap: 2px; }
+  body .pub .pm-mosaic[data-count='7'] .pm-cell--7 .pm-tile__kind { white-space: nowrap; }
+}

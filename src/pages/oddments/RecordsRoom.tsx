@@ -313,11 +313,11 @@ export default function RecordsRoom({ onBack }: { onBack: () => void }) {
     <div className="rec">
       <div className="rec-light" aria-hidden="true" />
       <div className="rec-inner">
+        <button type="button" className="rec-back" onClick={onBack}>
+          ← Return to desk
+        </button>
         <header className="rec-head">
           <div className="rec-head__title">
-            <button type="button" className="rec-back" onClick={onBack}>
-              ← Return to desk
-            </button>
             <h1 className="rec-title">AFTERHOURS</h1>
             <p className="rec-sub">Somewhere between the songs and the memories.</p>
           </div>

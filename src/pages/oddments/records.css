@@ -600,3 +600,17 @@ a.crate-front-sleeve { text-decoration: none; }
 .rec-link { display: inline-block; margin-top: 12px; }
 .rec-link--soon { color: var(--r-muted); border-bottom-style: dashed; cursor: default; }
 .rec-row__go--soon { opacity: 0.4; pointer-events: none; }
+
+/* one column (tablets and phones): the crate and its notes sit down the middle, under the turntable */
+@media (max-width: 980px) {
+  .rec .rec-crate-col { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .rec .rec-crate-col .crate { margin-inline: auto; }
+  .rec .rec-crate-col .rec-history { width: min(100%, 420px); }
+}
+@media (max-width: 360px) {
+  .rec .rec-title { font-size: 11.5vw; }
+}
+/* a phone on its side: a smaller crate, so the whole of it can be seen at once */
+@media (orientation: landscape) and (max-height: 500px) {
+  .rec .rec-crate-col .crate { width: 200px; }
+}

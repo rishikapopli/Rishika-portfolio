@@ -31,7 +31,8 @@
 .spc__photo img.is-on { opacity: 1; scale: 1; }
 
 /* read from the bottom up: RISHIKA on the outside, POPLI beside it, both clear of the photograph */
-.spc__spine { position: absolute; left: -4px; bottom: -4px; width: max-content; pointer-events: none; }
+/* the width is spelled out (two columns of letters): Safari measures a box round sideways text as 0 wide */
+.spc__spine { position: absolute; left: -4px; bottom: -4px; width: calc(var(--spine) * 1.64); pointer-events: none; }
 .spc__name {
   margin: 0;
   writing-mode: vertical-rl;
@@ -47,7 +48,7 @@
 .spc__name em { font-style: italic; text-shadow: -3px 3px 0 var(--m-lavender-pale); }
 :root[data-theme='dark'] :is(.spc__name span, .spc__name em) { text-shadow: -3px 3px 0 rgba(169, 149, 200, 0.35); }
 
-.spc__flower { position: absolute; z-index: 2; pointer-events: none; filter: drop-shadow(0 5px 7px rgba(38, 27, 43, 0.28)); animation: spc-sway 9s ease-in-out infinite; }
+.spc__flower { position: absolute; max-width: none; z-index: 2; pointer-events: none; filter: drop-shadow(0 5px 7px rgba(38, 27, 43, 0.28)); animation: spc-sway 9s ease-in-out infinite; }
 @keyframes spc-sway { 50% { rotate: 7deg; } }
 /* resting on the last letter of RISHIKA, and sized from the letters so it grows and shrinks with the name */
 .spc__flower--lavender { --lav: calc(var(--spine) * 0.7); width: var(--lav); left: calc(var(--spine) * 0.41 - var(--lav) / 2); top: calc(var(--lav) * -0.66); }
@@ -91,7 +92,7 @@
   .spc__body { display: contents; }
   .spc__photo { position: relative; z-index: 4; inset: auto; grid-column: 1; grid-row: 1 / -1; width: var(--photo); height: var(--tall); }
   .spc__spine, .spc__dots, .spc__role, .spc__links { grid-column: 2; }
-  .spc__spine { position: relative; z-index: 4; left: auto; bottom: auto; align-self: center; justify-self: start; }
+  .spc__spine { position: relative; z-index: 4; left: auto; bottom: auto; width: max-content; align-self: center; justify-self: start; }
   .spc__name { writing-mode: horizontal-tb; rotate: none; font-size: min(11vw, 21dvh); line-height: 0.86; }
   .spc__name span { text-shadow: 3px 3px 0 var(--m-lavender-pale); }
   .spc__name em { padding-left: 0.34em; text-shadow: 3px 3px 0 var(--m-lavender-pale); }
