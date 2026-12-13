@@ -67,7 +67,6 @@
 .rs-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 24px; }
 .rs-facts dt { color: var(--rs-mauve); font-size: 10px; }
 .rs-facts dd { margin-top: 2px !important; font: 500 1.2rem/1.35 var(--m-display); }
-.rs-facts__status dd { display: inline; background: linear-gradient(var(--rs-blush), var(--rs-blush)) 0 88% / 100% 0.5em no-repeat; }
 
 /* ── the plate and the document ─────────────── */
 .rs-plate {
@@ -145,3 +144,25 @@
   .rs *, .rs *::before, .rs *::after { animation: none !important; transition: none !important; }
   .rs .rs-page:hover, .rs a.rs-act:hover { translate: none; }
 }
+
+/* ── the section's own dress: a softer serif, in purple ───────── */
+.rs, :root[data-theme='dark'] .rs { --rs-purple: #6d4a8e; --rs-purple-deep: #46285f; --rs-lilac: #d9c6ea; --rs-serif: 'Cormorant Garamond', Georgia, serif; }
+.rs .rs-intro__title { font-family: var(--rs-serif); font-variation-settings: normal; letter-spacing: -0.015em; }
+.rs .rs-intro__title .rs-ln--1 { font-weight: 500; color: var(--rs-purple); }
+.rs .rs-intro__title .rs-ln--2 { font-weight: 700; font-style: italic; color: var(--rs-purple-deep); }
+/* no highlighter or underline under the word */
+.rs .rs-intro__title .rs-ln--2 > span { padding-right: 0.08em; background: none; }
+.rs .rs-intro__line { font-family: var(--rs-serif); font-weight: 500; font-size: clamp(1.4rem, 2vw, 1.7rem); }
+.rs .rs-act__label { font-family: var(--rs-serif); font-weight: 700; font-size: clamp(1.6rem, 2.3vw, 2rem); letter-spacing: 0; }
+.rs .rs-facts dt { color: var(--rs-purple); }
+.rs .rs-facts dd { font: 600 1.45rem/1.3 var(--rs-serif); color: var(--rs-purple-deep); }
+.rs .rs-folio__count b { font-family: var(--rs-serif); font-weight: 600; color: var(--rs-purple-deep); }
+.rs .rs-act--open { background: var(--rs-purple-deep); }
+.rs a.rs-act--open:hover { background: #583476; }
+.rs .rs-act--get { background: #cdb8e6; color: var(--rs-purple-deep); }
+.rs a.rs-act--get:hover { background: #dccdf0; }
+.rs .rs-folio__turn button:hover { background: var(--rs-lilac); }
+/* the word itself, large and heavy (the face stops at 700, so a hairline stroke adds the rest) */
+.rs .rs-intro__title .rs-ln--2 { font-size: clamp(4.4rem, 32cqi, 9rem); -webkit-text-stroke: 0.022em currentColor; }
+@media (max-width: 1099px) { .rs .rs-intro__title .rs-ln--2 { font-size: clamp(4.4rem, 15vw, 9rem); } }
+@media (max-width: 699px) { .rs .rs-intro__title .rs-ln--2 { font-size: clamp(4.8rem, 28vw, 8rem); } }

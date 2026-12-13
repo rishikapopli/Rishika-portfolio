@@ -108,3 +108,10 @@
 @media (max-width: 699px) and (max-height: 600px) {
   .spc { --spine: min(24vw, calc((100svh - 278px) / 4.7)); }
 }
+
+.spc__name b.ltr-fine { display: inline-block; font: inherit; }
+/* the name runs sideways here, so the serifs are at the left and right of each letter */
+.spc__name b.ltr-fine::after { clip-path: inset(-0.1em 0.07em -0.1em 0.07em); }
+@media (max-height: 500px) and (orientation: landscape) {
+  .spc__name b.ltr-fine::after { clip-path: inset(0.062em -0.1em 0.095em -0.1em); }
+}

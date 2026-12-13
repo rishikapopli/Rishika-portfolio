@@ -15,6 +15,13 @@ export default function Actions({ pdf }: { pdf: string | null }) {
     timer.current = window.setTimeout(() => setPressed(null), 700);
   };
 
+  /* The PDF opens in this tab, so the browser's Back is right there. The address is first set to the
+     resume's own, so coming back lands on this section and not on the cover. */
+  const open = () => {
+    press('open')();
+    window.history.replaceState(window.history.state, '', '#/resume');
+  };
+
   const face = (label: string, detail: string, arrow: string) => (
     <>
       <span className="rs-act__label">{label}</span>
@@ -27,8 +34,8 @@ export default function Actions({ pdf }: { pdf: string | null }) {
     <div className="rs-actions" data-rise>
       {pdf ? (
         <>
-          <a className={`rs-act rs-act--open${pressed === 'open' ? ' is-pressed' : ''}`} href={pdf} target="_blank" rel="noopener" onClick={press('open')}>
-            {face('Open resume', 'Reads in a new tab', '↗')}
+          <a className={`rs-act rs-act--open${pressed === 'open' ? ' is-pressed' : ''}`} href={pdf} onClick={open}>
+            {face('Open resume', 'Press back to return', '↗')}
           </a>
           <a className={`rs-act rs-act--get${pressed === 'get' ? ' is-pressed' : ''}`} href={pdf} download={RESUME.downloadName} onClick={press('get')}>
             {face('Download PDF', RESUME.downloadName, '↓')}

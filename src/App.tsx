@@ -56,7 +56,7 @@ export default function App() {
           <Route path="/oddments" element={<OddmentsPage />} />
           {/* the old page paths now land on their chapter of the continuous scroll */}
           {['about', 'projects', 'beyond', 'resume', 'contact'].map((id) => (
-            <Route key={id} path={`/${id}`} element={<Navigate to="/" state={{ scrollTo: id }} replace />} />
+            <Route key={id} path={`/${id}`} element={<Navigate to="/" state={{ scrollTo: id, instant: id === 'resume' }} replace />} />
           ))}
           {/* each project's case study has a page of its own */}
           <Route path="/projects/:slug" element={<CaseStudyPage />} />

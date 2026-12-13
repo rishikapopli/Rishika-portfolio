@@ -16,7 +16,6 @@ export default function ResumeSection({ pdf = RESUME_PDF }: { pdf?: string | nul
 
   const facts: [string, string][] = [
     ...RESUME_FACTS,
-    ['Status', pdf ? 'Filed' : 'Not yet filed'],
     ...(pdf && pages ? [['Pages', String(pages)] as [string, string]] : []),
     ...(pdf && RESUME.updated ? [['Updated', RESUME.updated] as [string, string]] : []),
   ];
@@ -43,7 +42,7 @@ export default function ResumeSection({ pdf = RESUME_PDF }: { pdf?: string | nul
         <Actions pdf={pdf} />
         <dl className="rs-facts" data-rise>
           {facts.map(([label, value]) => (
-            <div key={label} className={label === 'Status' ? 'rs-facts__status' : undefined}><dt className="mono">{label}</dt><dd>{value}</dd></div>
+            <div key={label}><dt className="mono">{label}</dt><dd>{value}</dd></div>
           ))}
         </dl>
       </div>

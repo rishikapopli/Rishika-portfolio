@@ -35,7 +35,7 @@ export default function SpineCover() {
         {/* the purple flower is tucked onto the top of the name, so the two are wrapped together */}
         <div className="spc__spine">
           <h1 className="spc__name" aria-label="Rishika Popli">
-            <span aria-hidden="true">Rishika</span>
+            <span aria-hidden="true">Rishi<b className="ltr-fine" data-ch="k">k</b><b className="ltr-fine" data-ch="a">a</b></span>
             <em aria-hidden="true">Popli</em>
           </h1>
           <img className="spc__flower spc__flower--lavender" src="/images/collage/flower-lavender.webp" alt="" />

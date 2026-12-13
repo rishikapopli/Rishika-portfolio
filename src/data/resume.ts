@@ -9,9 +9,9 @@
 
 export const RESUME = {
   identifier: 'Personal archive / Vol. 01',
-  edition: 'The document edition',
+  edition: 'The document',
   /** the heading, one printed line each */
-  title: ['The', 'Edition.'],
+  title: ['The', 'Resume.'],
   line: 'A little more about the work behind the work.',
   owner: 'Rishika Popli',
   /** the name the file is saved under when someone downloads it */

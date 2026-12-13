@@ -32,7 +32,20 @@ export default function HomePage() {
   // arriving from another route (e.g. back from Oddments): scroll to the requested chapter
   useEffect(() => {
     const id = asked?.scrollTo;
-    if (id && !back) setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: asked?.instant ? 'instant' : 'smooth' }), asked?.instant ? 0 : 120);
+    if (!id || back) return;
+    const go = () => document.getElementById(id)?.scrollIntoView({ behavior: asked?.instant ? 'instant' : 'smooth' });
+    const soon = window.setTimeout(go, asked?.instant ? 0 : 120);
+    // a straight arrival is placed again once the sections above have settled their heights
+    const settled = asked?.instant
+      ? window.setTimeout(() => {
+          ScrollTrigger.refresh();
+          go();
+        }, 600)
+      : undefined;
+    return () => {
+      window.clearTimeout(soon);
+      window.clearTimeout(settled);
+    };
   }, [state]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (!back) return;

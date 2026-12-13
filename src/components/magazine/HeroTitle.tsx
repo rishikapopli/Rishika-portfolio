@@ -9,7 +9,7 @@ function Line({ text, n, echo }: { text: string; n: 1 | 2; echo?: boolean }) {
     <span className={`masthead__line masthead__line--${n}`} aria-hidden="true">
       {[...text].map((ch, i) => (
         <span key={i} className="ltr-s" data-line={n}>
-          <span className={echo ? 'ltr-e' : 'ltr'} data-intro="letter" data-line={n}>
+          <span className={`${echo ? 'ltr-e' : 'ltr'}${ch === 'K' || ch === 'A' ? ' ltr-fine' : ''}`} data-intro="letter" data-line={n} data-ch={ch}>
             {ch}
           </span>
         </span>
